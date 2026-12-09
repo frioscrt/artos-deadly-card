@@ -1,100 +1,210 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#131A1C">
+<meta name="theme-color" content="#0B1012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <title>ARTOS DEADLY CARD</title>
 <style>
-:root{--bg:#131A1C;--veil:#1A2326;--veil2:#212C30;--ink:#D5D0C3;--soft:#87918D;--line:#2F3B3E;--red:#C2454F;--wine:#8E2F3A;--navy:#2D4A6B;--ice:#8FD3E0;--ok:#7FB7A4}
+:root{--bg:#0B1012;--veil:#151D20;--veil2:#1C262A;--ink:#D5D0C3;--soft:#87918D;--line:#2F3B3E;--red:#C2454F;--wine:#8E2F3A;--navy:#2D4A6B;--ice:#8FD3E0;--ok:#7FB7A4;--cw:min(31vw,138px)}
+.tbl{--cw:max(84px,min(29vw,132px,calc((100vh - 445px) / 2.3)))}
+@supports (height:100svh){.tbl{--cw:max(84px,min(29vw,132px,calc((100svh - 445px) / 2.3)))}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.45}
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh;background:radial-gradient(120% 70% at 50% 45%,#16232a 0%,#0B1012 70%) fixed}
 button{font:inherit;color:inherit}
-#app{max-width:520px;margin:0 auto;padding:10px 12px 90px}
+img{-webkit-user-drag:none;user-select:none}
+#app{max-width:520px;margin:0 auto;padding:6px 10px 20px}
 h1{font-size:22px;letter-spacing:.18em;text-align:center;margin:18px 0 2px;font-weight:600}
 h1 b{color:var(--red);font-weight:600}
 .sub{text-align:center;color:var(--soft);font-style:italic;margin:0 0 18px;font-size:14px}
-h2{font-size:16px;font-weight:600;margin:16px 0 8px;letter-spacing:.04em}
+h2{font-size:16px;font-weight:600;margin:14px 0 8px;letter-spacing:.04em}
 h2 small{color:var(--soft);font-weight:400;font-style:italic;letter-spacing:0}
 .muted{color:var(--soft)} .red{color:var(--red)} .ice{color:var(--ice)}
-.btn{display:block;width:100%;padding:13px 14px;margin:8px 0;border:1px solid var(--line);background:var(--veil);border-radius:10px;font-size:16px;cursor:pointer;text-align:center}
+.btn{display:block;width:100%;padding:12px 14px;margin:8px 0;border:1px solid var(--line);background:var(--veil);border-radius:10px;font-size:16px;cursor:pointer;text-align:center}
 .btn.main{background:var(--wine);border-color:var(--red);color:#fff}
 .btn:disabled{opacity:.35}
 .btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:14px;margin:4px 4px 4px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-/* thẻ nhân vật */
-.card{position:relative;background:var(--veil);border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;overflow:hidden}
-.card.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
-.card.sel2{border-color:var(--ice);box-shadow:0 0 0 1px var(--ice) inset}
-.card.off{opacity:.35}
-.card.dead{opacity:.3;filter:grayscale(1)}
-.card .nm{font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
-.card .he{font-size:11px;color:var(--soft);font-style:italic}
-.st{color:var(--red);letter-spacing:1px;font-size:13px;white-space:nowrap}
-.stats{display:flex;flex-wrap:wrap;gap:4px 10px;white-space:nowrap;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
-.stats span b{font-weight:600}
-.ab{font-size:12.5px;color:var(--soft);margin-top:5px}
-.ab b{color:var(--ink);font-weight:600}
-.lives{color:var(--red);font-size:14px;letter-spacing:1px}
-.lives i{color:var(--line);font-style:normal}
-.fear{font-size:12px;color:var(--soft)}
-.crack{position:absolute;inset:0;pointer-events:none;opacity:.55}
-.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin:2px 3px 0 0;color:var(--soft)}
-.tag.on{border-color:var(--ice);color:var(--ice)}
-/* lá bài nhỏ */
-.chip{display:inline-flex;flex-direction:column;justify-content:center;min-width:76px;max-width:110px;min-height:52px;padding:6px 8px;margin:3px;border-radius:8px;border:1px solid var(--line);background:var(--veil2);font-size:13px;line-height:1.2;cursor:pointer;vertical-align:top;text-align:left}
-.chip small{color:var(--soft);font-size:10.5px;margin-top:2px}
-.chip.w{border-left:3px solid var(--navy)}
-.chip.f{border-left:3px solid var(--wine)}
-.chip.dis{opacity:.3}
-.chip.sel{border-color:var(--red)}
-.scene{background:var(--veil);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px;cursor:pointer;min-height:92px}
-.scene b{display:block;font-size:13.5px;line-height:1.25;margin-bottom:3px}
-.scene.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
-.scene .lb{font-size:11px;color:var(--ice)}
-.slot{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0;min-height:54px}
-.slot.cur{border-color:var(--red);border-style:solid}
-.slot h3{margin:0 0 4px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
-/* thanh trên */
-.bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);padding:6px 0 10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft)}
-.bar .t{letter-spacing:.14em;color:var(--ink)}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}
-.mini .card{padding:6px 8px}
-.mini .card .nm{font-size:14px}
-.side-h{font-size:12px;color:var(--soft);display:flex;justify-content:space-between;margin-top:6px}
-/* trận */
-.arena{background:var(--veil);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
-.fighter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
-.hp{height:8px;background:#0c1112;border-radius:5px;overflow:hidden;margin:4px 0 2px}
-.hp i{display:block;height:100%;background:var(--red);transition:width .4s}
-.hp.me i{background:var(--ice)}
-.phase-dots{display:flex;gap:6px;justify-content:center;margin:6px 0}
-.phase-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.phase-dots i.on{background:var(--red)}
-.stance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.stance button{padding:16px 4px;border-radius:12px;border:1px solid var(--line);background:var(--veil2);font-size:16px;cursor:pointer}
-.stance button small{display:block;font-size:11px;color:var(--soft);margin-top:3px}
-.stance button:disabled{opacity:.3}
-.ev{font-size:14px;margin:6px 0;padding:8px 10px;border-left:2px solid var(--line);background:#161f21}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev{font-size:14px;margin:6px 0;padding:8px 10px;border-left:2px solid var(--line);background:#121a1c}
 .ev b{font-weight:600}
-.big{font-size:20px;text-align:center;margin:12px 0;letter-spacing:.06em}
+.big{font-size:21px;text-align:center;margin:6px 0;letter-spacing:.06em}
 .dice{display:inline-block;min-width:30px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:0 5px;font-variant-numeric:tabular-nums}
 .dice.miss{border-color:var(--red);color:var(--red)} .dice.crit{border-color:var(--ice);color:var(--ice)}
-/* tấm trượt */
+.noselect,.tbl,.bt,.grid2{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ===== lá nhân vật: sao trên, art giữa, ATK|SPD dưới ===== */
+.ac{position:relative;width:var(--cw);background:linear-gradient(#141b1f,#0d1316);border:1.5px solid color-mix(in srgb,var(--c) 70%,#000);border-radius:9px;padding:4px 4px 3px;box-shadow:0 0 0 1px #000,0 6px 16px rgba(0,0,0,.5);cursor:pointer}
+.ac-top{display:flex;justify-content:space-between;align-items:center;height:17px;padding:0 2px;font-size:11px}
+.ac-st{color:var(--c);letter-spacing:0;font-size:11px;white-space:nowrap;flex:none}
+.ac-st .hf{display:inline-block;width:.5em;overflow:hidden;vertical-align:bottom}
+.ac-st i{font-size:10.5px;color:var(--soft);letter-spacing:0}
+.ac-nm{font-style:italic;color:var(--ink);font-size:11.5px;min-width:0;padding-left:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-art{position:relative;aspect-ratio:300/280;border-radius:5px;overflow:hidden;background:#05080a;border:1px solid color-mix(in srgb,var(--c) 35%,#000)}
+.ac-art img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-bot{display:flex;justify-content:center;align-items:center;gap:0;margin-top:3px;height:20px;border:1px solid color-mix(in srgb,var(--c) 40%,#000);border-radius:5px;font-size:12px;background:#0a0f11;font-variant-numeric:tabular-nums}
+.ac-bot span{flex:1;text-align:center} .ac-bot b{font-weight:600;color:#fff}
+.ac-bot i{width:1px;align-self:stretch;background:color-mix(in srgb,var(--c) 40%,#000)}
+.ac-bot.ban{font-size:11.5px;color:var(--c);font-style:italic}
+.ac .up{color:var(--ice)} .ac .dn{color:var(--red)}
+.crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+/* quái trên bàn: lá + cột tim */
+.units{display:flex;justify-content:center;gap:14px}
+.un{display:grid;grid-template-columns:auto 18px;gap:0 4px;align-items:start;transition:transform .15s}
+.hearts{display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:20px;color:var(--red);font-size:15px;line-height:1.1}
+.hearts .off{color:#2a3335}
+.hearts small{font-size:9.5px;color:var(--soft);margin-top:4px;writing-mode:vertical-rl;letter-spacing:.05em}
+.un.dead .ac{filter:grayscale(1) brightness(.45)}
+.un.dead .hearts{opacity:.4}
+.un.sel .ac{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 0 18px rgba(194,69,79,.55)}
+.un.tgt .ac{border-color:var(--ice);box-shadow:0 0 0 2px var(--ice),0 0 18px rgba(143,211,224,.45)}
+.un.tgt .ac-art::after{content:"";position:absolute;inset:18%;border:1.5px solid var(--ice);border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.18)}
+.un.pick .ac{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 1px #000,0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}}
+.un.off{opacity:.45}
+.eqr{grid-column:1/3;display:flex;gap:3px;justify-content:center;min-height:24px;margin-top:3px;flex-wrap:nowrap;max-width:calc(var(--cw) + 22px)}
+.eqm{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:#0e1518;display:flex;align-items:center;justify-content:center;padding:3px;cursor:pointer;position:relative}
+.eqm.w{border-color:#4d6f96;color:#a9c4e6} .eqm.f{border-color:#9c4652;color:#e3a3ac}
+.eqm.empty{border-style:dashed;color:#3b4a4e;cursor:default}
+.eqm svg,.eqm img{width:100%;height:100%;object-fit:contain}
+.eqm.rm::after{content:"×";position:absolute;top:-6px;right:-5px;font-size:11px;background:var(--bg);border-radius:50%;width:13px;height:13px;line-height:12px;text-align:center;color:var(--soft)}
+
+/* ===== màn bàn đấu ===== */
+.tbl{display:flex;flex-direction:column;min-height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.tb-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--soft);letter-spacing:.08em;padding:2px 2px 4px}
+.tb-bar button{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13px;cursor:pointer}
+.zone{position:relative}
+.zone.opp{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.zone.opp .units{justify-content:flex-start;padding-left:2px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:70px;padding:2px;text-align:center;font-size:14px}
+.mid .hint{color:var(--soft);font-size:13px;margin:2px 0}
+.mid .steps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:2px 0 4px}
+.mid .steps span{border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.mid .steps span.ok{border-color:var(--ok);color:var(--ok)}
+.mid .btn{margin:5px auto 0;max-width:260px;padding:8px}
+.mid .big{font-size:16px;margin:2px 0}
+.mid .hint{font-size:12.5px;line-height:1.3}
+.mid .ev{text-align:left}
+.seat{display:flex;align-items:center;gap:6px}
+.seat.sb{flex-direction:column;gap:4px;order:2}
+.seat.sb .sk{min-width:54px;height:30px}
+.av{position:relative;width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent);cursor:pointer;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.av b{position:absolute;right:2px;bottom:0;font-size:12px;background:rgba(0,0,0,.65);border-radius:6px;padding:0 4px;color:#fff}
+.sk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:58px;height:46px;border:1px solid var(--c);border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#0d1316);cursor:pointer;font-size:11px;letter-spacing:.14em;padding:2px 6px}
+.sk svg{width:40px;height:24px}
+.sk.off{opacity:.5}
+.seat-cap{font-size:10.5px;color:var(--soft);line-height:1.2;max-width:76px}
+.seat-cap b{color:var(--ink);font-weight:600;display:block;font-style:italic}
+.sb .seat-cap{text-align:center}
+/* dải dưới */
+.dock{margin-top:4px;border-top:1px solid var(--line);padding-top:4px;background:linear-gradient(rgba(255,255,255,.015),transparent)}
+.dk1{display:flex;gap:8px;align-items:flex-end}
+.dk2{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px;gap:8px}
+.deck{position:relative;width:50px;height:72px;flex:none;cursor:pointer}
+.deck .cb{position:absolute;inset:0;border-radius:6px}
+.deck .cb:nth-child(1){transform:translate(4px,-4px)} .deck .cb:nth-child(2){transform:translate(2px,-2px)}
+.deck b{position:absolute;left:0;right:0;bottom:-1px;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+.lbl{display:block;font-size:10px;color:var(--soft);text-align:center;margin-top:2px;letter-spacing:.04em}
+.cb{background:#0f1619 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 72'%3E%3Crect x='3' y='3' width='44' height='66' rx='4' fill='none' stroke='%238E2F3A' stroke-width='1'/%3E%3Ccircle cx='25' cy='36' r='13' fill='none' stroke='%23C2454F' stroke-width='.8'/%3E%3Ccircle cx='25' cy='36' r='9' fill='none' stroke='%238FD3E0' stroke-width='.5' stroke-dasharray='2 2'/%3E%3Cpath d='M25 21v30M10 36h30' stroke='%23C2454F' stroke-width='.4'/%3E%3C/svg%3E") center/100% 100%;border:1px solid #2a3538}
+.hand-wrap{flex:1;min-width:0}
+.hand{display:flex;overflow-x:auto;padding:8px 4px 4px 2px;scrollbar-width:none}
+.hand::-webkit-scrollbar{display:none}
+.hc{flex:none;width:56px;height:80px;margin-right:-6px;border-radius:7px;background:linear-gradient(#18232a,#0f1619);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:3px 2px 2px;cursor:pointer;position:relative;box-shadow:-2px 2px 6px rgba(0,0,0,.5);transition:transform .12s}
+.hc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:7px 7px 0 0;background:var(--k)}
+.hc.w{--k:#4d6f96;color:#a9c4e6} .hc.f{--k:#9c4652;color:#e3a3ac}
+.hc .ico{width:38px;height:38px;margin-top:4px;display:flex;align-items:center;justify-content:center}
+.hc .ico svg,.hc .ico img{width:100%;height:100%;object-fit:contain}
+.hc span{font-size:9.5px;line-height:1.1;text-align:center;color:var(--ink);margin-top:3px;overflow:hidden;max-height:22px}
+.hc.ok{transform:translateY(-6px);border-color:var(--k);box-shadow:0 0 10px color-mix(in srgb,var(--k) 60%,transparent)}
+.hc.dis{opacity:.4}
+.hand .empty{font-size:12px;color:var(--soft);padding:24px 6px}
+.scn{display:flex;gap:6px;align-items:flex-end}
+.scm{position:relative;width:46px;height:66px;border-radius:6px;overflow:hidden;border:1px solid var(--line);cursor:pointer;flex:none;background:#0f1619}
+.scm img,.scm .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scm span{position:absolute;left:0;right:0;bottom:0;font-size:8.5px;line-height:1.05;padding:8px 2px 2px;background:linear-gradient(transparent,rgba(0,0,0,.85));text-align:center}
+.scm.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red);transform:translateY(-5px)}
+.scm.back{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--soft)}
+.box{width:62px;height:66px;border-radius:7px;border:1px solid var(--line);background:linear-gradient(#141d21,#0c1214);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--soft);text-align:center;line-height:1.15;flex:none;box-shadow:inset 0 0 0 3px #0b1012,inset 0 0 0 4px #24302f}
+.box b{font-size:17px;color:var(--ink)}
+
+/* ===== màn trận ===== */
+.bt{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));--cw:max(92px,min(34vw,150px,calc((100vh - 400px) / 2.25)))}
+@supports (height:100svh){.bt{--cw:max(92px,min(34vw,150px,calc((100svh - 400px) / 2.25)))}}
+.bt-bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;filter:brightness(.38) saturate(.8) blur(1px)}
+.bt-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,16,18,.55),rgba(11,16,18,.15) 40%,rgba(11,16,18,.7))}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}
+.bt-f{display:flex;align-items:center;gap:10px;justify-content:center}
+.bt-f.top{margin-top:4px}
+.bt-card{display:flex;flex-direction:column;align-items:center}
+.hpl{display:flex;align-items:center;gap:6px;width:var(--cw);margin-bottom:4px;font-size:11px;color:var(--soft)}
+.hp{flex:1;height:9px;background:#05090a;border:1px solid #2a3538;border-radius:6px;overflow:hidden}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#8E2F3A,#C2454F);transition:width .45s}
+.hp.me i{background:linear-gradient(90deg,#3d7f8e,#8FD3E0)}
+.hpl b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.slots{display:flex;flex-direction:column;gap:6px}
+.sl{width:86px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:rgba(10,15,17,.82);display:flex;align-items:center;gap:5px;padding:4px 6px;font-size:10.5px;line-height:1.15;text-align:left}
+.sl .ico{width:24px;height:24px;flex:none;display:flex}
+.sl .ico svg,.sl .ico img{width:100%;height:100%;object-fit:contain}
+.sl.w{border-color:#3d5a7c;color:#a9c4e6} .sl.f{border-color:#7a3a44;color:#e3a3ac}
+.sl.empty{border-style:dashed;color:#3d4b4f}
+.sl.used{opacity:.38;text-decoration:line-through}
+.sl.can{border-color:var(--ice);color:var(--ice);box-shadow:0 0 10px rgba(143,211,224,.4);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 2px rgba(143,211,224,.2)}}
+.sl.buff{border-color:var(--ok);color:var(--ok);border-radius:40% 40% 40% 40%/50%;justify-content:center;text-align:center;flex-direction:column;gap:1px;width:80px}
+.sl.buff small{color:var(--soft);font-size:9.5px}
+.tags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:calc(var(--cw) + 10px);margin-top:3px;min-height:16px}
+.tag{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--soft);background:rgba(0,0,0,.45)}
+.tag.on{border-color:var(--ice);color:var(--ice)}
+.bt-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70px;padding:4px 6px;font-size:14px}
+.bt-mid .say{background:rgba(8,12,14,.8);border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:100%}
+.bt-mid .btn{max-width:260px;padding:9px;margin:6px 0 0}
+.bt-ctl{display:flex;gap:7px;align-items:stretch;margin-top:6px}
+.bt-ctl .eye{width:76px;flex:none;border:1px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 12%,#0d1316);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px;font-size:10px;letter-spacing:.12em}
+.bt-ctl .eye svg{width:56px;height:34px}
+.bt-ctl .st{flex:1;padding:12px 2px;border-radius:12px;border:1px solid var(--line);background:rgba(20,29,33,.92);font-size:15px;cursor:pointer}
+.bt-ctl .st small{display:block;font-size:10px;color:var(--soft);margin-top:2px}
+.bt-ctl .st:disabled{opacity:.3}
+.bt-ctl .st.a{border-color:#7a3a44} .bt-ctl .st.g{border-color:#3d5a7c} .bt-ctl .st.d{border-color:#3e6b5e}
+
+/* ảnh vũ khí ChatGPT có nền xám than: mờ dần mép cho hoà vào lá */
+.hc .ico img,.eqm img,.sl .ico img,.big-ico img{-webkit-mask-image:radial-gradient(circle,#000 48%,transparent 72%);mask-image:radial-gradient(circle,#000 48%,transparent 72%);transform:scale(1.35)}
+.hc.w .ico{width:48px;height:48px;margin-top:2px}
+/* ===== tấm trượt, toast ===== */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);border-top:1px solid var(--line);width:100%;max-width:520px;max-height:84vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--veil2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 .log p{margin:4px 0;font-size:13.5px}
 .rules p{margin:6px 0;font-size:14px}
 .rules h3{font-size:15px;margin:14px 0 4px}
+.info-head{display:flex;gap:12px;align-items:center}
+.info-head .big-ico{width:64px;height:64px;flex:none;border-radius:10px;border:1px solid var(--line);padding:8px;display:flex}
+.info-head .big-ico svg,.info-head .big-ico img{width:100%;height:100%;object-fit:contain}
+.ab{font-size:13px;color:var(--soft);margin-top:6px}.ab b{color:var(--ink)}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;--cw:100%}
+.pick-grid .it{display:flex;flex-direction:column;gap:4px}
+.pick-grid .it .ab{margin:0;font-size:12px}
+.pick-grid .ac.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.pick-grid .ac.sel2{border-color:var(--ice);box-shadow:0 0 0 2px var(--ice)}
+.pick-grid .it.off{opacity:.35}
 .foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:18px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
 .foot>div{max-width:520px;margin:0 auto}
 .foot .btn{margin:0}
+.bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);padding:6px 0 10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft)}
+.bar .t{letter-spacing:.14em;color:var(--ink)}
+.fan{display:flex;justify-content:center;margin:18px 0 22px;--cw:104px}
+.fan .ac{margin:0 -14px}
+.fan .ac:nth-child(1){transform:rotate(-9deg) translateY(10px)} .fan .ac:nth-child(3){transform:rotate(9deg) translateY(10px)} .fan .ac:nth-child(2){z-index:1}
+/* dải mắt Silas (chưa có SVG): loé art mắt sáng của card */
+.flash{position:fixed;left:0;right:0;top:34%;height:150px;z-index:50;pointer-events:none;background:#030503;border-top:1px solid #9CC79A;border-bottom:1px solid #9CC79A;overflow:hidden;animation:fl 2.4s ease forwards}
+.flash img{width:100%;height:auto;position:absolute;left:0;top:-34%;filter:drop-shadow(0 0 8px #9CC79A)}
+@keyframes fl{0%{opacity:0;transform:scaleY(.05)}12%{opacity:1;transform:scaleY(1)}80%{opacity:1}100%{opacity:0}}
+.dim{position:fixed;inset:0;z-index:45;background:rgba(2,3,4,.72);pointer-events:none;animation:dimIn .35s ease;transition:opacity .5s}.dim.out{opacity:0}@keyframes dimIn{from{opacity:0}}
+body>svg{z-index:51!important}
+.fx-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 </style>
 </head>
 <body>
@@ -528,60 +638,218 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.1';
+const GAME_VERSION = '0.2';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wait = ms => new Promise(r => setTimeout(r, AUTO ? 0 : ms));
 let G = null, ME = 0; // ME: bên người chơi đang cầm máy
 
-// ---------- vẽ ----------
-function starStr(cost) { const n = cost / 2; return '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : ''); }
+// ---------- hình ----------
+// Màu nhân vật lấy theo card nhân vật trên trang đọc (tools/card-nhan-vat/README.md).
+const MAU = { clevia: '#D4697E', luke: '#8EAEE3', leon: '#B4C2D0', riina: '#F0DCA8', silas: '#9CC79A', gerald: '#A49ACC', sylvie: '#F2946A', vesper: '#E27BC4' };
+// Dải hai mắt của trang đọc (mat.js là bản fx của trang đọc). Silas chưa có dải mắt: loé art mắt sáng của card.
+const EYE = { clevia: 'clevia-eye2', luke: 'luke-eye2', leon: 'leon-eye2', riina: 'riina-eye2', gerald: 'bong-eye2', sylvie: 'lens-eye2', vesper: 'mic-eye2' };
+// Ảnh đã có trong anh/: cảnh canh-<id>.webp, vũ khí vk-<id>.webp. Ảnh mới vẽ xong thì thêm id vào đây.
+const IMG_SCENE = new Set(['thanhpho', 'khachsan', 'lang', 'ham', 'ruong', 'giangduong', 'santap', 'sankhau']);
+const IMG_WEAPON = new Set(['kiem', 'xich', 'o', 'drone', 'quat', 'micro', 'kiemtre', 'daobep']);
+const SCENE_TINT = { sang: ['#3b4a55', '#1a232a'], toi: ['#1d2a3a', '#0b1018'], toihan: ['#0d1012', '#030405'] };
+const ICO = {
+  smoke: '<path d="M3 15c2-3 5-3 7 0s5 3 7 0 3-1 4 0M3 10c2-3 5-3 7 0s5 3 7 0 3-1 4 0"/>',
+  protect: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+  guard: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M8 11.5h8M12 7.5v8"/>',
+  teleport: '<circle cx="12" cy="12" r="8.5" stroke-dasharray="2 2.6"/><path d="M12 7v9M8.5 12.5L12 16l3.5-3.5"/>',
+  remedy: '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9" opacity=".5"/>',
+  lastbreath: '<path d="M2 12h5l2-5 3 10 2.5-6 1.5 1h6"/>',
+  adrenaline: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+  quickstep: '<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',
+  counter: '<path d="M18.5 9A7 7 0 1 0 19 14"/><path d="M19.5 3.5v5.5H14"/>',
+  steady: '<path d="M12 5v15M8 9h8M5 15c1 3.5 4 5 7 5s6-1.5 7-5"/><circle cx="12" cy="4" r="1.6"/>',
+  flare: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/>',
+  blackout: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.2 6.2 0 0 0 10 10z"/>',
+  decoy: '<circle cx="8.5" cy="7" r="3"/><path d="M3.5 20c0-4 2-7 5-7s5 3 5 7"/><circle cx="16" cy="7" r="3" stroke-dasharray="2 1.8"/><path d="M14.5 13.2c3 .3 5.5 3 5.5 6.8" stroke-dasharray="2 1.8"/>',
+};
+const WICO = {
+  kiem: '<path d="M20 4l-1.5 4.5-9 9-3-3 9-9z"/><path d="M5.5 13.5l5 5M7 17l-3 3"/>',
+  kiemtre: '<path d="M4.5 20.5L19 6M6.5 21L20.5 7.5"/><path d="M9 14.5l2 2M13 10.5l2 2M17.5 6l1.5 1.5"/>',
+  daobep: '<path d="M3 21l6.5-6.5"/><path d="M9.5 14.5L19.5 3c1.5 4-.5 8.5-5 11.5l-2.5 2.5z"/>',
+  xich: '<rect x="2" y="8.5" width="9" height="7" rx="3.5"/><rect x="8.5" y="8.5" width="9" height="7" rx="3.5"/><path d="M17.5 12h4.5"/>',
+  o: '<path d="M3 12a9 9 0 0 1 18 0c-1.5-1.2-3-1.2-4.5 0-1.5-1.2-3-1.2-4.5 0-1.5-1.2-3-1.2-4.5 0-1.5-1.2-3-1.2-4.5 0z"/><path d="M12 12v7a2 2 0 0 1-4 0M12 3V2"/>',
+  drone: '<rect x="9" y="10" width="6" height="4" rx="1.2"/><path d="M9 10.5L6 8M15 10.5L18 8M9 13.5L6 16M15 13.5l3 2.5"/><ellipse cx="5" cy="7.5" rx="3" ry="1"/><ellipse cx="19" cy="7.5" rx="3" ry="1"/><ellipse cx="5" cy="16.5" rx="3" ry="1"/><ellipse cx="19" cy="16.5" rx="3" ry="1"/>',
+  quat: '<path d="M12 20L2.5 9.5a13 13 0 0 1 19 0z"/><path d="M12 20L7.5 5.2M12 20V4M12 20l4.5-14.8"/>',
+  micro: '<circle cx="15.5" cy="8.5" r="4.5"/><path d="M12.5 11.8L4 20.5M13 7.5l5 2M14 5l2.5 6"/>',
+};
+const svg = (paths, vb = '0 0 24 24', sw = 1.5) => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+function cardIco(c) {
+  const k = c.slice(2);
+  if (c[0] === 'w') return IMG_WEAPON.has(k) ? `<img src="anh/vk-${k}.webp" alt="">` : svg(WICO[k]);
+  return svg(ICO[k]);
+}
+// mắt cho nút Skill: con mắt + hoa văn năng lực của người ngồi ghế (Clevia: ổ khoá như nháp)
+function eyeSvg(k) {
+  const c = MAU[k] || '#ccc';
+  const M = {
+    clevia: `<rect x="27.5" y="19" width="9" height="7.5" rx="1.4" fill="${c}" stroke="none"/><path d="M29.3 19v-2.6a2.7 2.7 0 0 1 5.4 0V19" stroke="${c}"/><circle cx="32" cy="22.2" r="1.1" fill="#0b0f12" stroke="none"/>`,
+    luke: `<circle cx="32" cy="20" r="5" stroke="${c}"/><circle cx="32" cy="20" r="1.7" fill="#E04A5A" stroke="none"/><path d="M32 12.5v3M32 24.5v3M24.5 20h3M36.5 20h3" stroke="${c}"/>`,
+    leon: `<ellipse cx="29.5" cy="20" rx="4.6" ry="2.8" stroke="${c}"/><ellipse cx="34.5" cy="20" rx="4.6" ry="2.8" stroke="${c}"/>`,
+    riina: `${[0, 1, 2, 3, 4, 5, 6].map(i => { const a = i / 7 * Math.PI * 2; return `<path d="M${32 + Math.cos(a) * 3} ${20 + Math.sin(a) * 3}L${(32 + Math.cos(a) * 8.5).toFixed(1)} ${(20 + Math.sin(a) * 8.5).toFixed(1)}" stroke="${c}" stroke-width=".9"/>`; }).join('')}<ellipse cx="32" cy="20" rx="1.4" ry="3.6" fill="#0b0f12" stroke="${c}"/>`,
+    gerald: `<circle cx="32" cy="20" r="6.5" stroke="${c}" stroke-dasharray="1.2 1.6"/><circle cx="32" cy="20" r="3.6" fill="#05040b" stroke="${c}"/>`,
+    sylvie: `<path d="M29 14.5h3a5.5 5.5 0 0 1 0 11h-3z" stroke="${c}"/><path d="M25 20h4" stroke="${c}"/>`,
+    silas: `<path d="M32 20a2.6 2.6 0 1 1 2.6-2.6 5.6 5.6 0 1 1-5.6 5.6 8 8 0 0 1 8-8" stroke="${c}"/>`,
+    vesper: `<circle cx="32" cy="20" r="6" stroke="${c}"/><path d="M27 18h10M26.5 21h11M29 15.5v9M32 14v12M35 15.5v9" stroke="${c}" stroke-width=".6"/><path d="M32 13.5l1.2 3h-2.4z" fill="${c}" stroke="none"/>`,
+  };
+  return `<svg viewBox="0 0 64 40" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20Q32 -5 61 20Q32 45 3 20z" stroke="${c}"/><path d="M8 16Q32 0 56 16" stroke="${c}" opacity=".45"/><circle cx="32" cy="20" r="10.5" stroke="${c}" opacity=".75"/>${M[k] || ''}</svg>`;
+}
+function sceneArt(sid) {
+  const s = D.SCENES.find(x => x.id === sid);
+  if (IMG_SCENE.has(sid)) return `<img src="anh/canh-${sid}.webp" alt="">`;
+  const [a, b] = SCENE_TINT[s.light];
+  return `<svg class="ph" viewBox="0 0 46 66" preserveAspectRatio="none"><defs><linearGradient id="g${sid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="46" height="66" fill="url(#g${sid})"/><path d="M0 46 L10 40 L18 44 L28 36 L38 42 L46 38 L46 66 L0 66z" fill="#000" opacity=".35"/><circle cx="34" cy="14" r="5" fill="none" stroke="#8FD3E0" stroke-width=".6" opacity=".5"/></svg>`;
+}
+function sceneBg(sid) {
+  if (IMG_SCENE.has(sid)) return `background-image:url(anh/canh-${sid}.webp)`;
+  const s = D.SCENES.find(x => x.id === sid), [a, b] = SCENE_TINT[s.light];
+  return `background:linear-gradient(${a},${b})`;
+}
+
+// ---------- dải mắt ----------
+let fxP = null;
+function loadFx() {
+  if (fxP) return fxP;
+  fxP = new Promise((res, rej) => {
+    document.body.setAttribute('data-lab', '1');
+    // mat-toc.js: tóc của dải mắt chỉ có ở Skill Lab trang đọc (Vesper); nạp trước mat.js
+    const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = () => { fxP = null; rej(new Error('không tải được ' + src)); }; document.body.appendChild(s); };
+    add('mat-toc.js', () => add('mat.js', () => res()));
+  });
+  return fxP;
+}
+// màn tối mờ sau dải mắt để chữ trên bàn không lộ qua
+function dimFor(ms) { const d = document.createElement('div'); d.className = 'dim'; document.body.appendChild(d); setTimeout(() => d.classList.add('out'), ms - 500); setTimeout(() => d.remove(), ms); }
+async function playEye(k) {
+  if (AUTO) return;
+  if (EYE[k]) {
+    try {
+      await loadFx();
+      if (window.a07fx) { dimFor(3200); window.a07fx(EYE[k], { ten: false, quiet: true }); }
+    } catch (e) {}
+    return;
+  }
+  const d = document.createElement('div'); d.className = 'flash'; d.innerHTML = `<img src="anh/nv-${k}-mat.webp" alt="">`; document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
+}
+
+// ---------- lá nhân vật ----------
+function starsHtml(cost) { const n = cost / 2; return '★'.repeat(Math.floor(n)) + (n % 1 ? '<span class="hf">★</span>' : ''); }
 function crackSvg(n) {
   if (!n) return '';
-  const paths = ['M8 0 L14 18 L10 30 L18 52', 'M100% 10', 'M120 0 L110 22 L118 36 L104 60', 'M0 70 L22 64 L30 74 L52 70', 'M200 90 L176 80 L170 92 L150 86'];
-  let s = '<svg class="crack" viewBox="0 0 200 100" preserveAspectRatio="none">';
   const ps = ['M12 0 L20 20 L14 34 L24 58', 'M150 0 L140 20 L150 34 L134 62', 'M0 72 L24 66 L32 78 L56 72', 'M200 88 L174 80 L168 92 L146 86', 'M86 100 L92 80 L84 70 L96 52'];
-  for (let i = 0; i < Math.min(n, ps.length); i++) s += `<path d="${ps[i]}" stroke="#C2454F" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/>`;
+  let s = '<svg class="crack" viewBox="0 0 200 100" preserveAspectRatio="none">';
+  for (let i = 0; i < Math.min(n, ps.length); i++) s += `<path d="${ps[i]}" stroke="#E0505C" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/>`;
   return s + '</svg>';
 }
-function livesStr(n) { return '♥'.repeat(Math.max(0, n)) + '<i>' + '♥'.repeat(Math.max(0, 3 - n)) + '</i>'; }
-function charCard(k, o = {}) {
-  const c = D.CHARS[k];
-  const face = o.face || 'san';
-  const ab = face === 'ban' ? c.ban : c.san;
-  const u = o.unit;
-  let fear = '';
-  if (u) fear = o.mine ? `<div class="fear">Fear ${u.fear}${u.fear ? ` · +${u.fear * 5}% Miss` : ''}</div>` : `<div class="fear">Fear ?</div>`;
-  return `<div class="card ${o.cls || ''}" ${o.attr || ''}>${u && o.mine ? crackSvg(u.fear) : ''}
-    <div class="nm"><span>${c.ten} <span class="he">${c.he}</span></span>${face === 'san' ? `<span class="st">${starStr(c.cost)}</span>` : '<span class="he">ngồi bàn</span>'}</div>
-    ${face === 'san' ? `<div class="stats"><span>ATK <b>${c.atk}</b></span><span>HP <b>${c.hp}</b></span><span>SPD <b>${c.spd}</b></span>${u ? `<span class="lives">${livesStr(u.lives)}</span>` : ''}</div>` : ''}
-    ${fear}
-    ${o.short ? '' : `<div class="ab"><b>${ab[0]}</b>: ${ab[1]}</div>${face === 'san' && o.habit ? `<div class="ab">Thói quen: ${c.thoi}</div>` : ''}`}
+function artCard(k, o = {}) {
+  const c = D.CHARS[k], ban = o.face === 'ban';
+  const num = (v, base) => v == null || v === base ? `<b>${base}</b>` : `<b class="${v > base ? 'up' : 'dn'}">${v}</b>`;
+  return `<div class="ac ${o.cls || ''}" style="--c:${MAU[k]}" ${o.attr || ''}>
+    <div class="ac-top"><span class="ac-st">${ban ? '<i>ngồi bàn</i>' : starsHtml(c.cost)}</span><span class="ac-nm">${c.ten}</span></div>
+    <div class="ac-art"><img src="anh/nv-${k}.webp" alt="${c.ten}" draggable="false">${o.unit && o.mine ? crackSvg(o.unit.fear) : ''}</div>
+    ${ban ? `<div class="ac-bot ban">${esc(c.ban[0])}</div>` : `<div class="ac-bot"><span>ATK ${num(o.atk, c.atk)}</span><i></i><span>SPD ${num(o.spd, c.spd)}</span></div>`}
   </div>`;
 }
-function chip(c, o = {}) {
-  const k = c.slice(2), w = c[0] === 'w';
-  const sub = w ? D.WEAPONS[k].mo : D.FN[k][1];
-  return `<button class="chip ${w ? 'w' : 'f'} ${o.cls || ''}" ${o.attr || ''}>${D.cardName(c)}<small>${esc(o.sub != null ? o.sub : sub)}</small></button>`;
+function eqChips(eq, rmIdx, showEmpty) {
+  eq = eq || { w: null, fns: [] };
+  let h = '';
+  if (eq.w) h += `<button class="eqm w ${rmIdx != null ? 'rm' : ''}" ${rmIdx != null ? `data-un="${rmIdx}|w:${eq.w}"` : `data-ci="w:${eq.w}"`}>${cardIco('w:' + eq.w)}</button>`;
+  else if (showEmpty) h += `<span class="eqm empty">${svg(WICO.kiem)}</span>`;
+  eq.fns.forEach(f => { h += `<button class="eqm f ${rmIdx != null ? 'rm' : ''}" ${rmIdx != null ? `data-un="${rmIdx}|f:${f}"` : `data-ci="f:${f}"`}>${cardIco('f:' + f)}</button>`; });
+  if (showEmpty) for (let i = eq.fns.length; i < 3; i++) h += `<span class="eqm empty"></span>`;
+  return h;
 }
-function sceneBox(sid, o = {}) {
-  const s = D.SCENES.find(x => x.id === sid);
-  return `<div class="scene ${o.cls || ''}" ${o.attr || ''}><b>${s.ten}</b><span class="lb">${D.LIGHT_TEN[s.light]} · ${s.open ? 'Thoáng' : 'Kín'}</span><div class="muted">${s.mo}</div></div>`;
+function unitHtml(p, i, o = {}) {
+  const u = p.units[i], mine = p.i === ME;
+  const fearTxt = mine ? (u.fear ? 'Fear ' + u.fear : '') : 'Fear ?';
+  return `<div class="un ${u.alive ? '' : 'dead'} ${o.cls || ''}" data-u="${p.i}:${i}">
+    ${artCard(u.char, { unit: u, mine })}
+    <div class="hearts">${[0, 1, 2].map(j => `<span class="${j < u.lives ? '' : 'off'}">♥</span>`).join('')}<small>${fearTxt}</small></div>
+    ${o.eq !== undefined ? `<div class="eqr">${eqChips(o.eq, o.rm ? i : null, o.empty)}</div>` : ''}
+  </div>`;
 }
-function sideMini(p, mine) {
-  return `<div class="side-h"><span>${mine ? 'Đội cậu' : esc(p.name)} · ngồi bàn: <b>${D.CHARS[p.table].ten}</b>${p.uses.table ? ` (còn ${p.uses.table})` : ''}</span><span>tay ${p.hand.length} · bộ ${p.deck.length}</span></div>
-  <div class="mini">${p.units.map(u => charCard(u.char, { unit: u, mine, short: true, cls: u.alive ? '' : 'dead', attr: `data-info="${u.char}"` })).join('')}</div>`;
+
+// ---------- bàn đấu (màn 1) ----------
+// o: { mid, cls(sideIdx,i), eq: {sideIdx: {i: eq}}, rm (bỏ được lá đã gắn ở quái mình), empty(i), onUnit(sideIdx,i),
+//      hand: { ok(c), onTap(c) }, left (lá còn trên tay), scenes: [id], selScene, onScene(id), ctx: {ctx, rerender, onRiina} }
+let CTX = null;
+function handHtml(cards, o) {
+  if (!cards.length) return '<span class="empty">Tay trống.</span>';
+  return cards.map(c => { const w = c[0] === 'w'; const ok = o.hand && o.hand.ok ? o.hand.ok(c) : null; return `<button class="hc ${w ? 'w' : 'f'} ${ok === true ? 'ok' : ok === false ? 'dis' : ''}" data-hc="${c}"><div class="ico">${cardIco(c)}</div><span>${esc(D.cardName(c))}</span></button>`; }).join('');
 }
-function topBar() { return `<div class="bar"><span class="t">DEADLY CARD</span><span>Lượt ${G.turn + 1}</span><button class="btn sm" data-act="menu">☰</button></div>`; }
-function board(inner) {
+function seatHtml(p, mine) {
+  const k = p.table, c = D.CHARS[k];
+  return `<div class="seat ${mine ? 'sa' : 'sb'}" style="--c:${MAU[k]}">
+    <div class="av" data-seat="${p.i}"><img src="anh/nv-${k}.webp" alt=""><b>${mine ? 'A' : 'B'}</b></div>
+    ${mine ? '' : `<button class="sk" data-skill="${p.i}"><span>SKILL</span></button><div class="seat-cap"><b>${esc(c.ban[0])}</b>${p.uses.table ? 'còn ' + p.uses.table + ' lần' : ''}</div>`}
+    ${mine ? `<button class="sk" data-skill="${p.i}">${eyeSvg(k)}<span>SKILL</span></button><div class="seat-cap"><b>${esc(c.ban[0])}</b>${p.uses.table ? 'còn ' + p.uses.table + ' lần' : (k === 'luke' ? 'tự bật khi thủ' : 'đã dùng')}</div>` : ''}
+  </div>`;
+}
+function board(o = {}) {
   const opp = G.sides[1 - ME], me = G.sides[ME];
-  $app.innerHTML = topBar() + sideMini(opp, false) + `<div id="stage">${inner}</div>` + sideMini(me, true);
-  bindCommon();
+  CTX = o.ctx || null;
+  const eqOf = (si, i) => o.eq && o.eq[si] ? (o.eq[si][i] || { w: null, fns: [] }) : undefined;
+  const scn = o.scenes ? o.scenes.map(s => { const sc = D.SCENES.find(x => x.id === s); return `<div class="scm ${o.selScene === s ? 'sel' : ''}" data-sc="${s}">${sceneArt(s)}<span>${esc(sc.ten)}</span></div>`; }).join('')
+    : [1, 2, 3].map(n => `<div class="scm back cb">Cảnh ${n}</div>`).join('');
+  const left = o.left || me.hand;
+  $app.innerHTML = `<div class="tbl">
+    <div class="tb-bar"><span>DEADLY CARD · Lượt ${G.turn + 1}</span><button data-act="menu">☰</button></div>
+    <div class="zone opp">${seatHtml(opp, false)}<div class="units">${opp.units.map((u, i) => unitHtml(opp, i, { cls: o.cls ? o.cls(opp.i, i) : '', eq: eqOf(opp.i, i) })).join('')}</div></div>
+    <div class="mid" id="stage">${o.mid || ''}</div>
+    <div class="zone me"><div class="units">${me.units.map((u, i) => unitHtml(me, i, { cls: o.cls ? o.cls(me.i, i) : '', eq: eqOf(me.i, i), rm: o.rm, empty: o.empty && o.empty(i) })).join('')}</div></div>
+    <div class="dock">
+      <div class="dk1"><div><div class="deck" data-deck><div class="cb"></div><div class="cb"></div><div class="cb"></div><b>${me.deck.length}</b></div><span class="lbl">Rút bài</span></div>
+        <div class="hand-wrap"><div class="hand">${handHtml(left, o)}</div><span class="lbl" style="text-align:left;padding-left:4px">Bài trên tay ${me.hand.length}/${D.HAND_MAX}${o.hand && o.hand.onTap ? ' · chạm để gắn, giữ để đọc' : ' · giữ để đọc'}</span></div></div>
+      <div class="dk2">${seatHtml(me, true)}<div><div class="scn">${scn}<div class="box"><b>${G.box.length}</b>Hộp bài<br>Cảnh</div></div></div></div>
+    </div></div>`;
+  bindBoard(o);
 }
-function bindCommon() {
-  $app.querySelectorAll('[data-info]').forEach(el => el.onclick = () => infoChar(el.dataset.info));
+function longPress(el, fn) {
+  let t = null;
+  el.addEventListener('pointerdown', () => { el._lp = false; t = setTimeout(() => { el._lp = true; fn(); }, 420); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => clearTimeout(t)));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+function bindBoard(o) {
   const m = $app.querySelector('[data-act="menu"]'); if (m) m.onclick = menu;
+  $app.querySelectorAll('[data-u]').forEach(el => {
+    const [si, i] = el.dataset.u.split(':').map(Number), u = G.sides[si].units[i];
+    longPress(el, () => infoChar(u.char, u, si === ME));
+    el.onclick = e => { if (el._lp) return; if (e.target.closest('[data-un],[data-ci]')) return; if (o.onUnit) o.onUnit(si, i); else infoChar(u.char, u, si === ME); };
+  });
+  $app.querySelectorAll('[data-hc]').forEach(el => {
+    longPress(el, () => cardInfo(el.dataset.hc));
+    el.onclick = () => { if (el._lp) return; if (o.hand && o.hand.onTap) o.hand.onTap(el.dataset.hc); else cardInfo(el.dataset.hc); };
+  });
+  $app.querySelectorAll('[data-ci]').forEach(el => el.onclick = e => { e.stopPropagation(); cardInfo(el.dataset.ci); });
+  $app.querySelectorAll('[data-un]').forEach(el => el.onclick = e => { e.stopPropagation(); if (o.onRemove) o.onRemove(el.dataset.un); });
+  $app.querySelectorAll('[data-sc]').forEach(el => {
+    longPress(el, () => sceneInfo(el.dataset.sc));
+    el.onclick = () => { if (el._lp) return; if (o.onScene) o.onScene(el.dataset.sc); else sceneInfo(el.dataset.sc); };
+  });
+  $app.querySelectorAll('[data-seat]').forEach(el => el.onclick = () => seatInfo(G.sides[+el.dataset.seat]));
+  $app.querySelectorAll('[data-skill]').forEach(el => el.onclick = () => skillTap(G.sides[+el.dataset.skill]));
+  const dk = $app.querySelector('[data-deck]'); if (dk) dk.onclick = () => toast(`Chồng bài còn ${G.sides[ME].deck.length} lá. Lượt công rút 2.`);
+}
+function seatInfo(p) {
+  const k = p.table, c = D.CHARS[k];
+  sheet(`<h2>Ghế ${p.i === ME ? 'A (cậu)' : 'B'}: ${c.ten}</h2><div style="--cw:150px;display:flex;gap:12px;align-items:flex-start">${artCard(k, { face: 'ban' })}<div><p style="margin:0"><b>${esc(c.ban[0])}</b></p><p class="muted" style="margin:4px 0">${esc(c.ban[1])}</p><p class="muted" style="font-size:13px">${p.uses.table ? 'Còn ' + p.uses.table + ' lần.' : (k === 'luke' ? 'Tự bật mỗi lượt thủ.' : 'Đã dùng hết.')}</p></div></div>`);
+}
+// bấm Skill ghế của mình: hiện dải mắt người ngồi ghế, rồi mở tấm kỹ năng (dùng được lúc này thì có nút)
+function skillTap(p) {
+  if (p.i !== ME) { seatInfo(p); return; }
+  playEye(p.table);
+  const c = D.CHARS[p.table];
+  const btns = CTX && CTX.ctx ? tableButtons(p, CTX.ctx) : '';
+  setTimeout(() => sheet(`<h2>${esc(c.ban[0])} <small>${c.ten} ngồi ghế A</small></h2><p class="muted">${esc(c.ban[1])}</p>
+    ${btns || `<p class="muted" style="font-size:13px">${p.table === 'luke' ? 'Linh cảm tự bật mỗi lượt cậu thủ.' : p.uses.table ? 'Lúc này chưa dùng được.' : 'Đã dùng hết.'}</p>`}`,
+    (el, close) => bindTable(el, p, () => { close(); CTX && CTX.rerender && CTX.rerender(); }, CTX && CTX.ctx, () => { close(); CTX.onRiina && CTX.onRiina(); })), EYE[p.table] ? 1500 : 900);
 }
 function sheet(html, bind) {
   $sheet.innerHTML = `<div class="sheet"><div>${html}<button class="btn" data-x>Đóng</button></div></div>`;
@@ -592,7 +860,22 @@ function sheet(html, bind) {
   return close;
 }
 function toast(t, ms = 1800) { if (AUTO) return; const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
-function infoChar(k) { sheet(`<h2>${D.CHARS[k].ten}</h2>${charCard(k, { habit: true })}<div style="height:8px"></div>${charCard(k, { face: 'ban' })}`); }
+function infoChar(k, u, mine) {
+  const c = D.CHARS[k];
+  sheet(`<h2>${c.ten} <small>${c.he}</small></h2><div style="--cw:150px;display:flex;gap:12px;align-items:flex-start">${artCard(k, { unit: u, mine })}<div style="font-size:13.5px">
+    <div>ATK <b>${c.atk}</b> · HP <b>${c.hp}</b> · SPD <b>${c.spd}</b></div><div class="muted">Cost ${starsHtml(c.cost)} (${c.cost})</div>
+    ${u ? `<div>Lives ${u.lives}/3 · Fear ${mine ? u.fear + (u.fear ? ` (+${u.fear * 5}% Miss)` : '') : '?'}</div>` : ''}
+    <div class="ab"><b>${esc(c.san[0])}</b>: ${esc(c.san[1])}</div><div class="ab"><b>Ngồi bàn, ${esc(c.ban[0])}</b>: ${esc(c.ban[1])}</div><div class="ab">Thói quen: ${esc(c.thoi)}</div></div></div>`);
+}
+function cardInfo(c) {
+  const k = c.slice(2), w = c[0] === 'w';
+  const txt = w ? D.WEAPONS[k].mo : D.FN[k][1];
+  sheet(`<div class="info-head"><div class="big-ico" style="color:${w ? '#a9c4e6' : '#e3a3ac'};border-color:${w ? '#4d6f96' : '#9c4652'}">${cardIco(c)}</div><div><h2 style="margin:0">${esc(D.cardName(c))}</h2><span class="muted">${w ? 'Vũ khí' : 'Chức năng' + (D.PASSIVE[k] ? ' · tự bật' : '')}</span></div></div><p>${esc(txt)}</p>`);
+}
+function sceneInfo(sid) {
+  const s = D.SCENES.find(x => x.id === sid);
+  sheet(`<div style="display:flex;gap:12px"><div class="scm" style="width:92px;height:132px;cursor:default">${sceneArt(sid)}</div><div><h2 style="margin:0 0 4px">${esc(s.ten)}</h2><p class="ice" style="margin:0">${D.LIGHT_TEN[s.light]} · ${s.open ? 'Thoáng' : 'Kín'}</p><p>${esc(s.mo)}</p></div></div>`);
+}
 function menu() {
   sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button><button class="btn" data-l>Nhật ký ván</button><button class="btn" data-q>Bỏ ván, về màn đầu</button>`, (el, close) => {
     el.querySelector('[data-r]').onclick = () => { close(); rulesSheet(); };
@@ -614,7 +897,9 @@ function rulesSheet() {
   <h3>Fear và Trauma</h3>
   <p>Chết trong trận: +1 Fear, giữ cả ván. Fear quái mình thấy, quái đối thủ ẩn tới biên bản cuối ván. Gặp lại kẻ vừa giết mình ngay lượt kế: −1 ATK (Trauma).</p>
   <h3>Hết lượt</h3>
-  <p>Thẻ của quái có ra trận trộn về bộ bài; thẻ của quái không ra trận trả về tay. Đổi bên công. Tay tối đa 7 lá.</p></div>`);
+  <p>Thẻ của quái có ra trận trộn về bộ bài; thẻ của quái không ra trận trả về tay. Đổi bên công. Tay tối đa 7 lá.</p>
+  <h3>Cầm máy</h3>
+  <p>Chạm lá để chọn, <b>giữ ngón tay</b> trên lá bài, lá cảnh hay quái để đọc chữ. Nút <b>Skill</b> là kỹ năng của người ngồi ghế.</p></div>`);
 }
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ G, ME, v: 1 })); } catch (e) {} }
 
@@ -624,11 +909,12 @@ function choose(render) { return new Promise(res => render(res)); }
 // ---------- màn đầu ----------
 function startScreen() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
-  $app.innerHTML = `<h1>ARTOS <b>DEADLY</b> CARD</h1><p class="sub">Sòng cá cược · bản chơi thử 0.1</p>
+  $app.innerHTML = `<h1>ARTOS <b>DEADLY</b> CARD</h1><p class="sub">Sòng cá cược · bản chơi thử ${GAME_VERSION}</p>
+  <div class="fan">${['luke', 'clevia', 'leon'].map(k => artCard(k)).join('')}</div>
   ${saved && saved.G && !saved.G.over ? `<button class="btn main" data-c>Chơi tiếp ván đang dở (lượt ${saved.G.turn + 1})</button>` : ''}
   <button class="btn ${saved && saved.G && !saved.G.over ? '' : 'main'}" data-n>Ván mới (đấu với máy)</button>
   <button class="btn" data-r>Luật chơi</button>
-  <p class="muted" style="font-size:13px;margin-top:20px">Bản thử đầu: đội bên kia do máy điều. Bộ bài tự xếp sẵn theo đội (vũ khí riêng, Kiếm tre, Dao bếp, 12 thẻ chức năng).</p>`;
+  <p class="muted" style="font-size:13px;margin-top:20px">Bản thử: đội bên kia do máy điều. Bộ bài tự xếp sẵn theo đội (vũ khí riêng, Kiếm tre, Dao bếp, 12 thẻ chức năng).</p>`;
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = pickTeam;
   $app.querySelector('[data-r]').onclick = rulesSheet;
@@ -641,23 +927,29 @@ async function pickTeam() {
     const cost = fighters.reduce((a, k) => a + D.CHARS[k].cost, 0);
     const step = fighters.length < 2 ? 1 : 2;
     $app.innerHTML = `<div class="bar"><span class="t">CHỌN ĐỘI</span><span><b class="red">${cost / 2}</b> / 8 ★</span></div>
-    <h2>${step === 1 ? 'Chọn 2 người chiến đấu' : 'Chọn 1 người ngồi bàn'} <small>${step === 1 ? 'tổng tối đa 8 sao' : 'dùng mặt bàn của thẻ'}</small></h2>
-    <div class="grid2">${keys.map(k => {
-      const isF = fighters.includes(k), isT = table === k;
-      const over = step === 1 && !isF && cost + D.CHARS[k].cost > D.BUDGET;
+    <h2>${step === 1 ? 'Chọn 2 người chiến đấu' : 'Chọn 1 người ngồi bàn'} <small>${step === 1 ? 'tổng tối đa 8 sao · giữ lá để đọc' : 'dùng mặt bàn của thẻ'}</small></h2>
+    <div class="pick-grid">${keys.map(k => {
+      const c = D.CHARS[k], isF = fighters.includes(k), isT = table === k;
+      const over = step === 1 && !isF && cost + c.cost > D.BUDGET;
       const off = (step === 1 && over) || (step === 2 && isF);
-      return charCard(k, { face: step === 2 && !isF ? 'ban' : 'san', cls: (isF ? 'sel' : '') + (isT ? ' sel2' : '') + (off ? ' off' : ''), attr: `data-k="${k}"`, short: false });
+      const ban = step === 2 && !isF;
+      return `<div class="it ${off ? 'off' : ''}" data-k="${k}">${artCard(k, { face: ban ? 'ban' : 'san', cls: (isF ? 'sel' : '') + (isT ? ' sel2' : '') })}
+        <div class="ab"><b>${esc(ban ? c.ban[0] : c.san[0])}</b>: ${esc(ban ? c.ban[1] : c.san[1])}</div></div>`;
     }).join('')}</div>
-    <div style="height:70px"></div>
+    <div style="height:80px"></div>
     <div class="foot"><div>${step === 1 ? `<button class="btn main" disabled>Chọn đủ 2 người (${fighters.length}/2)</button>` :
       `<div class="row"><button class="btn" data-back style="flex:1">Chọn lại</button><button class="btn main" data-go style="flex:2" ${table ? '' : 'disabled'}>Vào ván</button></div>`}</div></div>`;
-    $app.querySelectorAll('[data-k]').forEach(el => el.onclick = () => {
-      const k = el.dataset.k;
-      if (step === 1) {
-        if (fighters.includes(k)) fighters = fighters.filter(x => x !== k);
-        else if (cost + D.CHARS[k].cost <= D.BUDGET) fighters.push(k); else toast('Quá 8 sao');
-      } else { if (fighters.includes(k)) { fighters = fighters.filter(x => x !== k); table = null; } else table = k; }
-      render();
+    $app.querySelectorAll('[data-k]').forEach(el => {
+      longPress(el, () => infoChar(el.dataset.k));
+      el.onclick = () => {
+        if (el._lp) return;
+        const k = el.dataset.k;
+        if (step === 1) {
+          if (fighters.includes(k)) fighters = fighters.filter(x => x !== k);
+          else if (cost + D.CHARS[k].cost <= D.BUDGET) fighters.push(k); else toast('Quá 8 sao');
+        } else { if (fighters.includes(k)) { fighters = fighters.filter(x => x !== k); table = null; } else table = k; }
+        render();
+      };
     });
     const b = $app.querySelector('[data-back]'); if (b) b.onclick = () => { fighters = []; table = null; render(); };
     const g = $app.querySelector('[data-go]'); if (g) g.onclick = () => beginGame(fighters, table);
@@ -670,15 +962,11 @@ function beginGame(fighters, table) {
     { ctrl: AUTO ? 'ai' : 'human', name: 'Cậu', table, team: fighters },
     { ctrl: 'ai', name: 'Đội B', table: ai.table, team: ai.team }] });
   ME = 0; save();
-  const opp = G.sides[1];
-  $app.innerHTML = `<div class="bar"><span class="t">ĐỘI B</span></div><h2>Đối thủ của cậu</h2>
-  <div class="grid2">${opp.units.map(u => charCard(u.char, { habit: true, unit: u })).join('')}</div>
-  <h2>Ngồi bàn</h2>${charCard(opp.table, { face: 'ban' })}
-  <div class="big">Xúc xắc: cậu <span class="dice">${G.firstDice[0]}</span> · Đội B <span class="dice">${G.firstDice[1]}</span></div>
-  <p style="text-align:center">${G.first === ME ? 'Cậu công trước.' : 'Đội B công trước.'}</p>
-  <button class="btn main" data-go>Bắt đầu</button>`;
+  if (AUTO) return loop();
+  board({ mid: `<div class="big">Xúc xắc: cậu <span class="dice">${G.firstDice[0]}</span> · Đội B <span class="dice">${G.firstDice[1]}</span></div>
+    <p style="margin:2px 0">${G.first === ME ? 'Cậu công trước.' : 'Đội B công trước.'}</p><p class="hint">Giữ ngón tay trên quái để đọc chiêu và thói quen của họ.</p>
+    <button class="btn main" data-go>Bắt đầu</button>` });
   $app.querySelector('[data-go]').onclick = loop;
-  if (AUTO) loop();
 }
 
 // ---------- vòng ván ----------
@@ -686,7 +974,6 @@ async function loop() {
   while (!G.over) { save(); await playTurn(); }
   save(); endScreen();
 }
-const nameOf = (p, u) => D.CHARS[u.char].ten;
 function sideLabel(i) { return G.sides[i].ctrl === 'human' && i === ME ? 'Cậu' : G.sides[i].name; }
 
 async function playTurn() {
@@ -736,40 +1023,32 @@ function aiRiinaEquip(T, Pa) {
 }
 
 // ---------- trang bị (dùng cho cả công lẫn thủ) ----------
-function equipEditor(p, units, eq, cur, extra) {
-  // trả html; units: mảng index được trang bị
-  const used = new Set(); const usedCount = {};
+function handLeft(p, eq) {
+  const usedCount = {};
   for (const k in eq) for (const c of D.planCards(eq[k])) usedCount[c] = (usedCount[c] || 0) + 1;
-  const avail = {}; p.hand.forEach(c => avail[c] = (avail[c] || 0) + 1);
-  const left = []; Object.keys(avail).forEach(c => { for (let i = 0; i < avail[c] - (usedCount[c] || 0); i++) left.push(c); });
-  left.sort();
-  let html = units.map(i => {
-    const u = p.units[i], e = eq[i] || { w: null, fns: [] }, c = D.CHARS[u.char];
-    const sigOn = c.sig && e.w === c.sig;
-    return `<div class="slot ${cur === i ? 'cur' : ''}" data-slot="${i}"><h3><span>${c.ten}</span><span class="muted" style="font-weight:400;font-size:12px">${c.he === 'Manifest' ? (sigOn ? '<span class="ice">năng lực bật</span>' : 'cần ' + D.WEAPONS[c.sig].ten) : ''} ${cur === i ? '· đang chọn' : 'chạm để chọn'}</span></h3>
-    ${e.w ? chip('w:' + e.w, { attr: `data-un="${i}|w:${e.w}"`, sub: 'chạm để bỏ' }) : '<span class="muted" style="font-size:12px">chưa có vũ khí </span>'}
-    ${e.fns.map(f => chip('f:' + f, { attr: `data-un="${i}|f:${f}"`, sub: 'chạm để bỏ' })).join('')}
-    <span class="muted" style="font-size:12px">${e.fns.length}/3 chức năng</span></div>`;
-  }).join('');
-  const cu = cur != null ? p.units[cur] : null, ce = cur != null ? (eq[cur] || { w: null, fns: [] }) : null;
-  html += `<h2>Tay bài <small>chạm lá để gắn cho quái đang chọn</small></h2><div>${left.map(c => {
-    let ok = cu != null;
-    if (ok && c[0] === 'w') ok = !ce.w && D.canUse(cu.char, c.slice(2));
-    if (ok && c[0] === 'f') ok = ce.fns.length < 3;
-    return chip(c, { cls: ok ? '' : 'dis', attr: `data-add="${c}"` });
-  }).join('') || '<span class="muted">Tay trống.</span>'}</div>`;
-  return html;
+  const left = [];
+  p.hand.forEach(c => { if (usedCount[c]) usedCount[c]--; else left.push(c); });
+  return left.sort();
 }
-function bindEquip(root, p, eq, getCur, setCur, rerender) {
-  root.querySelectorAll('[data-slot]').forEach(el => el.onclick = e => { if (e.target.closest('[data-un]')) return; setCur(+el.dataset.slot); rerender(); });
-  root.querySelectorAll('[data-un]').forEach(el => el.onclick = e => { e.stopPropagation(); const [i, c] = el.dataset.un.split('|'); const q = eq[i]; if (c[0] === 'w') q.w = null; else q.fns.splice(q.fns.indexOf(c.slice(2)), 1); rerender(); });
-  root.querySelectorAll('[data-add]').forEach(el => el.onclick = () => {
-    const cur = getCur(); if (cur == null) { toast('Chọn quái trước'); return; }
-    const c = el.dataset.add, u = p.units[cur]; const q = eq[cur] || (eq[cur] = { w: null, fns: [] });
-    if (c[0] === 'w') { if (q.w) { toast('Mỗi quái 1 vũ khí'); return; } if (!D.canUse(u.char, c.slice(2))) { toast(D.CHARS[u.char].ten + ' không dùng được ' + D.cardName(c)); return; } q.w = c.slice(2); }
-    else { if (q.fns.length >= 3) { toast('Tối đa 3 chức năng'); return; } q.fns.push(c.slice(2)); }
-    rerender();
-  });
+function canAdd(p, eq, cur, c) {
+  if (cur == null) return false;
+  const u = p.units[cur], q = eq[cur] || { w: null, fns: [] };
+  if (c[0] === 'w') return !q.w && D.canUse(u.char, c.slice(2));
+  return q.fns.length < 3;
+}
+function addCard(p, eq, cur, c) {
+  if (cur == null) { toast('Chạm quái của cậu trước'); return false; }
+  const u = p.units[cur]; const q = eq[cur] || (eq[cur] = { w: null, fns: [] });
+  if (c[0] === 'w') { if (q.w) { toast('Mỗi quái 1 vũ khí'); return false; } if (!D.canUse(u.char, c.slice(2))) { toast(D.CHARS[u.char].ten + ' không dùng được ' + D.cardName(c)); return false; } q.w = c.slice(2); }
+  else { if (q.fns.length >= 3) { toast('Tối đa 3 chức năng'); return false; } q.fns.push(c.slice(2)); }
+  return true;
+}
+function removeCard(eq, key) { const [i, c] = key.split('|'); const q = eq[i]; if (!q) return; if (c[0] === 'w') q.w = null; else q.fns.splice(q.fns.indexOf(c.slice(2)), 1); }
+function sigNote(p, eq, cur) {
+  if (cur == null) return '';
+  const c = D.CHARS[p.units[cur].char], e = eq[cur] || { w: null, fns: [] };
+  if (c.he !== 'Manifest') return '';
+  return e.w === c.sig ? `<span class="ice">${c.ten}: ${esc(c.san[0])} bật</span>` : `<span class="muted">${c.ten} cần ${D.WEAPONS[c.sig].ten} để bật ${esc(c.san[0])}</span>`;
 }
 function tableButtons(p, ctx) {
   const t = p.table, n = p.uses.table; const out = [];
@@ -782,19 +1061,19 @@ function tableButtons(p, ctx) {
 function bindTable(root, p, rerender, ctx, onRiina) {
   root.querySelectorAll('[data-tb]').forEach(el => el.onclick = () => {
     const t = el.dataset.tb, opp = G.sides[1 - p.i];
-    if (t === 'gerald') { p.uses.table--; sheet(`<h2>Tách bóng</h2><p class="muted">Tay bài ${esc(opp.name)} lúc này:</p><div>${opp.hand.map(c => chip(c)).join('') || 'Tay trống.'}</div>`); rerender(); }
+    if (t === 'gerald') { p.uses.table--; rerender(); sheet(`<h2>Tách bóng</h2><p class="muted">Tay bài ${esc(opp.name)} lúc này:</p><div class="hand" style="flex-wrap:wrap">${handHtml(opp.hand, {})}</div>`, el2 => el2.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => cardInfo(b.dataset.hc))); }
     if (t === 'sylvie') {
       let out = null;
-      const draw2 = () => sheet(`<h2>Ra giá</h2><p>${out ? 'Chọn lá muốn lấy trong chồng bài:' : 'Chọn lá muốn bỏ:'}</p><div>${(out ? [...new Set(p.deck)].sort() : p.hand).map((c, i) => chip(c, { attr: `data-pk="${c}"` })).join('')}</div>`, (el2, close) => {
-        el2.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => {
-          if (!out) { out = b.dataset.pk; close(); draw2(); }
-          else { const c = b.dataset.pk; p.deck.splice(p.deck.indexOf(c), 1); p.hand.splice(p.hand.indexOf(out), 1); p.deck.push(out); D.shuffle(p.deck); p.hand.push(c); p.uses.table--; close(); toast('Đã đổi ' + D.cardName(out) + ' lấy ' + D.cardName(c)); rerender(); }
+      const draw2 = () => sheet(`<h2>Ra giá</h2><p>${out ? 'Chọn lá muốn lấy trong chồng bài:' : 'Chọn lá muốn bỏ:'}</p><div class="hand" style="flex-wrap:wrap">${handHtml(out ? [...new Set(p.deck)].sort() : p.hand, {})}</div>`, (el2, close) => {
+        el2.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => {
+          if (!out) { out = b.dataset.hc; close(); draw2(); }
+          else { const c = b.dataset.hc; p.deck.splice(p.deck.indexOf(c), 1); p.hand.splice(p.hand.indexOf(out), 1); p.deck.push(out); D.shuffle(p.deck); p.hand.push(c); p.uses.table--; close(); toast('Đã đổi ' + D.cardName(out) + ' lấy ' + D.cardName(c)); rerender(); }
         });
       });
       draw2();
     }
     if (t === 'silas') {
-      sheet(`<h2>Người nhắc cho cả hai</h2><p>Xoá 1 Fear của quái nào?</p><div class="grid2">${p.units.map((u, i) => u.alive && u.fear > 0 ? charCard(u.char, { unit: u, mine: true, short: true, attr: `data-sf="${i}"` }) : '').join('')}</div>`, (el2, close) => {
+      sheet(`<h2>Người nhắc cho cả hai</h2><p>Xoá 1 Fear của quái nào?</p><div class="units">${p.units.map((u, i) => u.alive && u.fear > 0 ? `<div data-sf="${i}">${artCard(u.char, { unit: u, mine: true })}<div class="muted" style="text-align:center">Fear ${u.fear}</div></div>` : '').join('')}</div>`, (el2, close) => {
         el2.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { const u = p.units[+b.dataset.sf]; u.fear--; p.uses.table--; G.log.push({ text: `Cậu dùng Người nhắc: xoá 1 Fear của ${D.CHARS[u.char].ten}.` }); close(); rerender(); });
       });
     }
@@ -814,23 +1093,30 @@ function humanAttack(T) {
   if (T.drawn) toast(`Cậu công. Rút ${T.drawn} lá.`); else toast('Cậu công. Không rút thêm được (tay đầy hoặc hết bài).');
   return choose(done => {
     const render = () => {
-      const units = plan.riina ? alive : (plan.att != null ? [plan.att] : []);
       const ready = plan.sid && (plan.riina || (plan.att != null && plan.tgt != null));
-      board(`<h2>Cậu công <small>chọn cảnh, quái, mục tiêu, trang bị</small></h2>
-      <div class="grid3">${T.flip.map(s => sceneBox(s, { cls: plan.sid === s ? 'sel' : '', attr: `data-sc="${s}"` })).join('')}</div>
-      ${plan.riina ? `<p class="ice">Tự ý: trang bị cả hai quái; chọn ai đánh ai sau khi Đội B úp bài.</p>` : `
-      <h2>Quái ra trận</h2><div class="grid2">${p.units.map((u, i) => charCard(u.char, { unit: u, mine: true, short: true, cls: (u.alive ? '' : 'dead') + (plan.att === i ? ' sel' : ''), attr: u.alive ? `data-me="${i}"` : '' })).join('')}</div>
-      <h2>Đánh ai</h2><div class="grid2">${opp.units.map((u, i) => charCard(u.char, { unit: u, short: true, cls: (u.alive ? '' : 'dead') + (plan.tgt === i ? ' sel' : ''), attr: u.alive ? `data-op="${i}"` : '' })).join('')}</div>`}
-      ${units.length ? '<h2>Trang bị</h2>' + equipEditor(p, units, plan.equip, cur) : '<p class="muted">Chọn quái ra trận để trang bị.</p><div>' + p.hand.map(c => chip(c)).join('') + '</div>'}
-      ${tableButtons(p, 'att')}
-      <div style="height:70px"></div>
-      <div class="foot"><div><button class="btn main" data-ok ${ready ? '' : 'disabled'}>Úp bài</button></div></div>`);
-      const st = $app.querySelector('#stage');
-      st.querySelectorAll('[data-sc]').forEach(el => el.onclick = () => { plan.sid = el.dataset.sc; render(); });
-      st.querySelectorAll('[data-me]').forEach(el => el.onclick = e => { e.stopPropagation(); const i = +el.dataset.me; if (plan.att !== i) { if (plan.att != null) delete plan.equip[plan.att]; plan.att = i; cur = i; } render(); });
-      st.querySelectorAll('[data-op]').forEach(el => el.onclick = e => { e.stopPropagation(); plan.tgt = +el.dataset.op; render(); });
-      bindEquip(st, p, plan.equip, () => cur, v => cur = v, render);
-      bindTable(st, p, render, 'att', () => { plan.riina = true; p.uses.table--; plan.att = null; plan.tgt = null; cur = alive[0]; render(); });
+      const sc = plan.sid ? D.SCENES.find(s => s.id === plan.sid) : null;
+      const units = plan.riina ? alive : (plan.att != null ? [plan.att] : []);
+      const eqMe = {}; units.forEach(i => eqMe[i] = plan.equip[i] || { w: null, fns: [] });
+      board({
+        ctx: { ctx: 'att', rerender: render, onRiina: () => { plan.riina = true; p.uses.table--; plan.att = null; plan.tgt = null; cur = alive[0]; playEye('riina'); render(); } },
+        mid: `<div class="big" style="font-size:17px">Cậu công</div>
+          <div class="steps"><span class="${plan.sid ? 'ok' : ''}">Cảnh</span>${plan.riina ? '<span class="ok">Tự ý</span>' : `<span class="${plan.att != null ? 'ok' : ''}">Quái của cậu</span><span class="${plan.tgt != null ? 'ok' : ''}">Đánh ai</span>`}<span class="${Object.keys(plan.equip).length ? 'ok' : ''}">Gắn bài</span></div>
+          <div class="hint">${sc ? `<b style="color:var(--ink)">${esc(sc.ten)}</b> · ${D.LIGHT_TEN[sc.light]} · ${sc.open ? 'Thoáng' : 'Kín'} · ${esc(sc.mo)}` : 'Chọn 1 trong 3 cảnh ở góc dưới.'}</div>
+          ${plan.riina ? '<div class="hint ice">Tự ý: trang bị cả hai quái, chọn ai đánh ai sau khi Đội B úp bài.</div>' : ''}
+          <div class="hint">${sigNote(p, plan.equip, cur)}</div>
+          <button class="btn main" data-ok ${ready ? '' : 'disabled'}>Úp bài</button>`,
+        cls: (si, i) => si === p.i ? ((plan.att === i || (plan.riina && cur === i)) ? 'sel' : (p.units[i].alive && plan.att == null && !plan.riina ? 'pick' : '')) : (plan.tgt === i ? 'tgt' : (opp.units[i].alive && plan.tgt == null && !plan.riina && plan.att != null ? 'pick' : '')),
+        eq: { [p.i]: eqMe }, rm: true, empty: i => cur === i,
+        onUnit: (si, i) => {
+          if (si === p.i) { if (!p.units[i].alive) return; if (plan.riina) { cur = i; } else if (plan.att !== i) { if (plan.att != null) delete plan.equip[plan.att]; plan.att = i; cur = i; } }
+          else { if (plan.riina) return; if (opp.units[i].alive) plan.tgt = i; }
+          render();
+        },
+        onRemove: key => { removeCard(plan.equip, key); render(); },
+        left: handLeft(p, plan.equip),
+        hand: { ok: c => canAdd(p, plan.equip, cur, c), onTap: c => { if (addCard(p, plan.equip, cur, c)) render(); } },
+        scenes: T.flip, selScene: plan.sid, onScene: s => { plan.sid = s; render(); },
+      });
       const ok = $app.querySelector('[data-ok]'); if (ok) ok.onclick = () => { if (!plan.riina) for (const k in plan.equip) if (+k !== plan.att) delete plan.equip[k]; done(plan); };
     };
     render();
@@ -841,12 +1127,14 @@ function humanRiinaPick(T) {
   return choose(done => {
     let a = null, t = null;
     const render = () => {
-      board(`<h2>Tự ý <small>Đội B đã úp bài. Giờ chọn ai đánh ai.</small></h2>
-      <h2>Quái ra trận</h2><div class="grid2">${p.units.map((u, i) => charCard(u.char, { unit: u, mine: true, short: true, cls: a === i ? 'sel' : '', attr: `data-me="${i}"` })).join('')}</div>
-      <h2>Đánh ai</h2><div class="grid2">${opp.units.map((u, i) => charCard(u.char, { unit: u, short: true, cls: t === i ? 'sel' : '', attr: `data-op="${i}"` })).join('')}</div>
-      <div class="foot"><div><button class="btn main" data-ok ${a != null && t != null ? '' : 'disabled'}>Lật bài</button></div></div>`);
-      $app.querySelectorAll('[data-me]').forEach(el => el.onclick = e => { e.stopPropagation(); a = +el.dataset.me; render(); });
-      $app.querySelectorAll('[data-op]').forEach(el => el.onclick = e => { e.stopPropagation(); t = +el.dataset.op; render(); });
+      board({
+        mid: `<div class="big" style="font-size:17px">Tự ý</div><div class="hint">Đội B đã úp bài. Giờ chạm quái của cậu rồi chạm quái bên kia.</div><button class="btn main" data-ok ${a != null && t != null ? '' : 'disabled'}>Lật bài</button>`,
+        cls: (si, i) => si === p.i ? (a === i ? 'sel' : '') : (t === i ? 'tgt' : ''),
+        eq: { [p.i]: T.att.equip },
+        onUnit: (si, i) => { if (si === p.i) a = i; else t = i; render(); },
+        scenes: T.flip, selScene: T.att.sid, onScene: s => sceneInfo(s),
+        left: p.hand.filter(() => true),
+      });
       const ok = $app.querySelector('[data-ok]'); if (ok) ok.onclick = () => { T.att.att = a; T.att.tgt = t; done(); };
     };
     render();
@@ -861,16 +1149,22 @@ function humanDefend(T) {
   let cur = alive[0];
   return choose(done => {
     const render = () => {
-      board(`<h2>Cậu thủ <small>Đội B đã úp bài</small></h2>
-      <p class="muted" style="margin:0 0 6px">Đoán xem họ nhắm ai và chọn cảnh nào trong 3 tấm. Trang bị cho một hoặc cả hai quái; thẻ của quái không bị đánh sẽ về lại tay.${p.table === 'luke' ? ' <span class="ice">Linh cảm: quái bị nhắm sẽ thấy thế pha 1 của bên công.</span>' : ''}</p>
-      <div class="grid3">${T.flip.map(s => sceneBox(s)).join('')}</div>
-      <h2>Trang bị</h2>${equipEditor(p, alive, plan.equip, cur)}
-      ${tableButtons(p, 'def')}
-      <div style="height:70px"></div>
-      <div class="foot"><div><button class="btn main" data-ok>Úp bài</button></div></div>`);
-      const st = $app.querySelector('#stage');
-      bindEquip(st, p, plan.equip, () => cur, v => cur = v, render);
-      bindTable(st, p, render, 'def');
+      const eqMe = {}; alive.forEach(i => eqMe[i] = plan.equip[i] || { w: null, fns: [] });
+      board({
+        ctx: { ctx: 'def', rerender: render },
+        mid: `<div class="big" style="font-size:17px">Cậu thủ</div>
+          <div class="hint">Đội B đã úp bài. Đoán họ nhắm ai, chọn cảnh nào trong 3 tấm. Chạm quái của cậu rồi chạm lá để gắn; thẻ của quái không bị đánh sẽ về lại tay.</div>
+          ${p.table === 'luke' ? '<div class="hint ice">Linh cảm: quái bị nhắm sẽ thấy thế pha 1 của bên công.</div>' : ''}
+          <div class="hint">${sigNote(p, plan.equip, cur)}</div>
+          <button class="btn main" data-ok>Úp bài</button>`,
+        cls: (si, i) => si === p.i && cur === i ? 'sel' : '',
+        eq: { [p.i]: eqMe }, rm: true, empty: i => cur === i,
+        onUnit: (si, i) => { if (si === p.i && p.units[i].alive) { cur = i; render(); } else infoChar(G.sides[si].units[i].char, G.sides[si].units[i], si === ME); },
+        onRemove: key => { removeCard(plan.equip, key); render(); },
+        left: handLeft(p, plan.equip),
+        hand: { ok: c => canAdd(p, plan.equip, cur, c), onTap: c => { if (addCard(p, plan.equip, cur, c)) render(); } },
+        scenes: T.flip,
+      });
       $app.querySelector('[data-ok]').onclick = () => done(plan);
     };
     render();
@@ -893,15 +1187,21 @@ async function reveal(T) {
   const attEq = T.att.equip[T.att.att] || { w: null, fns: [] }, defEq = T.def.equip[T.tgt] || { w: null, fns: [] };
   T.uA = { char: a.char, w: attEq.w, fns: attEq.fns.slice(), fear: a.fear, traumaVs: a.killedTurn === G.turn - 1 ? a.killedBy : null };
   T.uD = { char: d.char, w: defEq.w, fns: defEq.fns.slice(), fear: d.fear, traumaVs: d.killedTurn === G.turn - 1 ? d.killedBy : null };
-  const guessed = T.def.equip[T.tgt] && (T.def.equip[T.tgt].w || T.def.equip[T.tgt].fns.length);
-  const html = `<h2>Lật bài</h2>${sceneBox(T.att.sid, { cls: 'sel' })}
-    <div class="ev"><b>${sideLabel(T.ai)}</b> gửi <b>${D.CHARS[a.char].ten}</b> (${eqText(attEq)})</div>
-    <div class="ev"><b>${sideLabel(T.di)}</b>: <b>${D.CHARS[d.char].ten}</b> ra đỡ (${eqText(defEq)})${T.leonGuard ? ' · Xích Nối: Leon vào đỡ thay' : ''}</div>
-    ${T.geraldPeek ? '<p class="muted">Đội B dùng Tách bóng nhìn trộm tay bài cậu.</p>' : ''}
-    ${Pd.ctrl === 'human' ? `<p class="${guessed ? 'ice' : 'red'}">${guessed ? 'Cậu đoán trúng quái bị nhắm.' : 'Quái bị nhắm không có trang bị.'}</p>` : ''}
-    <div class="foot"><div><button class="btn main" data-ok>Vào trận</button></div></div>`;
-  board(html);
   if (AUTO) return;
+  const guessed = T.def.equip[T.tgt] && (T.def.equip[T.tgt].w || T.def.equip[T.tgt].fns.length);
+  const sc = D.SCENES.find(s => s.id === T.att.sid);
+  board({
+    mid: `<div class="big" style="font-size:17px">Lật bài</div>
+      <div class="hint"><b style="color:var(--ink)">${esc(sc.ten)}</b> · ${D.LIGHT_TEN[sc.light]} · ${sc.open ? 'Thoáng' : 'Kín'} · ${esc(sc.mo)}</div>
+      <div class="hint"><b style="color:var(--ink)">${sideLabel(T.ai)}</b> gửi <b style="color:var(--ink)">${D.CHARS[a.char].ten}</b> đánh <b style="color:var(--ink)">${D.CHARS[d.char].ten}</b>${T.leonGuard ? ' · Xích Nối: Leon vào đỡ thay' : ''}</div>
+      ${T.geraldPeek ? '<div class="hint">Đội B dùng Tách bóng nhìn trộm tay bài cậu.</div>' : ''}
+      ${Pd.ctrl === 'human' ? `<div class="hint ${guessed ? 'ice' : 'red'}">${guessed ? 'Cậu đoán trúng quái bị nhắm.' : 'Quái bị nhắm không có trang bị.'}</div>` : ''}
+      <button class="btn main" data-ok>Vào trận</button>`,
+    cls: (si, i) => (si === T.ai && i === T.att.att) ? 'sel' : (si === T.di && i === T.tgt) ? 'tgt' : 'off',
+    eq: { [T.ai]: { [T.att.att]: attEq }, [T.di]: { [T.tgt]: defEq } },
+    scenes: T.flip, selScene: T.att.sid,
+  });
+  if (T.geraldPeek) playEye('gerald');
   await choose(done => { $app.querySelector('[data-ok]').onclick = done; });
 }
 function confirmSheet(title, text, yes, no) {
@@ -914,21 +1214,13 @@ function confirmSheet(title, text, yes, no) {
 }
 function pickFnSheet(title, text, fns, skip) {
   return new Promise(res => {
-    $sheet.innerHTML = `<div class="sheet"><div><h2>${esc(title)}</h2><p>${esc(text)}</p><div>${fns.map(f => chip('f:' + f, { attr: `data-f="${f}"` })).join('')}</div>${skip ? `<button class="btn" data-n>${esc(skip)}</button>` : ''}</div></div>`;
-    $sheet.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { $sheet.innerHTML = ''; res(b.dataset.f); });
+    $sheet.innerHTML = `<div class="sheet"><div><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="hand" style="flex-wrap:wrap">${handHtml(fns.map(f => 'f:' + f), {})}</div>${skip ? `<button class="btn" data-n>${esc(skip)}</button>` : ''}</div></div>`;
+    $sheet.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => { $sheet.innerHTML = ''; res(b.dataset.hc.slice(2)); });
     const n = $sheet.querySelector('[data-n]'); if (n) n.onclick = () => { $sheet.innerHTML = ''; res(null); };
   });
 }
 
-// ---------- trận 3 pha ----------
-function fighterHtml(s, mine, label) {
-  const c = D.CHARS[s.char];
-  const st = []; if (s.dodgeBonus) st.push('+2 sau né'); if (s.riinaBonus) st.push(`+${s.riinaBonus} ATK (Riina)`); if (s.absorb) st.push(`chặn ${s.absorb} đòn`); if (s.parasolBlock) st.push('ô sẵn sàng'); if (s.protect) st.push('Protect'); if (s.counter && !s.counterUsed) st.push('Counter'); if (s.steady) st.push('Steady'); if (s.flying) st.push('đang bay'); if (s.chain) st.push('Xích'); if (s.trauma) st.push('Trauma −1'); if (s.lastDodge) st.push('vừa Dodge');
-  return `<div class="fighter"><div style="flex:1"><div><b>${c.ten}</b> <span class="muted" style="font-size:12px">${label}</span></div>
-    <div class="hp ${mine ? 'me' : ''}"><i style="width:${Math.max(0, s.hp) / s.maxHp * 100}%"></i></div>
-    <div class="stats"><span>HP <b>${Math.max(0, s.hp)}</b>/${s.maxHp}</span><span>ATK <b>${s.atk}</b></span><span>SPD <b>${s.spd}</b></span><span>Fear <b>${mine ? s.fear : '?'}</b></span></div>
-    <div>${s.fns.map(f => `<span class="tag">${D.FN[f][0]}</span>`).join('')}${st.map(t => `<span class="tag on">${t}</span>`).join('')}</div></div></div>`;
-}
+// ---------- trận 3 pha (màn 2) ----------
 async function battle(T) {
   const Pa = G.sides[T.ai], Pd = G.sides[T.di];
   const scene = D.SCENES.find(s => s.id === T.att.sid);
@@ -941,12 +1233,14 @@ async function battle(T) {
   for (const i of [T.ai, T.di]) {
     const me = side(i), o = opp(i), P = G.sides[i];
     if (me.char === 'clevia' && o.fns.length) {
+      if (P.ctrl === 'human' && !AUTO) battleView(T, st, { mid: `<div class="say">Unlock: Clevia gỡ 1 lá chức năng của đối thủ.</div>`, ctl: 'none', notes, rows: [] });
       const f = P.ctrl === 'human' ? await pickFnSheet('Unlock', 'Gỡ 1 lá chức năng của đối thủ, lá đó vô hiệu trận này.', o.fns.slice()) : D.stripBest(o.fns);
       D.stripFn(o, f); notes.push(`Unlock: ${D.CHARS[me.char].ten} gỡ ${D.FN[f][0]}.`);
     }
     if (P.table === 'clevia' && P.uses.table > 0 && o.fns.length) {
+      if (P.ctrl === 'human' && !AUTO) { battleView(T, st, { mid: `<div class="say">Gỡ (Clevia ngồi bàn): huỷ 1 lá chức năng đối thủ vừa lật?</div>`, ctl: 'none', notes, rows: [] }); }
       const f = P.ctrl === 'human' ? await pickFnSheet('Gỡ', `Dùng Gỡ (còn ${P.uses.table})? Huỷ 1 lá chức năng đối thủ vừa lật.`, o.fns.slice(), 'Để dành') : D.stripBest(o.fns);
-      if (f) { D.stripFn(o, f); P.uses.table--; notes.push(`Gỡ (${sideLabel(i)} ngồi bàn): huỷ ${D.FN[f][0]}.`); }
+      if (f) { D.stripFn(o, f); P.uses.table--; notes.push(`Gỡ (${sideLabel(i)} ngồi bàn): huỷ ${D.FN[f][0]}.`); if (!AUTO) playEye('clevia'); }
     }
   }
   T.vesperUsed = {};
@@ -989,7 +1283,7 @@ async function battle(T) {
     }
     side(T.ai).lastDodge = s[T.ai] === 2; side(T.di).lastDodge = s[T.di] === 2;
     const rlA = s[T.ai] === 0 ? D.rollD20(A) : null, rlB = s[T.di] === 0 ? D.rollD20(B) : null;
-    const hpA = A.hp, hpB = B.hp; const dA0 = A.dealt, dB0 = B.dealt;
+    const dA0 = A.dealt, dB0 = B.dealt;
     const ev = [];
     D.phase(st, s[T.ai], s[T.di], rlA ? rlA.res : 1, rlB ? rlB.res : 1, ev);
     rows.push({ ph, act: { a: act[T.ai], d: act[T.di] }, s: [s[T.ai], s[T.di]], rl: [rlA, rlB], got: [A.dealt - dA0, B.dealt - dB0], ev: ev.map(([w, t]) => `${D.CHARS[w.char].ten}: ${t}`) });
@@ -1012,8 +1306,8 @@ function bName(T, i) {
   return n + ' (' + sideLabel(i === 0 ? T.ai : T.di) + ')';
 }
 function histHtml(T, rows, notes) {
-  if (!rows.length && !notes.length) return '';
-  return `<h2 style="margin-top:18px">Diễn biến</h2>${rows.slice().reverse().map(r => rowText(T, r)).join('')}${notes.map(n => `<div class="ev">${n}</div>`).join('')}`;
+  if (!rows.length && !notes.length) return '<p class="muted">Chưa có gì.</p>';
+  return `${rows.slice().reverse().map(r => rowText(T, r)).join('')}${notes.map(n => `<div class="ev">${n}</div>`).join('')}`;
 }
 function rowText(T, r) {
   const nm = i => bName(T, i);
@@ -1025,26 +1319,82 @@ function rowText(T, r) {
   const acts = [r.act.a ? `${nm(0)} bật ${D.FN[r.act.a][0]}` : '', r.act.d ? `${nm(1)} bật ${D.FN[r.act.d][0]}` : ''].filter(Boolean).join(' · ');
   return `<div class="ev"><b>Pha ${r.ph}</b>${acts ? ` <span class="muted">(${acts})</span>` : ''}<br>${part(0)} · ${part(1)}<br>${nm(0)} gây <b>${r.got[0]}</b>, ${nm(1)} gây <b>${r.got[1]}</b>${r.ev.length ? `<br><span class="muted">${r.ev.join('; ')}</span>` : ''}</div>`;
 }
-function arenaHtml(T, st, A, B, ph) {
-  const hiIsAtt = G.sides[T.ai].ctrl === 'human' && T.ai === ME;
-  const top = hiIsAtt ? B : A, bot = hiIsAtt ? A : B;
-  const topMine = false, botMine = G.sides[hiIsAtt ? T.ai : T.di].i === ME;
-  const lt = D.lightAt(st);
-  return `<div class="arena"><div class="muted" style="font-size:12.5px;text-align:center">${st.scene.ten} · ${D.LIGHT_TEN[lt]} · ${st.scene.open ? 'Thoáng' : 'Kín'}</div>
-    <div class="phase-dots">${[1, 2, 3].map(i => `<i class="${i <= ph ? 'on' : ''}"></i>`).join('')}</div>
-    ${fighterHtml(top, topMine, (top === A ? sideLabel(T.ai) + ' · công' : sideLabel(T.di) + ' · thủ'))}<div style="height:6px"></div>${fighterHtml(bot, botMine, (bot === A ? sideLabel(T.ai) + ' · công' : sideLabel(T.di) + ' · thủ'))}</div>`;
+// ô vũ khí + chức năng: lá đã bật hoặc bị gỡ thì mờ, lá bật được lúc này thì sáng (chạm để bật)
+function slotsHtml(orig, s, can) {
+  const left = s.fns.slice();
+  let h = orig.w ? `<div class="sl w" data-ci="w:${orig.w}"><span class="ico">${cardIco('w:' + orig.w)}</span>${esc(D.WEAPONS[orig.w].ten)}</div>` : `<div class="sl w empty"><span class="ico">${svg(WICO.kiem)}</span>Weapon</div>`;
+  const fns = orig.fns.slice(); const n = Math.max(2, fns.length);
+  for (let k = 0; k < n; k++) {
+    const f = fns[k];
+    if (!f) { h += `<div class="sl f empty">Function ${k + 1}</div>`; continue; }
+    const j = left.indexOf(f), still = j >= 0; if (still) left.splice(j, 1);
+    const on = still && can && can.includes(f);
+    h += `<div class="sl f ${still ? '' : 'used'} ${on ? 'can' : ''}" ${on ? `data-fn="${f}"` : `data-ci="f:${f}"`}><span class="ico">${cardIco('f:' + f)}</span>${esc(D.FN[f][0])}${D.PASSIVE[f] && still ? '<br><small style="opacity:.7">tự bật</small>' : ''}</div>`;
+  }
+  return `<div class="slots">${h}</div>`;
+}
+function tagsOf(s) {
+  const st = []; if (s.dodgeBonus) st.push('+2 sau né'); if (s.riinaBonus) st.push(`+${s.riinaBonus} ATK`); if (s.absorb) st.push(`chặn ${s.absorb} đòn`); if (s.parasolBlock) st.push('ô sẵn sàng'); if (s.protect) st.push('Protect'); if (s.counter && !s.counterUsed) st.push('Counter'); if (s.steady) st.push('Steady'); if (s.flying) st.push('đang bay'); if (s.chain) st.push('Xích'); if (s.trauma) st.push('Trauma −1'); if (s.lastDodge) st.push('vừa Dodge');
+  return `<div class="tags">${st.map(t => `<span class="tag on">${t}</span>`).join('')}</div>`;
+}
+// cảnh có lợi cho quái này thì hiện ô Buff địa hình (nháp: "nếu có")
+function buffOf(s, st) {
+  const id = st.scene.id;
+  if (id === 'thanhpho' && s.flying) return 'Kẻ bay +1 SPD';
+  if (id === 'ham' && s.char === 'luke') return 'Luke +1 ATK';
+  if (id === 'ruong' && s.char === 'silas' && s.w === 'quat') return 'Gió mạnh +1';
+  if (id === 'giangduong' && s.char === 'gerald') return 'Đòn từ bóng +1';
+  if (id === 'santap' && (s.w === 'kiem' || s.w === 'kiemtre')) return 'Kiếm +1 ATK';
+  if (id === 'sankhau' && st.phase === 1) return 'Đèn rọi pha 1';
+  return null;
+}
+function fighterCard(s, st, mine) {
+  const c = D.CHARS[s.char];
+  return `<div class="bt-card"><div class="hpl"><span>HP</span><div class="hp ${mine ? 'me' : ''}"><i style="width:${Math.max(0, s.hp) / s.maxHp * 100}%"></i></div><b>${Math.max(0, s.hp)}/${s.maxHp}</b></div>
+    ${artCard(s.char, { atk: D.effAtk ? D.effAtk(s, st) : s.atk, spd: s.spd, cls: '', attr: `data-bi="${s.char}"` })}${tagsOf(s)}
+    ${mine ? (s.fear ? `<div class="muted" style="font-size:11px">Fear ${s.fear}</div>` : '') : '<div class="muted" style="font-size:11px">Fear ?</div>'}</div>`;
+}
+// o: { mid, ctl: 'act'|'stance'|'next'|'none', can: [fn], onFn(f), onStance(i), dodge, notes, rows, onSkill }
+function battleView(T, st, o) {
+  const hi = G.sides[T.ai].ctrl === 'human' && T.ai === ME ? T.ai : T.di;
+  const mine = hi === T.ai ? st.A : st.B, theirs = hi === T.ai ? st.B : st.A;
+  const origMe = hi === T.ai ? T.uA : T.uD, origOpp = hi === T.ai ? T.uD : T.uA;
+  const me = G.sides[ME], sc = st.scene, lt = D.lightAt(st), ph = st.phase;
+  const buff = buffOf(mine, st);
+  const stanceBtns = ['Attack', 'Guard', 'Dodge'].map((n, i) => {
+    const dis = o.ctl !== 'stance' || (i === 2 && mine.lastDodge);
+    const sub = i === 0 ? 'gây đủ DMG' : i === 1 ? 'nhận nửa, trả 1' : (mine.lastDodge ? 'vừa Dodge rồi' : (D.effSpd(mine, theirs) >= D.effSpd(theirs, mine) ? 'né được' : 'chậm hơn, sẽ hụt'));
+    return `<button class="st ${'agd'[i]}" data-s="${i}" ${dis ? 'disabled' : ''}>${n}<small>${sub}</small></button>`;
+  }).join('');
+  $app.innerHTML = `<div class="bt">
+    <div class="bt-bg" style="${sceneBg(sc.id)}"></div>
+    <div class="tb-bar"><span>${esc(sc.ten)} · ${D.LIGHT_TEN[lt]} · ${sc.open ? 'Thoáng' : 'Kín'}</span><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= ph ? 'on' : ''}"></i>`).join('')}</span><button data-hist>Diễn biến</button></div>
+    <div class="bt-f top">${slotsHtml(origOpp, theirs, null)}${fighterCard(theirs, st, false)}</div>
+    <div class="bt-mid">${o.mid || ''}</div>
+    <div class="bt-f bot">${buff ? `<div class="sl buff">${esc(buff)}<small>Buff địa hình</small></div>` : ''}${fighterCard(mine, st, true)}${slotsHtml(origMe, mine, o.ctl === 'act' ? o.can : null)}</div>
+    <div class="bt-ctl" style="--c:${MAU[me.table]}"><button class="eye" data-bskill>${eyeSvg(me.table)}<span>SKILL</span></button>${stanceBtns}</div>
+  </div>`;
+  $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}`);
+  $app.querySelectorAll('[data-ci]').forEach(el => el.onclick = () => cardInfo(el.dataset.ci));
+  $app.querySelectorAll('[data-bi]').forEach(el => el.onclick = () => infoChar(el.dataset.bi));
+  $app.querySelectorAll('[data-fn]').forEach(el => el.onclick = () => o.onFn && o.onFn(el.dataset.fn));
+  $app.querySelectorAll('[data-s]').forEach(el => el.onclick = () => o.onStance && o.onStance(+el.dataset.s));
+  $app.querySelector('[data-bskill]').onclick = () => {
+    if (o.onSkill) { o.onSkill(); return; }
+    playEye(me.table);
+    const c = D.CHARS[me.table];
+    setTimeout(() => sheet(`<h2>${esc(c.ban[0])} <small>${c.ten} ngồi ghế A</small></h2><p class="muted">${esc(c.ban[1])}</p><p class="muted" style="font-size:13px">${me.table === 'luke' ? 'Linh cảm tự bật pha 1 khi cậu thủ.' : me.uses.table ? 'Trong trận này chưa dùng được.' : 'Đã dùng hết.'}</p>`), EYE[me.table] ? 1500 : 900);
+  };
+  const nx = $app.querySelector('[data-next]'); if (nx && o.onNext) nx.onclick = o.onNext;
+  const nb = $app.querySelector('[data-nofn]'); if (nb && o.onFn) nb.onclick = () => o.onFn(null);
 }
 function humanActivate(T, st, hi, me, o, ph, rows, notes) {
   const isDef = hi === T.di;
   const can = me.fns.filter(f => D.canActivate(f, me, isDef));
   if (!can.length) return Promise.resolve(null);
   return choose(done => {
-    board(`${arenaHtml(T, st, st.A, st.B, ph)}
-      <h2>Pha ${ph}: bật thẻ? <small>tối đa 1 lá mỗi pha</small></h2>
-      <div>${can.map(f => chip('f:' + f, { attr: `data-f="${f}"` })).join('')}</div>
-      <button class="btn" data-n>Không bật</button>${histHtml(T, rows, notes)}`);
-    $app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => done(b.dataset.f));
-    $app.querySelector('[data-n]').onclick = () => done(null);
+    battleView(T, st, { ctl: 'act', can, rows, notes, onFn: f => done(f),
+      mid: `<div class="say"><b>Pha ${ph}</b>: bật 1 thẻ chức năng? Chạm ô đang sáng.</div><button class="btn" data-nofn>Không bật</button>` });
   });
 }
 function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
@@ -1052,37 +1402,30 @@ function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
   const habit = D.CHARS[o.char].habit;
   return choose(done => {
     let seen = null, peekMsg = '';
-    let autoLinh = myPeek === 'linh';
     const doPeek = (kind) => {
       consumePeek(T, me, G.sides[hi], kind);
       if (oppPeek) { peekMsg = 'Hai bên cùng đọc nhau, không ai thấy trước.'; return; }
       seen = D.aiStance(st, oi === T.ai, null, habit);
       peekMsg = `${bName(T, hi === T.ai ? 1 : 0)} úp <b>${D.STANCE[seen]}</b>.`;
     };
-    if (autoLinh) { doPeek('linh'); peekMsg = 'Linh cảm: ' + peekMsg; }
+    if (myPeek === 'linh') { doPeek('linh'); peekMsg = 'Linh cảm: ' + peekMsg; playEye('luke'); }
     const render = () => {
       const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${D.FN[act[T.ai]][0]}` : '', act[T.di] ? `${bName(T, 1)} bật ${D.FN[act[T.di]][0]}` : ''].filter(Boolean).join(' · ');
-      const peekBtn = !seen && !peekMsg && (myPeek === 'sense' || myPeek === 'vesper') ? `<button class="btn sm" data-pk>${myPeek === 'sense' ? `Anomaly Sense: xem thế đối thủ (còn ${me.sense})` : 'Sân khấu: xem thế pha 1'}</button>` : '';
-      board(`${arenaHtml(T, st, st.A, st.B, ph)}
-        ${actTxt ? `<p class="muted">${actTxt}</p>` : ''}
-        <h2>Pha ${ph}: chọn thế</h2>
-        ${peekMsg ? `<p class="ice">${peekMsg}</p>` : ''}${peekBtn}
-        <div class="stance">
-          <button data-s="0">Attack<small>gây đủ DMG</small></button>
-          <button data-s="1">Guard<small>nhận nửa, trả 1</small></button>
-          <button data-s="2" ${me.lastDodge ? 'disabled' : ''}>Dodge<small>${me.lastDodge ? 'vừa Dodge rồi' : (D.effSpd(me, o) >= D.effSpd(o, me) ? 'né được' : 'chậm hơn, sẽ hụt')}</small></button>
-        </div>
-        <p class="muted" style="font-size:12.5px">SPD của cậu ${D.effSpd(me, o)}, đối thủ ${D.effSpd(o, me)}. Thói quen ${D.CHARS[o.char].ten}: ${D.CHARS[o.char].thoi}</p>${histHtml(T, rows, notes)}`);
-      const pk = $app.querySelector('[data-pk]'); if (pk) pk.onclick = () => { doPeek(myPeek); render(); };
-      $app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
-        const mine = +b.dataset.s;
-        let os;
-        if (seen != null) os = seen;
-        else if (oppPeek && !peekMsg) { os = D.aiStance(st, oi === T.ai, mine); }
-        else os = D.aiStance(st, oi === T.ai, null, habit);
-        if (oppPeek) consumePeek(T, o, G.sides[oi], oppPeek);
-        done({ stance: mine, oppStance: os });
-      });
+      const canSense = !seen && !peekMsg && myPeek === 'sense', canVesper = !seen && !peekMsg && myPeek === 'vesper';
+      battleView(T, st, { ctl: 'stance', rows, notes,
+        mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}
+          <br><span class="muted" style="font-size:12px">Thói quen ${D.CHARS[o.char].ten}: ${esc(D.CHARS[o.char].thoi)}</span></div>
+          ${canSense ? `<button class="btn" data-sense>Anomaly Sense: xem thế đối thủ (còn ${me.sense})</button>` : ''}${canVesper ? '<div class="muted" style="font-size:12px;margin-top:4px">Bấm Skill để dùng Sân khấu: xem thế pha 1.</div>' : ''}`,
+        onSkill: canVesper ? () => { playEye('vesper'); doPeek('vesper'); setTimeout(render, 1200); } : null,
+        onStance: mine => {
+          let os;
+          if (seen != null) os = seen;
+          else if (oppPeek && !peekMsg) { os = D.aiStance(st, oi === T.ai, mine); }
+          else os = D.aiStance(st, oi === T.ai, null, habit);
+          if (oppPeek) consumePeek(T, o, G.sides[oi], oppPeek);
+          done({ stance: mine, oppStance: os });
+        } });
+      const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { playEye('luke'); doPeek('sense'); setTimeout(render, 900); };
     };
     render();
   });
@@ -1090,9 +1433,8 @@ function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
 function phaseShow(T, st, A, B, rows, notes, ph) {
   const over = A.dead || B.dead || A.escaped || B.escaped || ph === 3;
   return choose(done => {
-    board(`${arenaHtml(T, st, A, B, ph)}${rows.length ? rowText(T, rows[rows.length - 1]) : ''}${histHtml(T, rows.slice(0, -1), notes)}
-      <div style="height:70px"></div><div class="foot"><div><button class="btn main" data-ok>${over ? 'Xem kết quả' : 'Pha ' + (ph + 1)}</button></div></div>`);
-    $app.querySelector('[data-ok]').onclick = done;
+    battleView(T, st, { ctl: 'next', rows, notes, onNext: done,
+      mid: `${rows.length ? rowText(T, rows[rows.length - 1]).replace('class="ev"', 'class="ev say" style="text-align:left"') : ''}<button class="btn main" data-next>${over ? 'Xem kết quả' : 'Pha ' + (ph + 1)}</button>` });
   });
 }
 
@@ -1112,7 +1454,7 @@ async function result(T, r) {
   if (res === 0) {
     for (const P of [Pa, Pd]) if (!sp && P.table === 'leon' && P.uses.table > 0) {
       const yes = P.ctrl === 'human' ? await confirmSheet('Sòng phẳng', 'Lượt này hoà. Dùng Sòng phẳng để cả hai không mất tim?', 'Dùng', 'Để dành') : true;
-      if (yes) { P.uses.table--; sp = true; lines.push(`Sòng phẳng (${sideLabel(P.i)} ngồi bàn): hoà, không ai mất tim.`); }
+      if (yes) { P.uses.table--; sp = true; lines.push(`Sòng phẳng (${sideLabel(P.i)} ngồi bàn): hoà, không ai mất tim.`); if (!AUTO) playEye('leon'); }
     }
   }
   const fearBefore = [ua.fear, ud.fear];
@@ -1125,17 +1467,22 @@ async function result(T, r) {
   const how = (A.dead || B.dead) ? `${A.dead ? nA + ' chết' : ''}${A.dead && B.dead ? ', ' : ''}${B.dead ? nD + ' chết' : ''}` : (A.escaped || B.escaped) ? `${A.escaped ? nA : nD} Teleport thoát` : `sát thương ${A.dealt} – ${B.dealt}`;
   G.log.push({ turn: G.turn, text: `Lượt ${G.turn + 1}: ${sideLabel(T.ai)} gửi ${nA} (Fear ${fearBefore[0]}) đánh ${nD} (Fear ${fearBefore[1]}) ở ${D.SCENES.find(s => s.id === T.att.sid).ten}. ${winTxt} (${how}).`, a: T.ai });
   if (AUTO) return;
-  const me = G.sides[ME];
   const iWon = (res === 1 && T.ai === ME) || (res === 2 && T.di === ME);
   await choose(done => {
-    board(`<div class="big ${res === 0 ? '' : iWon ? 'ice' : 'red'}">${winTxt}</div>
-      <p style="text-align:center" class="muted">${how}</p>
-      ${lines.map(l => `<div class="ev">${l}</div>`).join('')}
-      ${r.notes.map(n => `<div class="ev">${n}</div>`).join('')}${r.rows.map(row => rowText(T, row)).join('')}
-      ${tableButtons(me, 'end')}
-      <div style="height:70px"></div><div class="foot"><div><button class="btn main" data-ok>Lượt tiếp</button></div></div>`);
-    bindTable($app.querySelector('#stage'), me, () => {}, 'end');
-    $app.querySelector('[data-ok]').onclick = done;
+    const render = () => {
+      board({
+        ctx: { ctx: 'end', rerender: render },
+        mid: `<div class="big ${res === 0 ? '' : iWon ? 'ice' : 'red'}">${winTxt}</div><div class="hint">${how}</div>
+          ${lines.map(l => `<div class="hint ice">${l}</div>`).join('')}
+          <div class="row" style="justify-content:center"><button class="btn sm" data-hist>Diễn biến</button></div>
+          <button class="btn main" data-ok>Lượt tiếp</button>`,
+        cls: (si, i) => (si === T.ai && i === T.att.att) || (si === T.di && i === T.tgt) ? '' : 'off',
+        scenes: T.flip, selScene: T.att.sid,
+      });
+      $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, r.rows, r.notes)}`);
+      $app.querySelector('[data-ok]').onclick = done;
+    };
+    render();
   });
 }
 
@@ -1145,10 +1492,9 @@ function endScreen() {
   const txt = w === -1 ? 'Hoà ván' : w === ME ? 'Cậu thắng ván' : 'Cậu thua ván';
   const sub = w === -1 ? 'Cả hai đội cùng mất hết quái.' : w === ME ? 'Đội B: cả ba người chết.' : 'Đội cậu: cả ba người chết.';
   $app.innerHTML = `<h1>${txt}</h1><p class="sub">${sub}</p>
-    <h2>Biên bản cuối ván</h2>
-    ${G.sides.map(p => `<div class="side-h"><span>${p.i === ME ? 'Đội cậu' : esc(p.name)} · ngồi bàn: <b>${D.CHARS[p.table].ten}</b></span></div><div class="grid2">${p.units.map(u => charCard(u.char, { unit: u, mine: true, short: true, cls: u.alive ? '' : 'dead' })).join('')}</div>`).join('')}
-    <p class="muted" style="font-size:13px">Fear của cả hai đội giờ mới lộ.</p>
-    <div class="log">${G.log.map(l => `<p>${esc(l.text)}</p>`).join('')}</div>
+    <h2>Biên bản cuối ván <small>Fear của cả hai đội giờ mới lộ</small></h2>
+    ${G.sides.map(p => `<div class="muted" style="font-size:13px;margin:10px 0 6px">${p.i === ME ? 'Đội cậu' : esc(p.name)} · ngồi bàn: <b>${D.CHARS[p.table].ten}</b></div><div class="units" style="--cw:min(30vw,130px)">${p.units.map(u => `<div class="un ${u.alive ? '' : 'dead'}">${artCard(u.char, { unit: u, mine: true })}<div class="hearts">${[0, 1, 2].map(j => `<span class="${j < u.lives ? '' : 'off'}">♥</span>`).join('')}<small>Fear ${u.fear}</small></div></div>`).join('')}</div>`).join('')}
+    <h2>Nhật ký</h2><div class="log">${G.log.map(l => `<p>${esc(l.text)}</p>`).join('')}</div>
     <button class="btn main" data-n>Ván mới</button>`;
   $app.querySelector('[data-n]').onclick = () => { localStorage.removeItem(SAVE_KEY); pickTeam(); };
   window.__done = G.over;
