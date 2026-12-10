@@ -1313,6 +1313,24 @@ body:has(.t8){background:#070a12 url(anh/ui7/nen-ban.webp) center top/100% auto 
 .ac>.ac-bot,.ac.opp>.ac-bot,.ac.big>.ac-bot,.ac.big.opp>.ac-bot{top:82.4%;height:9.6%}
 .ac-fr,.ac.opp .ac-fr,.ac.big .ac-fr,.ac.big.opp .ac-fr{background:none;border-style:solid;border-width:0;border-image-source:url(anh/ui7/k-xanh.webp);border-image-slice:92 30 106 30 fill;border-image-width:26.36cqw 8.6cqw 30.37cqw 8.6cqw;border-image-repeat:stretch}
 .ac.opp .ac-fr,.ac.big.opp .ac-fr{border-image-source:url(anh/ui7/k-do.webp)}
+
+/* 0.9: đấu với bạn */
+.t8-main.t8-friend{filter:hue-rotate(195deg) saturate(.8) drop-shadow(0 0 12px rgba(120,170,240,.45))}
+.t8-net{padding-bottom:30px}
+.net-lb{display:block;width:min(92%,350px);margin:14px auto 6px;font-size:12px;color:#B8C2D2;letter-spacing:.04em}
+.net-in{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 14px;border-radius:10px;border:1px solid #3A4C6E;background:rgba(8,12,22,.85);color:#F2EDE4;font:16px "Literata",Georgia,serif;outline:none}
+.net-in:focus{border-color:#8EAEE3;box-shadow:0 0 0 3px rgba(142,174,227,.18)}
+.net-box>.t8-main{flex:0 0 auto;width:min(92vw,350px)}
+.net-back{display:block;margin:22px auto 0;background:none;border:0;color:#8C98AD;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.net-box{display:flex;gap:10px;align-items:center;justify-content:center;width:min(92%,350px);margin:12px auto}
+.net-box .net-code{width:120px;margin:0;text-align:center;letter-spacing:.35em;font:700 22px "Cormorant SC",Georgia,serif;text-transform:uppercase}
+.net-or{display:flex;align-items:center;gap:10px;width:min(80%,300px);margin:8px auto;color:#6F7C92;font-size:12px}
+.net-or:before,.net-or:after{content:"";flex:1;height:1px;background:#2C3A56}
+.net-msg{text-align:center;min-height:20px;margin:10px 18px;color:#D8DEE8;font-size:14px;line-height:1.5}
+.net-big{display:block;margin:4px 0 6px;font:700 46px "Cormorant SC",Georgia,serif;letter-spacing:.3em;color:#fff;text-shadow:0 0 18px rgba(142,174,227,.8)}
+.netwait{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:rgba(10,16,30,.92);border:1px solid #3A4C6E;color:#D8DEE8;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none}
+.netwait i{width:9px;height:9px;border-radius:50%;background:#8EAEE3;animation:nwp 1s ease-in-out infinite}
+@keyframes nwp{50%{opacity:.25;transform:scale(.7)}}
 </style>
 </head>
 <body>
@@ -1328,6 +1346,7 @@ body:has(.t8){background:#070a12 url(anh/ui7/nen-ban.webp) center top/100% auto 
 // ---------- số ngẫu nhiên ----------
 let _s = (Date.now() ^ 0x5bd1e995) >>> 0;
 function seed(n) { _s = n >>> 0; }
+function getSeed() { return _s >>> 0; } // chế độ đấu bạn: hai máy giữ chung một dòng xúc xắc
 function rnd() { _s |= 0; _s = (_s + 0x6D2B79F5) | 0; let t = Math.imul(_s ^ (_s >>> 15), 1 | _s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 function ri(n) { return Math.floor(rnd() * n); }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -1434,7 +1453,7 @@ function mkSide(u, opp, scene) {
   if (u.char === 'leon' && sig) s.chain = true;
   if (u.char === 'riina' && sig) { s.parasol = true; s.parasolBlock = 1; s.riina = true; }
   if (u.char === 'sylvie' && sig) { s.ranged = true; s.absorb += 1; s.flying = scene.open; if (s.flying && scene.id === 'thanhpho') s.spd += 1; }
-  // 5 cảnh mới (10/12, nháp chờ Clair duyệt)
+  // 5 cảnh mới (Clair duyệt 10/12)
   if (scene.id === 'maimua' && !s.flying) s.spd -= 1;
   if (scene.id === 'benhvien') { s.hp += 2; s.maxHp += 2; }
   if (scene.id === 'thuvien' && u.char === 'vesper' && sig) s.atk -= 1;
@@ -1756,7 +1775,7 @@ function cleanup(G, ai, attPlan, defPlan, fought) {
   }
 }
 
-root.DC = { MAX_PHASE, seed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, LIGHT_TEN, FN, FNS, PASSIVE, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName,
+root.DC = { MAX_PHASE, seed, getSeed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, LIGHT_TEN, FN, FNS, PASSIVE, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName,
   mkSide, phase, checkDeath, lightAt, effAtk, effSpd, aiStance, rollD20, canActivate, applyFn, aiActivate, stripBest, stripFn,
   legalTeams, buildDeck, autoDeck, deckProblem, deckCount, usableWeapons, DECK_SIZE, COPY_MAX, draw, takeFromHand, newGame, attackerOf, flipScenes, returnScenes, aiTeam, aiAttackPlan, aiDefendPlan,
   attackCands, planCards, cleanup, pWin, chooseWeapon, chooseFns, tableGet };
@@ -1769,7 +1788,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.8';
+const GAME_VERSION = '0.9';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2387,7 +2406,7 @@ function menu() {
     el.querySelectorAll('[data-am]').forEach(b => b.onclick = () => { const k = b.dataset.am; if (k === 'nhac') setNhac(!AM.nhac); else { AM.sfx = !AM.sfx; saveAm(); } b.textContent = (k === 'nhac' ? 'Nhạc nền: ' : 'Tiếng đánh: ') + (AM[k] ? 'bật' : 'tắt'); });
     el.querySelector('[data-r]').onclick = () => { close(); rulesSheet(); };
     el.querySelector('[data-l]').onclick = () => { close(); sheet(`<h2>Nhật ký</h2><div class="log">${G.log.map(l => `<p>${esc(l.text)}</p>`).join('') || '<p class="muted">Chưa có lượt nào.</p>'}</div>`); };
-    el.querySelector('[data-q]').onclick = () => { close(); localStorage.removeItem(SAVE_KEY); location.reload(); };
+    el.querySelector('[data-q]').onclick = () => { close(); if (NET.on) { netSend('bye', 1); location.href = location.pathname; return; } localStorage.removeItem(SAVE_KEY); location.reload(); };
   });
 }
 function rulesSheet() {
@@ -2410,7 +2429,7 @@ function rulesSheet() {
   <h3>Cầm máy</h3>
   <p>Chạm lá để chọn, <b>giữ ngón tay</b> trên lá bài, lá cảnh hay quái để đọc chữ. Nút <b>Skill</b> là kỹ năng của người ngồi ghế.</p></div>`);
 }
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ G, ME, v: 1 })); } catch (e) {} }
+function save() { if (NET.on) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify({ G, ME, v: 1 })); } catch (e) {} }
 
 // ---------- chờ người chơi bấm ----------
 function choose(render) { return new Promise(res => render(res)); }
@@ -2426,6 +2445,7 @@ function startScreen() {
   <div class="t8-menu">
     ${cont ? `<button class="t8-main" data-c>CHƠI TIẾP<small>ván đang dở · lượt ${saved.G.turn + 1}</small></button>` : ''}
     <button class="t8-main ${cont ? 't8-alt' : ''}" data-n>VÁN MỚI<small>đấu với máy</small></button>
+    <button class="t8-main t8-friend" data-f>ĐẤU VỚI BẠN<small>phòng online bằng mã 4 chữ</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>HƯỚNG DẪN</button><button class="t8-hex" data-g>BỘ SƯU TẬP</button></div>
     <button class="t8-hex t8-hex1" data-r>LUẬT CHƠI</button>
   </div>
@@ -2433,6 +2453,7 @@ function startScreen() {
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); };
   $app.querySelector('[data-r]').onclick = rulesSheet;
+  $app.querySelector('[data-f]').onclick = () => onlineLobby();
   $app.querySelector('[data-g]').onclick = () => gallery('nv');
   $app.querySelector('[data-hd]').onclick = () => tutorial(0);
 }
@@ -2595,6 +2616,7 @@ function deckBuild(fighters, table) {
   render();
 }
 function beginGame(fighters, table, deck) {
+  if (NET.on) return netBegin(fighters, table, deck);
   const ai = D.aiTeam();
   G = D.newGame({ sides: [
     { ctrl: AUTO ? 'ai' : 'human', name: 'Cậu', table, team: fighters, deck },
@@ -2610,9 +2632,252 @@ function beginGame(fighters, table, deck) {
   });
 }
 
+// ---------- đấu với bạn: phòng bằng mã, hai máy nối thẳng (Clair chọn 10/12) ----------
+// Hai máy chạy cùng một ván với chung hạt xúc xắc; chỉ gửi cho nhau quyết định của người chơi (úp bài, bật thẻ, chọn thế…).
+// Hết mỗi lượt, máy chủ phòng gửi cả ván cho máy khách đè lên để hai bên không bao giờ lệch lâu.
+const NET = { on: false, me: 0, g: 0, conn: null, peer: null, q: new Map(), wq: new Map(), oppName: 'Bạn', myName: '', oppReady: null, desync: 0, dead: false };
+const NAME_KEY = 'artos-deadly-card-ten';
+const ROOM_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ROOM_PRE = 'artos-dc-';
+function ck(l) { if (NET.on) (window.__ck = window.__ck || []).push((G ? G.turn : '-') + ':' + l + ':' + D.getSeed()); }
+function netKey(lbl) { return NET.g + '.' + (G ? G.turn : 0) + '.' + lbl; }
+function netSend(k, d) { if (!NET.conn) return; try { NET.conn.send(JSON.stringify({ k, d })); } catch (e) { netLost(); } }
+function netGot(k, d) { const w = NET.wq.get(k); if (w) { NET.wq.delete(k); w(d); } else NET.q.set(k, d); }
+function netRecv(raw) {
+  let m; try { m = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { return; }
+  if (!m || !m.k) return;
+  if (m.k === 'bye') { netLost('bye'); return; }
+  netGot(m.k, m.d);
+}
+// chờ một tin; chưa tới thì hiện viên "Đang chờ…" trên đầu màn
+function netWait(k, what) {
+  if (NET.q.has(k)) { const d = NET.q.get(k); NET.q.delete(k); return Promise.resolve(d); }
+  const pill = what === false ? null : netPill(what);
+  return new Promise(res => NET.wq.set(k, d => { if (pill) pill.remove(); res(d); }));
+}
+// đã úp bài, chờ bạn: bàn đứng yên, không bấm đổi bài hay dùng kỹ năng ghế được nữa
+function netFrozen(T, i, equip) {
+  if (AUTO) return;
+  board({ mid: `<div class="big dup">${i === T.ai ? 'YOUR TURN' : 'ENEMY TURN'}</div><div class="hint">Cậu đã úp bài. Chờ ${esc(NET.oppName)} úp xong là lật.</div>`,
+    eq: { [i]: equip }, scenes: T.flip, selScene: i === T.ai ? T.att.sid : null });
+}
+function netPill(what) {
+  if (AUTO) return null;
+  const pill = document.createElement('div'); pill.className = 'netwait'; pill.innerHTML = `<i></i>Đang chờ <b>${esc(NET.oppName)}</b> ${esc(what || '')}…`; document.body.appendChild(pill);
+  return pill;
+}
+function netLost(why) {
+  if (NET.dead || !NET.on) return; NET.dead = true;
+  if (AUTO) { window.__netLost = why || 'lost'; return; }
+  document.querySelectorAll('.netwait').forEach(x => x.remove());
+  $sheet.innerHTML = `<div class="sheet"><div><h2>${why === 'bye' ? 'Bạn đã rời ván' : 'Mất kết nối'}</h2><p>${why === 'bye' ? esc(NET.oppName) + ' đã thoát khỏi phòng.' : 'Không còn nối được với ' + esc(NET.oppName) + '. Có thể mạng một bên vừa chập chờn hoặc màn hình bị tắt.'}</p><p class="muted">Ván đấu với bạn chưa lưu được giữa chừng. Mở phòng mới để chơi lại.</p><button class="btn main" data-h>Về màn đầu</button></div></div>`;
+  $sheet.querySelector('[data-h]').onclick = () => { location.href = location.pathname; };
+}
+// bài riêng của một bên (tay, chồng bài, lượt kỹ năng, Fear quái mình) gửi kèm khi úp bài
+function privSnap(p) { return { hand: p.hand.slice(), deck: p.deck.slice(), uses: Object.assign({}, p.uses), fear: p.units.map(u => u.fear) }; }
+function applySnap(p, s) { if (!s) return; p.hand = s.hand.slice(); p.deck = s.deck.slice(); p.uses = Object.assign({}, s.uses); s.fear.forEach((f, i) => { p.units[i].fear = f; }); }
+function localShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function gHash(g) { const c = JSON.parse(JSON.stringify(g)); delete c.log; c.sides.forEach(p => { delete p.ctrl; }); const s = JSON.stringify(c); let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h; }
+// máy tự chơi khi thử (?auto=1&net=…): nước đi lấy từ máy nhưng không đụng dòng xúc xắc chung
+function aside(fn) { const s = D.getSeed(); D.seed((Math.random() * 4294967296) >>> 0); try { return fn(); } finally { D.seed(s); } }
+// hết lượt: máy chủ gửi cả ván, máy khách so rồi đè
+async function netSync() {
+  const k = NET.g + '.sync.' + G.turn;
+  if (NET.me === 0) { const c = JSON.parse(JSON.stringify(G)); delete c.log; netSend(k, { G: c, s: D.getSeed(), h: gHash(G) }); return; }
+  const d = await netWait(k, 'sang lượt');
+  if (gHash(G) !== d.h) { NET.desync++; window.__desync = NET.desync; console.warn('Deadly Card: hai máy lệch nhau, lấy theo máy chủ phòng'); }
+  const log = G.log; G = d.G; G.log = log; G.sides.forEach(p => { p.ctrl = p.i === NET.me ? 'human' : 'remote'; }); D.seed(d.s);
+}
+
+function loadPeer() {
+  if (window.Peer) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'peerjs.min.js'; s.onload = res; s.onerror = () => rej(new Error('Không tải được bộ nối mạng')); document.head.appendChild(s); });
+}
+function peerOpts() { const o = { debug: 0 }; if (Q.get('peerhost')) { o.host = Q.get('peerhost'); o.port = +(Q.get('peerport') || 9000); o.path = Q.get('peerpath') || '/'; o.secure = false; } return o; }
+function newCode() { let c = ''; for (let i = 0; i < 4; i++) c += ROOM_ABC[Math.floor(Math.random() * ROOM_ABC.length)]; return c; }
+function bindConn(conn) {
+  NET.conn = conn;
+  conn.on('data', netRecv);
+  conn.on('close', () => netLost());
+  conn.on('error', () => netLost());
+}
+// thử trong máy: ?net=bc dùng BroadcastChannel giữa hai thẻ trình duyệt
+function bcConn(code, role) {
+  const ch = new BroadcastChannel('artos-dc-' + code), h = {};
+  const conn = { send: m => ch.postMessage({ from: role, m }), on: (ev, fn) => { h[ev] = fn; }, close: () => ch.close(), raw: null };
+  ch.onmessage = e => { if (!e.data || e.data.from === role) return; if (e.data.ctl) { if (conn.raw) conn.raw(e.data.ctl); return; } if (h.data) h.data(e.data.m); };
+  conn.ctl = c => ch.postMessage({ from: role, ctl: c });
+  return conn;
+}
+function hostRoom(onCode) {
+  return new Promise(async (res, rej) => {
+    if (Q.get('net') === 'bc') {
+      const code = Q.get('code') || newCode(); onCode(code);
+      const c = bcConn(code, 'h');
+      c.raw = m => { if (m === 'knock' && !NET.conn) { bindConn(c); c.ctl('welcome'); res(); } };
+      return;
+    }
+    try { await loadPeer(); } catch (e) { return rej(e); }
+    const tryOpen = (n) => {
+      const code = n === 0 && Q.get('code') ? Q.get('code') : newCode();
+      const peer = new Peer(ROOM_PRE + code, peerOpts()); NET.peer = peer;
+      peer.on('open', () => onCode(code));
+      peer.on('error', err => {
+        if (err.type === 'unavailable-id' && n < 5) { peer.destroy(); tryOpen(n + 1); }
+        else if (!NET.conn) rej(new Error(err.type === 'network' || err.type === 'server-error' ? 'Không nối được máy mai mối phòng. Kiểm tra mạng rồi thử lại.' : 'Lỗi tạo phòng (' + err.type + ')'));
+      });
+      peer.on('connection', conn => {
+        if (NET.conn) { conn.on('open', () => { conn.send(JSON.stringify({ k: 'full' })); setTimeout(() => conn.close(), 500); }); return; }
+        conn.on('open', () => { bindConn(conn); res(); });
+      });
+    };
+    tryOpen(0);
+  });
+}
+function joinRoom(code) {
+  return new Promise(async (res, rej) => {
+    if (Q.get('net') === 'bc') {
+      const c = bcConn(code, 'g'); bindConn(c);
+      const knock = setInterval(() => c.ctl('knock'), 300);
+      c.raw = m => { if (m === 'welcome') { clearInterval(knock); res(); } };
+      return;
+    }
+    try { await loadPeer(); } catch (e) { return rej(e); }
+    const peer = new Peer(peerOpts()); NET.peer = peer;
+    let done = false;
+    const to = setTimeout(() => { if (!done) { done = true; rej(new Error('Nối lâu quá. Kiểm tra mã phòng và mạng rồi thử lại.')); } }, 20000);
+    peer.on('open', () => {
+      const conn = peer.connect(ROOM_PRE + code, { reliable: true, serialization: 'json' });
+      conn.on('open', () => { if (done) return; done = true; clearTimeout(to); bindConn(conn); res(); });
+    });
+    peer.on('error', err => { if (done) return; done = true; clearTimeout(to); rej(new Error(err.type === 'peer-unavailable' ? 'Không thấy phòng ' + code + '. Kiểm tra lại mã, hoặc nhờ bạn tạo phòng mới.' : err.type === 'network' || err.type === 'server-error' ? 'Không nối được máy mai mối phòng. Kiểm tra mạng rồi thử lại.' : 'Lỗi vào phòng (' + err.type + ')')); });
+  });
+}
+async function netHello(role) {
+  NET.on = true; NET.me = role === 'host' ? 0 : 1;
+  netSend('hello', { name: NET.myName, v: GAME_VERSION });
+  const h = await netWait('hello', false);
+  NET.oppName = (h.name || 'Bạn').slice(0, 16);
+  if (h.v !== GAME_VERSION) toast(`Hai máy khác bản (${GAME_VERSION} và ${h.v}). Tải lại trang cả hai máy cho cùng bản.`, 5000);
+  try { sfx('boom'); } catch (e) {} toast('Đã nối với ' + NET.oppName);
+  window.__netOk = true;
+  pickTeam();
+}
+function onlineLobby(preCode) {
+  nhac('sanh');
+  let name = ''; try { name = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+  $app.innerHTML = `<div class="t8 t8-net"><div class="t8-hd"><img src="anh/ui7/dau-tran.webp" alt=""></div>
+  <div class="t8-bar"><span>ĐẤU VỚI BẠN</span><b>1 vs 1</b></div>
+  <p class="t8-tip">Một người <b>tạo phòng</b> rồi gửi mã 4 chữ cho bạn. Người kia nhập mã để <b>vào phòng</b>. Hai máy nối thẳng với nhau, mỗi người chỉ thấy bài của mình.</p>
+  <label class="net-lb">Tên của cậu<input class="net-in" data-name maxlength="16" placeholder="Tên bạn bè sẽ thấy" value="${esc(name)}"></label>
+  <div class="net-box"><button class="t8-main" data-host>TẠO PHÒNG<small>nhận mã gửi cho bạn</small></button></div>
+  <div class="net-or"><span>hoặc</span></div>
+  <div class="net-box"><input class="net-in net-code" data-code maxlength="4" placeholder="MÃ" value="${esc(preCode || '')}" autocapitalize="characters" autocomplete="off"><button class="t8-hex" data-join>VÀO PHÒNG</button></div>
+  <p class="net-msg" data-msg></p>
+  <button class="net-back" data-back>Về màn đầu</button></div>`;
+  const $msg = $app.querySelector('[data-msg]');
+  const getName = () => { const n = $app.querySelector('[data-name]').value.trim().slice(0, 16) || 'Bạn'; NET.myName = n; try { localStorage.setItem(NAME_KEY, n); } catch (e) {} return n; };
+  const busy = on => $app.querySelectorAll('button,input').forEach(b => { if (!b.matches('[data-back]')) b.disabled = on; });
+  const codeIn = $app.querySelector('[data-code]');
+  codeIn.oninput = () => { codeIn.value = codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+  $app.querySelector('[data-back]').onclick = () => { if (NET.peer) NET.peer.destroy(); location.href = location.pathname; };
+  $app.querySelector('[data-host]').onclick = async () => {
+    getName(); busy(true); $msg.textContent = 'Đang mở phòng…';
+    try {
+      await hostRoom(code => {
+        const link = location.origin + location.pathname + '?phong=' + code;
+        $msg.innerHTML = `<span class="net-big">${code}</span>Gửi mã này cho bạn. Đang chờ bạn vào phòng…<br><button class="t8-hex sm" data-share>GỬI LINK</button>`;
+        $msg.querySelector('[data-share]').onclick = async () => {
+          const text = 'Vào đấu ARTOS DEADLY CARD với tớ, mã phòng ' + code + ': ' + link;
+          try { if (navigator.share) await navigator.share({ title: 'ARTOS DEADLY CARD', text }); else { await navigator.clipboard.writeText(text); toast('Đã chép link vào bộ nhớ tạm'); } } catch (e) {}
+        };
+      });
+      netHello('host');
+    } catch (e) { busy(false); $msg.textContent = e.message; }
+  };
+  const join = async () => {
+    const code = codeIn.value.trim().toUpperCase();
+    if (code.length !== 4) { $msg.textContent = 'Mã phòng có 4 chữ.'; return; }
+    getName(); busy(true); $msg.textContent = 'Đang vào phòng ' + code + '…';
+    try { await joinRoom(code); netHello('guest'); } catch (e) { busy(false); $msg.textContent = e.message; }
+  };
+  $app.querySelector('[data-join]').onclick = join;
+  if (preCode && name) join();
+}
+// chọn đội + xếp bộ xong: báo bạn, chờ bạn xong, máy chủ phòng gieo hạt xúc xắc
+async function netBegin(fighters, table, deck) {
+  netSend(NET.g + '.ready', { name: NET.myName, team: fighters, table, deck });
+  $app.innerHTML = `<div class="t8 t8-net"><div class="t8-hd"><img src="anh/ui7/dau-tran.webp" alt=""></div><div class="t8-bar"><span>SẴN SÀNG</span><b></b></div>
+    <div class="t8-slots" style="justify-content:center;margin:20px 0">${t8Slot(fighters[0], '', 'r')}${t8Slot(fighters[1], '', 'r')}<i class="t8-sep"></i>${t8Slot(table, '', 'b')}</div>
+    <p class="t8-tip" style="text-align:center">Đội của cậu đã xong. Bạn sẽ thấy đội cậu khi vào bàn.</p></div>`;
+  const opp = await netWait(NET.g + '.ready', 'chọn đội và xếp bộ bài');
+  let seed;
+  if (NET.me === 0) { seed = (Math.random() * 4294967296) >>> 0; netSend(NET.g + '.start', { seed }); }
+  else seed = (await netWait(NET.g + '.start', 'mở bàn')).seed;
+  D.seed(seed);
+  const mine = { ctrl: 'human', name: NET.myName, table, team: fighters, deck }, theirs = { ctrl: 'remote', name: NET.oppName, table: opp.table, team: opp.team, deck: opp.deck };
+  G = D.newGame({ sides: NET.me === 0 ? [mine, theirs] : [theirs, mine] });
+  ME = NET.me;
+  if (AUTO) return loop();
+  board({ mid: '' });
+  await diceIntro();
+  board({ mid: `<div class="big">Xúc xắc: cậu <span class="dice">${G.firstDice[ME]}</span> · ${esc(NET.oppName)} <span class="dice">${G.firstDice[1 - ME]}</span></div>
+    <p style="margin:2px 0">${G.first === ME ? 'Cậu công trước.' : esc(NET.oppName) + ' công trước.'}</p><p class="hint">Giữ ngón tay trên quái để đọc chiêu.</p>
+    <button class="btn main" data-go>Bắt đầu</button>` });
+  $app.querySelector('[data-go]').onclick = loop;
+}
+// chọn thế khi đấu bạn: ai có quyền nhìn (Anomaly Sense, Linh cảm, Sân khấu) thì chờ thế của bên kia rồi mới chọn
+function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
+  const oi = 1 - hi, kMe = netKey('p' + ph + '.st' + hi), kOp = netKey('p' + ph + '.st' + oi);
+  if (AUTO) {
+    let used = null, seen = null;
+    return (async () => {
+      let od0 = null;
+      if (myPeek && !oppPeek) { used = myPeek; consumePeek(T, me, G.sides[hi], myPeek); od0 = await netWait(kOp, false); seen = od0.s; }
+      let mine = aside(() => D.aiStance(st, hi === T.ai, seen));
+      if (me.lastS === mine) mine = [0, 1, 2].find(x => x !== me.lastS);
+      netSend(kMe, { s: mine, peek: used });
+      const od = od0 || await netWait(kOp, false);
+      if (od.peek) consumePeek(T, o, G.sides[oi], od.peek);
+      return { stance: mine, oppStance: od.s };
+    })();
+  }
+  return choose(done => {
+    let seen = null, peekMsg = '', used = null, waiting = false, sent = false;
+    const doPeek = async (kind) => {
+      consumePeek(T, me, G.sides[hi], kind); used = kind;
+      if (oppPeek) { peekMsg = 'Hai bên cùng đọc nhau, không ai thấy trước.'; return; }
+      waiting = true; render();
+      const od = await netWait(kOp, 'chọn thế'); waiting = false;
+      NET.q.set(kOp, od); // giữ lại để lúc chốt lấy ra
+      seen = od.s; peekMsg = `${bName(T, hi === T.ai ? 1 : 0)} úp <b>${D.STANCE[seen]}</b>.`;
+    };
+    const render = () => {
+      const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${D.FN[act[T.ai]][0]}` : '', act[T.di] ? `${bName(T, 1)} bật ${D.FN[act[T.di]][0]}` : ''].filter(Boolean).join(' · ');
+      const canSense = !used && myPeek === 'sense', canVesper = !used && myPeek === 'vesper';
+      battleView(T, st, { ctl: waiting ? 'none' : 'stance', rows, notes,
+        mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}
+          ${waiting ? '<br><span class="muted">Đang đọc thế của bạn…</span>' : ''}</div>
+          ${canSense && !waiting ? `<button class="btn" data-sense>Anomaly Sense: xem thế đối thủ (còn ${me.sense})</button>` : ''}${canVesper && !waiting ? '<div class="muted" style="font-size:12px;margin-top:4px">Bấm Skill để dùng Sân khấu: xem thế pha 1.</div>' : ''}`,
+        onSkill: canVesper ? () => { playEye('vesper'); doPeek('vesper').then(() => setTimeout(render, 600)); } : null,
+        onStance: async mine => {
+          if (sent) return; sent = true;
+          netSend(kMe, { s: mine, peek: used });
+          battleView(T, st, { ctl: 'none', rows, notes, mid: `<div class="say"><b>Pha ${ph}</b><br>Cậu chọn <b>${D.STANCE[mine]}</b>.<br><span class="muted">Chờ ${esc(NET.oppName)} chọn thế…</span></div>` });
+          const od = await netWait(kOp, 'chọn thế');
+          if (od.peek) consumePeek(T, o, G.sides[oi], od.peek);
+          done({ stance: mine, oppStance: od.s });
+        } });
+      const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { playFx('luke-eye2-sense', ['Luke', 'Anomaly Sense', MAU.luke, true]); doPeek('sense').then(render); };
+    };
+    if (myPeek === 'linh') { playEye('luke'); doPeek('linh').then(() => { peekMsg = 'Linh cảm: ' + peekMsg; render(); }); }
+    render();
+  });
+}
+
 // ---------- vòng ván ----------
 async function loop() {
-  while (!G.over) { save(); await playTurn(); }
+  while (!G.over) { save(); await playTurn(); if (NET.on) await netSync(); }
   save(); endScreen();
 }
 function sideLabel(i) { return G.sides[i].ctrl === 'human' && i === ME ? 'Cậu' : G.sides[i].name; }
@@ -2626,13 +2891,17 @@ async function playTurn() {
   if (Pa.ctrl === 'human') await drawCine(Pa, 2); else await oppDrawCine(Pa, 2);
   const drawn = Pa.hand.length - h0;
   if (Pd.ctrl === 'human') await drawCine(Pd, 1); else await oppDrawCine(Pd, 1); // Clair 10/12: bên thủ rút 1
-  const flip = D.flipScenes(G);
+  ck('pre-flip'); const flip = D.flipScenes(G); ck('flip');
   const T = { ai, di, flip, drawn };
   // bên công
-  if (Pa.ctrl === 'human') T.att = await humanAttack(T); else T.att = D.aiAttackPlan(G, ai, flip);
+  let attP = null;
+  if (Pa.ctrl === 'human') { T.att = AUTO && NET.on ? aside(() => netAutoAtt(T, Pa)) : await humanAttack(T); if (NET.on) { T.att = JSON.parse(JSON.stringify(T.att)); netSend(netKey('att'), { plan: T.att, snap: privSnap(Pa) }); netFrozen(T, ai, T.att.equip); } }
+  else if (Pa.ctrl === 'remote') { attP = netWait(netKey('att'), false); attP.then(d => { attP.d = d; }); } // bên thủ úp bài cùng lúc, không phải chờ
+  else T.att = D.aiAttackPlan(G, ai, flip);
   if (Pa.ctrl === 'ai' && Pa.table === 'riina' && Pa.uses.table > 0 && Pa.units.every(u => u.alive) && Pd.units.every(u => u.alive)) aiRiinaEquip(T, Pa);
   // bên thủ
-  if (Pd.ctrl === 'human') T.def = await humanDefend(T);
+  if (Pd.ctrl === 'human') { T.def = AUTO && NET.on ? aside(() => D.aiDefendPlan(G, di, flip, null)) : await humanDefend(T); if (NET.on) { T.def = JSON.parse(JSON.stringify(T.def)); netSend(netKey('def'), { plan: T.def, snap: privSnap(Pd) }); netFrozen(T, di, T.def.equip); } }
+  else if (Pd.ctrl === 'remote') { const m = await netWait(netKey('def'), 'úp bài'); T.def = m.plan; applySnap(Pd, m.snap); }
   else {
     let knows = null;
     if (Pd.table === 'gerald' && Pd.uses.table > 0 && Pd.units.filter(u => u.alive).length === 2 && !T.att.riina) {
@@ -2640,24 +2909,32 @@ async function playTurn() {
     }
     T.def = D.aiDefendPlan(G, di, flip, knows);
   }
+  if (attP) { if (!attP.d) { const pl = netPill('úp bài'); await attP; if (pl) pl.remove(); } const m = await attP; T.att = m.plan; applySnap(Pa, m.snap); }
   // Riina Tự ý: chọn quái đánh sau khi bên thủ đã úp
   if (T.att.riina) {
-    if (Pa.ctrl === 'human') await humanRiinaPick(T);
+    if (Pa.ctrl === 'human' && NET.on) { if (AUTO) { const c = aside(() => D.attackCands(G, ai, [T.att.sid], 0.15, true)); const ch = c[0]; T.att.att = Pa.units.indexOf(ch.a); T.att.tgt = Pd.units.indexOf(ch.t); } else await humanRiinaPick(T); netSend(netKey('riina'), { a: T.att.att, t: T.att.tgt }); }
+    else if (Pa.ctrl === 'remote') { const m = await netWait(netKey('riina'), 'chọn ai đánh ai (Tự ý)'); T.att.att = m.a; T.att.tgt = m.t; }
+    else if (Pa.ctrl === 'human') await humanRiinaPick(T);
     else { const c = D.attackCands(G, ai, [T.att.sid], 0.15, true); const ch = c[D.pick(c.map(x => x.p))]; T.att.att = Pa.units.indexOf(ch.a); T.att.tgt = Pd.units.indexOf(ch.t); }
   }
   // lấy bài khỏi tay
   for (const k in T.att.equip) D.takeFromHand(Pa, D.planCards(T.att.equip[k]));
   for (const k in T.def.equip) D.takeFromHand(Pd, D.planCards(T.def.equip[k]));
   // lật bài
-  T.tgt = T.att.tgt;
+  T.tgt = T.att.tgt; ck('plans');
   await reveal(T);
   const r = await battle(T);
   await result(T, r);
-  D.returnScenes(G, flip, T.att.sid);
+  ck('result'); D.returnScenes(G, flip, T.att.sid); ck('ret');
   D.cleanup(G, ai, T.att, T.def, Object.assign([T.att.att, T.tgt], { lbA: r.A.usedLB, lbD: r.B.usedLB }));
   const lost = G.sides.map(p => p.units.every(u => !u.alive));
   if (lost[0] && lost[1]) G.over = { win: -1 }; else if (lost[0]) G.over = { win: 1 }; else if (lost[1]) G.over = { win: 0 };
   G.turn++;
+}
+function netAutoAtt(T, Pa) { // máy tự chơi khi thử chế độ đấu bạn
+  T.att = D.aiAttackPlan(G, T.ai, T.flip);
+  if (Pa.table === 'riina' && Pa.uses.table > 0 && Pa.units.every(u => u.alive) && G.sides[T.di].units.every(u => u.alive)) aiRiinaEquip(T, Pa);
+  return T.att;
 }
 function aiRiinaEquip(T, Pa) {
   // máy dùng Tự ý ở lượt công đầu tiên có đủ hai quái: trang bị cả hai
@@ -2714,6 +2991,7 @@ function sigNote(p, eq, cur) {
   return e.w === c.sig ? `<span class="ice">${c.ten}: ${esc(c.san[0])} bật</span>` : `<span class="muted">${c.ten} cần ${D.WEAPONS[c.sig].ten} để bật ${esc(c.san[0])}</span>`;
 }
 function tableButtons(p, ctx) {
+  if (NET.on && ctx !== 'att' && ctx !== 'def') return ''; // đấu bạn: kỹ năng ghế chỉ dùng lúc đang úp bài, để hai máy không lệch
   const t = p.table, n = p.uses.table; const out = [];
   if (t === 'gerald' && n > 0) out.push(`<button class="btn sm" data-tb="gerald">Tách bóng: xem tay đối thủ (còn ${n})</button>`);
   if (t === 'sylvie' && n > 0 && p.hand.length && p.deck.length) out.push(`<button class="btn sm" data-tb="sylvie">Ra giá: đổi 1 lá (còn ${n})</button>`);
@@ -2730,7 +3008,7 @@ function bindTable(root, p, rerender, ctx, onRiina) {
       const draw2 = () => sheet(`<h2>Ra giá</h2><p>${out ? 'Chọn lá muốn lấy trong chồng bài:' : 'Chọn lá muốn bỏ:'}</p><div class="hand" style="flex-wrap:wrap">${handHtml(out ? [...new Set(p.deck)].sort() : p.hand, {})}</div>`, (el2, close) => {
         el2.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => {
           if (!out) { out = b.dataset.hc; close(); draw2(); }
-          else { const c = b.dataset.hc; p.deck.splice(p.deck.indexOf(c), 1); p.hand.splice(p.hand.indexOf(out), 1); p.deck.push(out); D.shuffle(p.deck); p.hand.push(c); p.uses.table--; close(); toast('Đã đổi ' + D.cardName(out) + ' lấy ' + D.cardName(c)); rerender(); }
+          else { const c = b.dataset.hc; p.deck.splice(p.deck.indexOf(c), 1); p.hand.splice(p.hand.indexOf(out), 1); p.deck.push(out); (NET.on ? localShuffle : D.shuffle)(p.deck); p.hand.push(c); p.uses.table--; close(); toast('Đã đổi ' + D.cardName(out) + ' lấy ' + D.cardName(c)); rerender(); }
         });
       });
       draw2();
@@ -2764,7 +3042,7 @@ function humanAttack(T) {
         mid: `<div class="big dup">YOUR TURN</div><div class="hint" style="margin-top:-4px">Bạn tấn công</div>
           <div class="steps"><span class="${plan.sid ? 'ok' : ''}">Cảnh</span>${plan.riina ? '<span class="ok">Tự ý</span>' : `<span class="${plan.att != null ? 'ok' : ''}">Quái của cậu</span><span class="${plan.tgt != null ? 'ok' : ''}">Đánh ai</span>`}<span class="${Object.keys(plan.equip).length ? 'ok' : ''}">Gắn bài</span></div>
           <div class="hint">${sc ? `<b style="color:var(--ink)">${esc(sc.ten)}</b> · ${D.LIGHT_TEN[sc.light]} · ${sc.open ? 'Thoáng' : 'Kín'} · ${esc(sc.mo)}` : 'Chọn 1 trong 3 cảnh ở góc dưới.'}</div>
-          ${plan.riina ? '<div class="hint ice">Tự ý: trang bị cả hai quái, chọn ai đánh ai sau khi Đội B úp bài.</div>' : ''}
+          ${plan.riina ? `<div class="hint ice">Tự ý: trang bị cả hai quái, chọn ai đánh ai sau khi ${esc(opp.name)} úp bài.</div>` : ''}
           <div class="hint">${sigNote(p, plan.equip, cur)}</div>
           <button class="btn main" data-ok ${ready ? '' : 'disabled'}>Úp bài</button>`,
         cls: (si, i) => si === p.i ? ((plan.att === i || (plan.riina && cur === i)) ? 'sel' : (p.units[i].alive && plan.att == null && !plan.riina ? 'pick' : '')) : (plan.tgt === i ? 'tgt' : (opp.units[i].alive && plan.tgt == null && !plan.riina && plan.att != null ? 'pick' : '')),
@@ -2790,7 +3068,7 @@ function humanRiinaPick(T) {
     let a = null, t = null;
     const render = () => {
       board({
-        mid: `<div class="big" style="font-size:17px">Tự ý</div><div class="hint">Đội B đã úp bài. Giờ chạm quái của cậu rồi chạm quái bên kia.</div><button class="btn main" data-ok ${a != null && t != null ? '' : 'disabled'}>Lật bài</button>`,
+        mid: `<div class="big" style="font-size:17px">Tự ý</div><div class="hint">${esc(opp.name)} đã úp bài. Giờ chạm quái của cậu rồi chạm quái bên kia.</div><button class="btn main" data-ok ${a != null && t != null ? '' : 'disabled'}>Lật bài</button>`,
         cls: (si, i) => si === p.i ? (a === i ? 'sel' : '') : (t === i ? 'tgt' : ''),
         eq: { [p.i]: T.att.equip },
         onUnit: (si, i) => { if (si === p.i) a = i; else t = i; render(); },
@@ -2815,7 +3093,7 @@ function humanDefend(T) {
       board({
         ctx: { ctx: 'def', rerender: render },
         mid: `<div class="big dup">ENEMY TURN</div><div class="hint" style="margin-top:-4px">Bạn phòng thủ</div>
-          <div class="hint">Đội B đã úp bài. Đoán họ nhắm ai, chọn cảnh nào trong 3 tấm. Chạm quái của cậu rồi chạm thẻ để đọc và gắn; thẻ của quái không bị đánh sẽ về lại tay.</div>
+          <div class="hint">${NET.on ? esc(G.sides[T.ai].name) + ' đang úp bài cùng lúc với cậu' : 'Đội B đã úp bài'}. Đoán họ nhắm ai, chọn cảnh nào trong 3 tấm. Chạm quái của cậu rồi chạm thẻ để đọc và gắn; thẻ của quái không bị đánh sẽ về lại tay.</div>
           ${p.table === 'luke' ? '<div class="hint ice">Linh cảm: quái bị nhắm sẽ thấy thế pha 1 của bên công.</div>' : ''}
           <div class="hint">${sigNote(p, plan.equip, cur)}</div>
           <button class="btn main" data-ok>Úp bài</button>`,
@@ -2841,7 +3119,8 @@ async function reveal(T) {
   const leonI = Pd.units.findIndex(u => u.char === 'leon' && u.alive && u.lives >= 2);
   if (leonI >= 0 && leonI !== T.tgt && T.def.equip[leonI] && T.def.equip[leonI].w === 'xich') {
     let yes;
-    if (Pd.ctrl === 'human') yes = await confirmSheet('Xích Nối', `Đội B nhắm ${D.CHARS[Pd.units[T.tgt].char].ten}. Cho Leon vào đỡ thay?`, 'Leon vào đỡ', 'Thôi');
+    if (Pd.ctrl === 'human') { yes = await confirmSheet('Xích Nối', `${G.sides[T.ai].name} nhắm ${D.CHARS[Pd.units[T.tgt].char].ten}. Cho Leon vào đỡ thay?`, 'Leon vào đỡ', 'Thôi'); if (NET.on) netSend(netKey('xich'), { yes }); }
+    else if (Pd.ctrl === 'remote') yes = (await netWait(netKey('xich'), 'quyết Xích Nối')).yes;
     else { const a = Pa.units[T.att.att]; const [w1] = D.pWin(a, Pd.units[T.tgt], T.att.sid, G.turn, false, true), [w2] = D.pWin(a, Pd.units[leonI], T.att.sid, G.turn, false, true); yes = w2 + 0.05 < w1; }
     if (yes) { T.tgt = leonI; T.leonGuard = true; }
   }
@@ -2891,12 +3170,16 @@ async function battle(T) {
     const me = side(i), o = opp(i), P = G.sides[i];
     if (me.char === 'clevia' && o.fns.length) {
       if (P.ctrl === 'human' && !AUTO) battleView(T, st, { mid: `<div class="say">Unlock: Clevia gỡ 1 lá chức năng của đối thủ.</div>`, ctl: 'none', notes, rows: [] });
-      const f = P.ctrl === 'human' ? await pickFnSheet('Unlock', 'Gỡ 1 lá chức năng của đối thủ, lá đó vô hiệu trận này.', o.fns.slice()) : D.stripBest(o.fns);
+      let f;
+      if (P.ctrl === 'remote') f = (await netWait(netKey('unlock' + i), 'chọn lá để Unlock')).f;
+      else { f = P.ctrl === 'human' && !AUTO ? await pickFnSheet('Unlock', 'Gỡ 1 lá chức năng của đối thủ, lá đó vô hiệu trận này.', o.fns.slice()) : D.stripBest(o.fns); if (NET.on) netSend(netKey('unlock' + i), { f }); }
       D.stripFn(o, f); notes.push(`Unlock: ${D.CHARS[me.char].ten} gỡ ${D.FN[f][0]}.`); await playFx('clevia-eye2-unlock', ['Clevia · Unlock', 'gỡ ' + D.FN[f][0], MAU.clevia, P.ctrl === 'human']);
     }
     if (P.table === 'clevia' && P.uses.table > 0 && o.fns.length) {
       if (P.ctrl === 'human' && !AUTO) { battleView(T, st, { mid: `<div class="say">Gỡ (Clevia ngồi bàn): huỷ 1 lá chức năng đối thủ vừa lật?</div>`, ctl: 'none', notes, rows: [] }); }
-      const f = P.ctrl === 'human' ? await pickFnSheet('Gỡ', `Dùng Gỡ (còn ${P.uses.table})? Huỷ 1 lá chức năng đối thủ vừa lật.`, o.fns.slice(), 'Để dành') : D.stripBest(o.fns);
+      let f;
+      if (P.ctrl === 'remote') f = (await netWait(netKey('go' + i), 'quyết có dùng Gỡ')).f;
+      else { f = P.ctrl === 'human' && !AUTO ? await pickFnSheet('Gỡ', `Dùng Gỡ (còn ${P.uses.table})? Huỷ 1 lá chức năng đối thủ vừa lật.`, o.fns.slice(), 'Để dành') : D.stripBest(o.fns); if (NET.on) netSend(netKey('go' + i), { f }); }
       if (f) { D.stripFn(o, f); P.uses.table--; notes.push(`Gỡ (${sideLabel(i)} ngồi bàn): huỷ ${D.FN[f][0]}.`); if (!AUTO) playEye('clevia'); }
     }
   }
@@ -2912,7 +3195,10 @@ async function battle(T) {
       if (G.sides[i].ctrl === 'ai') act[i] = D.aiActivate(me, o, st, isDef);
     }
     const hi = [T.ai, T.di].find(i => G.sides[i].ctrl === 'human');
-    if (hi != null) act[hi] = await humanActivate(T, st, hi, side(hi), opp(hi), ph, rows, notes);
+    if (hi != null) {
+      act[hi] = AUTO && NET.on ? aside(() => D.aiActivate(side(hi), opp(hi), st, hi === T.di)) : await humanActivate(T, st, hi, side(hi), opp(hi), ph, rows, notes);
+      if (NET.on) { netSend(netKey('p' + ph + '.act' + hi), { f: act[hi] }); act[1 - hi] = (await netWait(netKey('p' + ph + '.act' + (1 - hi)), 'bật thẻ')).f; }
+    }
     for (const i of [T.ai, T.di]) if (act[i]) D.applyFn(side(i), st, act[i]);
     if (!AUTO) for (const i of [T.ai, T.di]) if (act[i]) { battleView(T, st, { mid: `<div class="say"><b>Pha ${ph}</b></div>`, ctl: 'none', notes, rows }); await playFx(FN_FX[act[i]], [D.CHARS[side(i).char].ten, D.FN[act[i]][0], G.sides[i].ctrl === 'human' ? '#9CCBF2' : '#FF6B7D', G.sides[i].ctrl === 'human']); }
     // nhìn trước
@@ -2937,14 +3223,14 @@ async function battle(T) {
       for (const i of [i0, i1]) consumePeek(T, side(i), G.sides[i], aiPeek[i]);
     } else {
       const oi = 1 - hi;
-      const r = await humanStance(T, st, hi, side(hi), opp(hi), ph, peekAvail(hi), aiPeek[oi], act, rows, notes);
+      const r = NET.on ? await netStance(T, st, hi, side(hi), opp(hi), ph, peekAvail(hi), peekAvail(oi), act, rows, notes) : await humanStance(T, st, hi, side(hi), opp(hi), ph, peekAvail(hi), aiPeek[oi], act, rows, notes);
       s[hi] = r.stance; s[oi] = r.oppStance;
     }
     side(T.ai).lastDodge = s[T.ai] === 2; side(T.di).lastDodge = s[T.di] === 2; side(T.ai).lastS = s[T.ai]; side(T.di).lastS = s[T.di];
     const rlA = s[T.ai] === 0 ? D.rollD20(A) : null, rlB = s[T.di] === 0 ? D.rollD20(B) : null;
     const dA0 = A.dealt, dB0 = B.dealt, hp0 = [A.hp, B.hp];
     const ev = [];
-    D.phase(st, s[T.ai], s[T.di], rlA ? rlA.res : 1, rlB ? rlB.res : 1, ev);
+    D.phase(st, s[T.ai], s[T.di], rlA ? rlA.res : 1, rlB ? rlB.res : 1, ev); ck('ph' + ph + ':' + s[T.ai] + s[T.di]);
     rows.push({ ph, act: { a: act[T.ai], d: act[T.di] }, s: [s[T.ai], s[T.di]], rl: [rlA, rlB], got: [A.dealt - dA0, B.dealt - dB0], hp0, hp1: [A.hp, B.hp], ev: ev.map(([w, t]) => `${D.CHARS[w.char].ten}: ${t}`) });
     if (!AUTO) await phaseShow(T, st, A, B, rows, notes, ph);
     if (A.dead || B.dead || A.escaped || B.escaped) break;
@@ -3126,7 +3412,9 @@ async function result(T, r) {
   let sp = false;
   if (res === 0) {
     for (const P of [Pa, Pd]) if (!sp && P.table === 'leon' && P.uses.table > 0) {
-      const yes = P.ctrl === 'human' ? await confirmSheet('Sòng phẳng', 'Lượt này hoà. Dùng Sòng phẳng để cả hai không mất tim?', 'Dùng', 'Để dành') : true;
+      let yes;
+      if (P.ctrl === 'remote') yes = (await netWait(netKey('sp' + P.i), 'quyết Sòng phẳng')).yes;
+      else { yes = P.ctrl === 'human' ? await confirmSheet('Sòng phẳng', 'Lượt này hoà. Dùng Sòng phẳng để cả hai không mất tim?', 'Dùng', 'Để dành') : true; if (NET.on) netSend(netKey('sp' + P.i), { yes }); }
       if (yes) { P.uses.table--; sp = true; lines.push(`Sòng phẳng (${sideLabel(P.i)} ngồi bàn): hoà, không ai mất tim.`); if (!AUTO) playEye('leon'); }
     }
   }
@@ -3164,19 +3452,23 @@ function endScreen() {
   nhac('het');
   const w = G.over.win;
   const txt = w === -1 ? 'Hoà ván' : w === ME ? 'Cậu thắng ván' : 'Cậu thua ván';
-  const sub = w === -1 ? 'Cả hai đội cùng mất hết quái.' : w === ME ? 'Đội B: cả ba người chết.' : 'Đội cậu: cả ba người chết.';
+  const sub = w === -1 ? 'Cả hai đội cùng mất hết quái.' : w === ME ? esc(G.sides[1 - ME].name) + ': cả hai quái đã gục.' : 'Đội cậu: cả hai quái đã gục.';
   $app.innerHTML = `<h1>${txt}</h1><p class="sub">${sub}</p>
     <h2>Biên bản cuối ván <small>Fear của cả hai đội giờ mới lộ</small></h2>
     ${G.sides.map(p => `<div class="muted" style="font-size:13px;margin:10px 0 6px">${p.i === ME ? 'Đội cậu' : esc(p.name)} · ngồi bàn: <b>${D.CHARS[p.table].ten}</b></div><div class="units" style="--cw:min(30vw,130px)">${p.units.map(u => `<div class="un ${u.alive ? '' : 'dead'}">${artCard(u.char, { unit: u, mine: true, side: p.i === ME ? 'me' : 'opp' })}<div class="hearts">${heartsHtml(u.lives)}<small>Fear ${u.fear}</small></div></div>`).join('')}</div>`).join('')}
     <h2>Nhật ký</h2><div class="log">${G.log.map(l => `<p>${esc(l.text)}</p>`).join('')}</div>
-    <button class="btn main" data-n>Ván mới</button>`;
-  $app.querySelector('[data-n]').onclick = () => { localStorage.removeItem(SAVE_KEY); pickTeam(); };
+    <button class="btn main" data-n>${NET.on ? 'Đấu ván nữa với ' + esc(NET.oppName) : 'Ván mới'}</button>`;
+  $app.querySelector('[data-n]').onclick = () => { if (NET.on) { NET.g++; pickTeam(); return; } localStorage.removeItem(SAVE_KEY); pickTeam(); };
   window.__done = G.over;
 }
 
 window.addEventListener('error', e => { window.__err = (window.__err || []).concat(String(e.message)); });
 window.addEventListener('unhandledrejection', e => { window.__err = (window.__err || []).concat(String(e.reason && e.reason.stack || e.reason)); });
-if (AUTO) { pickTeam(); } else startScreen();
+if (AUTO && Q.get('net')) { // thử: ?auto=1&net=bc&code=ABCD&role=host|guest
+  NET.myName = Q.get('role') === 'host' ? 'Chủ phòng' : 'Khách';
+  if (Q.get('role') === 'host') hostRoom(c => { window.__code = c; }).then(() => netHello('host'));
+  else joinRoom(Q.get('code')).then(() => netHello('guest'));
+} else if (AUTO) { pickTeam(); } else if (Q.get('phong')) onlineLobby(Q.get('phong').toUpperCase().slice(0, 4)); else startScreen();
 </script>
 </body>
 </html>
