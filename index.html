@@ -2137,7 +2137,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.13';
+const GAME_VERSION = '0.14';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3366,13 +3366,13 @@ function handLeft(p, eq) {
 function canAdd(p, eq, cur, c) {
   if (cur == null) return false;
   const u = p.units[cur], q = eq[cur] || { w: null, fns: [] };
-  if (c[0] === 'w') return !q.w && D.canUse(u.char, c.slice(2));
+  if (c[0] === 'w') return !q.w && D.canUse(u.char, c.slice(2), D.fullTeam(p));
   return q.fns.length < 3;
 }
 function addCard(p, eq, cur, c) {
   if (cur == null) { toast('Chạm quái của cậu trước'); return false; }
   const u = p.units[cur]; const q = eq[cur] || (eq[cur] = { w: null, fns: [] });
-  if (c[0] === 'w') { if (q.w) { toast('Mỗi quái 1 vũ khí'); return false; } if (!D.canUse(u.char, c.slice(2))) { toast(D.CHARS[u.char].ten + ' không dùng được ' + D.cardName(c)); return false; } q.w = c.slice(2); }
+  if (c[0] === 'w') { if (q.w) { toast('Mỗi quái 1 vũ khí'); return false; } if (!D.canUse(u.char, c.slice(2), D.fullTeam(p))) { toast(D.CHARS[u.char].ten + ' không dùng được ' + D.cardName(c)); return false; } q.w = c.slice(2); }
   else { if (q.fns.length >= 3) { toast('Tối đa 3 chức năng'); return false; } q.fns.push(c.slice(2)); }
   return true;
 }
@@ -3473,7 +3473,7 @@ const unIdx = el => +el.dataset.u.split(':')[1];
 function whyNot(p, eq, i, c) {
   const u = p.units[i], nm = D.CHARS[u.char].ten, q = eq[i] || { w: null, fns: [] };
   if (!u.alive) return nm + ' đã gục';
-  if (c[0] === 'w') return D.canUse(u.char, c.slice(2)) ? true : `${nm} không dùng được ${D.cardName(c)}`;
+  if (c[0] === 'w') return D.canUse(u.char, c.slice(2), D.fullTeam(p)) ? true : `${nm} không dùng được ${D.cardName(c)}`;
   return q.fns.length < 3 ? true : `${nm} đã đủ 3 thẻ chức năng`;
 }
 // o: { can(c, i) → true | lý do, put(c, i), off(key) }
