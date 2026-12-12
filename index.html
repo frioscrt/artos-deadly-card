@@ -1627,7 +1627,7 @@ const CHARS = {
     thuan: { tag: 'toi', stat: 'atk' }, nghich: { tag: 'on', stat: 'atk' },
     san: ['Anomaly Sense', 'Luôn bật. Mỗi trận 2 lần, từ pha 1: xem thế đối thủ úp trước khi chọn thế của mình.'],
     ban: ['Linh cảm', '2 lần mỗi ván, lượt thủ: quái bị nhắm xem được thế pha 1 của bên công.'] },
-  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1560, atk: 740, def: 160, spd: 500, cost: 6, sig: null,
+  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1710, atk: 740, def: 160, spd: 500, cost: 6, sig: null,
     thuan: { tag: 'den', stat: 'atk', them: 'pha 1 ra đòn trước' }, nghich: { tag: 'toi', stat: 'atk' },
     san: ['The Shadow', 'Luôn bật. Cảnh Đèn sáng: pha 1 ra đòn trước, đòn đầu từ bóng +40%. Cảnh Tối đen: mất bóng.'],
     ban: ['Tách bóng', '2 lần mỗi ván. Nhìn trộm tay bài đối thủ.'] },
@@ -1643,11 +1643,11 @@ const CHARS = {
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tether', 'Cần Drone. Đòn tầm xa. Cảnh ngoài trời (không có trần) thì bay: kẻ không có tầm xa chỉ gây nửa sát thương (trừ Xích, Ô). Drone tự né đòn đầu.'],
     ban: ['Ra giá', '2 lần mỗi ván. Giữa trận, lúc chọn thế: đổi SPD của quái bên mình với quái đối thủ trong 4 pha.'] },
-  silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 2000, atk: 680, def: 180, spd: 490, cost: 6, sig: 'quat',
+  silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 2120, atk: 680, def: 180, spd: 490, cost: 6, sig: 'quat',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Gale', 'Cần Quạt xếp. Cảnh có Gió: thuận thành +40% ATK thay vì +20%, thêm +15% DEF.'],
     ban: ['Nhắc nhở', '2 lần mỗi ván. Đầu một trận, quái bên mình +15% SPD trong trận đó.'] },
-  vesper: { ten: 'Vesper', he: 'Manifest', phe: 'hunters', hp: 1880, atk: 840, def: 200, spd: 415, cost: 7, sig: 'micro',
+  vesper: { ten: 'Vesper', he: 'Manifest', phe: 'hunters', hp: 1880, atk: 900, def: 200, spd: 415, cost: 7, sig: 'micro',
     thuan: { tag: 'on', stat: 'atk' }, nghich: { tag: 'im', stat: 'atk' },
     san: ['Encore 1st', 'Cần Micro. +20% ATK. Ai bị Vesper giết nhận 2 Fear thay vì 1.'],
     ban: ['Encore 2nd', '2 lần mỗi ván. Giữa trận, lúc chọn thế: pha này được dùng lại thế vừa ra pha trước (như thẻ Feint).'] },
@@ -2317,7 +2317,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.25';
+const GAME_VERSION = '0.26';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
