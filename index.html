@@ -1570,7 +1570,7 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 <script>
 /* ARTOS DEADLY CARD — bộ luật dùng chung cho bản chơi (index.html nhúng file này lúc dựng) và máy chơi thử (sim/van.js nạp file này).
    Luật theo docs/lore/ao-canh/song-ca-cuoc-game-bai.md bản 4 (cân bằng lại 11/12/2026): số to, DEF, tam giác ba thế,
-   cảnh theo dấu + thuận/nghịch từng nhân vật, phe + liên kết, Noah/Noel.
+   cảnh theo dấu + thuận/nghịch từng nhân vật, phe + liên kết, Noah/Noid.
    Mỗi bên có "người điều khiển" ('human' | 'ai' | 'remote'): luật không đổi theo người điều khiển. */
 'use strict';
 (function (root) {
@@ -1651,14 +1651,14 @@ const CHARS = {
     thuan: { tag: 'on', stat: 'atk' }, nghich: { tag: 'im', stat: 'atk' },
     san: ['Encore 1st', 'Cần Micro. +20% ATK. Ai bị Vesper giết nhận 2 Fear thay vì 1.'],
     ban: ['Encore 2nd', '2 lần mỗi ván. Giữa trận, lúc chọn thế: pha này được dùng lại thế vừa ra pha trước (như thẻ Feint).'] },
-  // Noah, Noel (Clair chốt bộ chiêu 11/12). an: chưa có art card nên bản chơi chưa cho chọn; máy chơi thử vẫn dùng.
+  // Noah, Noid (Clair chốt bộ chiêu 11/12). an: chưa có art card nên bản chơi chưa cho chọn; máy chơi thử vẫn dùng.
   noah: { ten: 'Noah', he: 'Manifest', phe: 'osd', hp: 2320, atk: 980, def: 140, spd: 370, cost: 8, sig: 'vongten',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tích tên', 'Cần Vòng tên. Đòn tầm xa: Ô chặn được, kẻ bay không giảm. Pha nào không Attack thì tích 1 vòng (+15% đòn, tối đa 3), pha Attack bắn hết.'],
     ban: ['Mưa tên', '2 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% HP.'] },
-  noel: { ten: 'Noel', he: 'Inner', phe: 'osd', hp: 1860, atk: 640, def: 280, spd: 460, cost: 5, sig: null,
+  noel: { ten: 'Noid', he: 'Inner', phe: 'osd', hp: 1860, atk: 640, def: 280, spd: 460, cost: 5, sig: null,
     thuan: { tag: 'chat', stat: 'def' }, nghich: { tag: 'gio', stat: 'def' },
-    san: ['Ké tên', 'Có Noah trong đội (sân hay ghế) thì cầm được Vòng tên và tích tên như Noah, nhưng tối đa 2 vòng. Song sinh kết (1 lần mỗi ván): Noah đứng sân cùng đội mà Noel thua lượt lúc còn tim cuối thì Noah mất 1 tim thay.'],
+    san: ['Ké tên', 'Có Noah trong đội (sân hay ghế) thì cầm được Vòng tên và tích tên như Noah, nhưng tối đa 2 vòng. Song sinh kết (1 lần mỗi ván): Noah đứng sân cùng đội mà Noid thua lượt lúc còn tim cuối thì Noah mất 1 tim thay.'],
     ban: ['Liên kết', '1 lần mỗi ván. Khi bị đánh, đưa quái còn lại ra chịu đòn thay.'] },
 };
 const BUDGET = 16; // = 8 sao
@@ -1669,7 +1669,7 @@ const WEAPONS = {
   drone: { ten: 'Drone', atk: 120, spd: 0, users: ['sylvie'], mo: '+120 ATK tầm xa, bật Tether. Chỉ Sylvie.' },
   quat: { ten: 'Quạt xếp', atk: 100, spd: 0, users: ['silas'], mo: '+100 ATK, bật Gale. Chỉ Silas.' },
   micro: { ten: 'Micro', atk: 0, spd: 0, def: 50, users: ['vesper'], mo: '+50 DEF, bật Encore 1st (+20% ATK). Chỉ Vesper.' }, // Clair 12/12 (0.24): +50 DEF
-  vongten: { ten: 'Vòng tên', atk: 120, spd: 0, users: ['noah', 'noel'], mo: '+120 ATK tầm xa, bật Tích tên. Noah; Noel khi có Noah trong đội.' },
+  vongten: { ten: 'Vòng tên', atk: 120, spd: 0, users: ['noah', 'noel'], mo: '+120 ATK tầm xa, bật Tích tên. Noah; Noid khi có Noah trong đội.' },
   kiemtre: { ten: 'Kiếm tre', atk: 100, spd: 100, users: null, mo: '+100 ATK, +100 SPD. Ai cũng dùng được.' },
   daobep: { ten: 'Dao bếp', atk: 160, spd: -100, users: null, mo: '+160 ATK, −100 SPD. Ai cũng dùng được.' },
 };
@@ -1723,7 +1723,7 @@ const DRAW_ATT = 3, DRAW_DEF = 3; // Clair 12/12: bên công, bên thủ mỗi b
 const USES = { clevia: 2, gerald: 2, leon: 1, sylvie: 2, silas: 2, riina: 1, vesper: 2, luke: 2, noah: 2, noel: 1 }; // 0.24 (Clair 12/12): Noah 2, Silas 2, Vesper 2
 
 function stars(cost) { return cost / 2; }
-// team: các nhân vật trong đội (tính cả ghế). Noel cầm Vòng tên khi có Noah trong đội.
+// team: các nhân vật trong đội (tính cả ghế). Noid cầm Vòng tên khi có Noah trong đội.
 function canUse(char, w, team) {
   const W = WEAPONS[w]; if (!W.users) return true; if (!W.users.includes(char)) return false;
   if (w === 'vongten' && char === 'noel') return !!(team && team.includes('noah'));
@@ -1814,7 +1814,7 @@ function mkSide(u, opp, scene) {
   if (u.char === 'leon' && sig) s.chain = true;
   if (u.char === 'riina' && sig) { s.parasol = true; s.parasolBlock = 1; s.riina = true; }
   if (u.char === 'sylvie' && sig) { s.ranged = true; s.drone = true; s.absorb += 1; }
-  if ((u.char === 'noah' || u.char === 'noel') && sig) { s.ranged = true; s.archer = true; s.arrowMax = u.char === 'noel' ? 2 : 3; } // Clair 12/12: Ké tên của Noel tích tối đa 2
+  if ((u.char === 'noah' || u.char === 'noel') && sig) { s.ranged = true; s.archer = true; s.arrowMax = u.char === 'noel' ? 2 : 3; } // Clair 12/12: Ké tên của Noid tích tối đa 2
   if (scene.id === 'santap' && (w === 'kiem' || w === 'kiemtre')) { s.pct.atk += 0.15; s.wPct = 0.15; }
   if (scene.id === 'tiemkygui' && (w === 'daobep' || w === 'kiemtre')) { s.pct.atk += 0.15; s.wPct = 0.15; }
   if (scene.id === 'benhvien') { s.hp = s.maxHp = Math.round(c.hp * 1.15); }
@@ -2054,7 +2054,7 @@ function stripFn(s, f) { const i = s.fns.indexOf(f); if (i < 0) return; s.fns.sp
 function arrowRain(o) { const n = Math.round(o.maxHp * 0.1); o.hp -= n; return n; }
 // ---------- kỹ năng ghế bản 0.24 (Clair 12/12) ----------
 // 'start': đầu trận, lúc lật bài (Mưa tên, Tự ý, Sòng phẳng, Nhắc nhở). 'mid': giữa trận, lúc chọn thế (Encore 2nd, Ra giá).
-// Gỡ (Clevia), Liên kết (Noel), Tách bóng (Gerald), Linh cảm (Luke) giữ chỗ dùng cũ.
+// Gỡ (Clevia), Liên kết (Noid), Tách bóng (Gerald), Linh cảm (Luke) giữ chỗ dùng cũ.
 const TB_WHEN = { noah: 'start', riina: 'start', leon: 'start', silas: 'start', vesper: 'mid', sylvie: 'mid' };
 function tableCan(P, me, o, st, when) {
   const k = P.table; if (!k || !(P.uses.table > 0) || TB_WHEN[k] !== when) return false;
@@ -2317,7 +2317,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.24';
+const GAME_VERSION = '0.25';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4118,14 +4118,14 @@ async function reveal(T) {
     else { const a = Pa.units[T.att.att]; const [w1] = D.pWin(a, Pd.units[T.tgt], T.att.sid, G.turn, false, true), [w2] = D.pWin(a, Pd.units[leonI], T.att.sid, G.turn, false, true); yes = w2 + 0.05 < w1; }
     if (yes) { T.tgt = leonI; T.leonGuard = true; }
   }
-  // Liên kết (Noel ngồi bàn bên thủ): đưa quái còn lại ra chịu đòn thay
+  // Liên kết (Noid ngồi bàn bên thủ): đưa quái còn lại ra chịu đòn thay
   const swapI = Pd.units.findIndex((u, k) => k !== T.tgt && u.alive);
   if (!T.leonGuard && Pd.table === 'noel' && Pd.uses.table > 0 && swapI >= 0) {
     let yes;
     if (Pd.ctrl === 'human') { yes = await confirmSheet('Liên kết', `${G.sides[T.ai].name} nhắm ${D.CHARS[Pd.units[T.tgt].char].ten}. Đưa ${D.CHARS[Pd.units[swapI].char].ten} ra chịu đòn thay? (còn ${Pd.uses.table} lần)`, 'Đổi người', 'Thôi'); if (NET.on) netSend(netKey('lienket'), { yes }); }
     else if (Pd.ctrl === 'remote') yes = (await netWait(netKey('lienket'), 'quyết Liên kết')).yes;
     else { const a = Pa.units[T.att.att]; const [w1] = D.pWin(a, Pd.units[T.tgt], T.att.sid, G.turn, false, true), [w2] = D.pWin(a, Pd.units[swapI], T.att.sid, G.turn, false, true); yes = w2 + 0.05 < w1; }
-    if (yes) { T.tgt = swapI; T.noelSwap = true; Pd.uses.table--; await eyeFx('noel', ['Noel · Liên kết', D.CHARS[Pd.units[swapI].char].ten + ' ra chịu đòn thay', MAU.noel, Pd.ctrl === 'human']); }
+    if (yes) { T.tgt = swapI; T.noelSwap = true; Pd.uses.table--; await eyeFx('noel', ['Noid · Liên kết', D.CHARS[Pd.units[swapI].char].ten + ' ra chịu đòn thay', MAU.noel, Pd.ctrl === 'human']); }
   }
   const a = Pa.units[T.att.att], d = Pd.units[T.tgt];
   const attEq = T.att.equip[T.att.att] || { w: null, fns: [] }, defEq = T.def.equip[T.tgt] || { w: null, fns: [] };
@@ -4466,7 +4466,7 @@ async function result(T, r) {
   const lose = (u, killerSide, killerChar, dead) => {
     const P = Pa.units.includes(u) ? Pa : Pd;
     const sv = D.loseLife(G, P, u, killerSide, killerChar, dead);
-    if (sv === 'songket') lines.push(`Song sinh kết (${sideLabel(P.i)}): Noah mất 1 tim thay Noel.`);
+    if (sv === 'songket') lines.push(`Song sinh kết (${sideLabel(P.i)}): Noah mất 1 tim thay Noid.`);
     else if (sv) lines.push(`Bộ ba chính diện (${sideLabel(P.i)}): ${D.CHARS[u.char].ten} thua lượt nhưng không mất tim.`);
   };
   let res = r.win;
