@@ -985,7 +985,7 @@ body:has(.tbl){background:#070a12 url(anh/ui7/nen-ban.webp) center top/100% auto
 .rnd .dots i{width:12px;height:12px;border:0;border-radius:0;background:url(anh/ui7/pha-tat.webp) center/contain no-repeat;box-shadow:none}
 .rnd .dots i.past,.rnd .dots i.on{background-image:url(anh/ui7/pha-sang.webp);transform:scale(1.25)}
 .rnd .dots i.on{filter:drop-shadow(0 0 5px #FF5A6E)}
-.bt-mid .say{background:linear-gradient(90deg,transparent,rgba(5,7,12,.82) 15%,rgba(5,7,12,.82) 85%,transparent);border-top:1px solid;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,#E0465A 20%,#E0465A 80%,transparent) 1;padding:9px 18px}
+.bt-mid .say{background:linear-gradient(90deg,transparent,rgba(5,7,12,.82) 15%,rgba(5,7,12,.82) 85%,transparent);border-top:1px solid;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,#E0465A 20%,#E0465A 80%,transparent) 1;padding:9px 22px;max-width:170px}
 .bt-ctl{border-top:0;gap:4px;align-items:flex-end}
 .bt-ctl .eye{width:76px;min-height:0;aspect-ratio:auto;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .bt-ctl .eye::before{content:"";display:block;width:76px;aspect-ratio:234/131;background:url(anh/ui7/mat.webp) center/contain no-repeat}
@@ -1490,6 +1490,19 @@ body:has(.tbl){background:#070a12 url(anh/ui7/nen-ngang.webp) center/100% 100% n
 body:has(.tbl){background:#070a12 url(anh/ui7/nen-ban.webp) center top/cover no-repeat}
 body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;border:calc(100vw * .1408) solid transparent;border-image:url(anh/ui7/nen-ban.webp) 120 stretch}
 }
+/* 0.15: khung DEF + Terrain Buff mới do ChatGPT vẽ (Clair 12/12: khung cũ xấu, chữ Buff tràn). Ảnh cắt: anh/ui7/kh-*.webp (máy: anh/ui/cat-khung-def-buff.py). Kiểu lục giác; kiểu thoi còn ảnh kh-def-thoi, kh-buff-doc */
+.ac-def{clip-path:none;background:url(anh/ui7/kh-def-luc.webp) center/100% 100% no-repeat;width:calc(var(--cw) * .23);aspect-ratio:343/434;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.ac-def::before{display:none}
+.ac-def small{margin-top:8%}
+.sl.buff,.bt .sl.buff{position:relative;clip-path:none;filter:none;background:none;box-shadow:none;outline:0;width:auto;min-width:110px;max-width:210px;height:auto;aspect-ratio:auto;min-height:0;border:1px solid transparent;border-image-source:url(anh/ui7/kh-buff-ngang.webp);border-image-slice:100 120 70 fill;border-image-width:30px 34px 20px;border-image-repeat:stretch;padding:10px 46px 18px;color:#E4E9F2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sl.buff small{display:block;margin:0 0 12px;font-size:9.5px;letter-spacing:.16em;white-space:nowrap}
+.sl.buff i{display:none}
+.sl.buff span{display:block;font-size:10.5px;line-height:1.25;white-space:nowrap}
+.bt.chat .sl.buff{padding:7px 34px 12px;border-image-width:24px 28px 16px}
+.bt.chat .sl.buff small{margin-bottom:8px;font-size:8.5px}
+.bt.chat .sl.buff span{font-size:9.5px}
+.bt.chat .bt-mid .say{font-size:12px;padding:4px 8px}
+.bt.chat .bt-mid .btn:not(.main){margin-top:3px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -2137,7 +2150,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.14';
+const GAME_VERSION = '0.15';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3901,7 +3914,7 @@ function battleView(T, st, o) {
     <div class="bt-f top">${slotsHtml(origOpp, theirs, null, 'opp')}${fighterCard(theirs, st, false, origOpp.lives)}</div>
     <div class="bt-mid"><div class="rnd"><b>ROUND ${ph} / ${D.MAX_PHASE}</b><div class="dots">${Array.from({ length: D.MAX_PHASE }, (_, k) => k + 1).map(i => `<i class="${i === ph ? 'on' : i < ph ? 'past' : ''}"></i>`).join('')}</div></div><div class="res">${o.mid || '<i class="res-ph">RESULT</i>'}</div></div>
     ${hpBar(mine, o.hpShow ? o.hpShow[mine === st.A ? 0 : 1] : null)}
-    <div class="bt-f bot">${buff ? `<div class="sl buff"><small>Terrain Buff</small><i></i>${esc(buff)}</div>` : ''}${fighterCard(mine, st, true, origMe.lives)}${slotsHtml(origMe, mine, o.ctl === 'act' ? o.can : null, 'me')}</div>
+    <div class="bt-f bot">${buff ? `<div class="sl buff"><small>Terrain Buff</small><i></i>${buff.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${fighterCard(mine, st, true, origMe.lives)}${slotsHtml(origMe, mine, o.ctl === 'act' ? o.can : null, 'me')}</div>
     <div class="bt-ctl" style="--c:${MAU[me.table]}"><button class="eye" data-bskill><i class="ske-e2">${eyeMotif(me.table)}</i><span>SKILL</span></button>${ctlBtns}</div>
   </div>`;
   $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}`);
