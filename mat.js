@@ -6254,11 +6254,16 @@
         edge: ['#000000', '#2a0a0e'] },
       noel: { line: '#FF4B4B', hi: '#FFEAE6', green: '#BDF3E0', hair: '#A33434', hairT: '#FF9A92', hairS: '#F2706B', bg0: '#070202', bg1: '#0f0505', occ: '#090303', tilt: 1, flash: 0.95, noah: '#3E9A6C',
         io: 92, ox: 318, pi: 136, ph: 70, ld: 36, oy: -12, ir: 50, iy: 4, by: -48, bx: [-32, 100, 230, 348], arch: 18, bth: 12, btail: -66, flick: [36, -12],
-        edge: ['#000000', '#300a0a'] }
+        edge: ['#000000', '#300a0a'] },
+
+      silas: { line: '#9CC79A', hi: '#EAF7E6', green: '#BFE9B8', hair: '#5B8A59', hairT: '#B4DCAE', hairS: '#8DBE8A', bg0: '#020503', bg1: '#060c07', occ: '#040805', tilt: -1, flash: 0.95,
+        io: 96, ox: 300, pi: 132, ph: 64, ld: 42, oy: -10, ir: 50, iy: 4, by: -90, bx: [-12, 110, 250, 352], arch: 30, bth: 16, btail: -20, flick: [42, -6],
+        edge: ['#000000', '#0c2410'] }
     };
     if (typeof KC !== 'undefined') KC.aka = { d: '#FF5A6E', l: '#B0182F', hot: '#FFF3F4', deep: '#140306', name: 'AKA' };
     if (typeof KC !== 'undefined') KC.mic = { d: '#E27BC4', l: '#9B2F7A', hot: '#FFEAF7', deep: '#14040f', name: '???' };
     if (typeof KC !== 'undefined') { KC.noah = { d: '#C8414B', l: '#8E1F28', hot: '#FFE9EA', deep: '#140304', name: 'MYRIAD' }; KC.noel = { d: '#FF4B4B', l: '#B21E1E', hot: '#FFEEEA', deep: '#160303', name: 'TWIN BOND' }; }
+    if (typeof KC !== 'undefined') KC.silas = { d: '#9CC79A', l: '#3D6B3F', hot: '#F0FAEC', deep: '#040b05', name: 'GALE' };
     if (typeof KC !== 'undefined') KC.lens = { d: '#F0956A', l: '#A4471E', hot: '#FFF1E8', deep: '#140603', name: '???' };
 
     function m2T(who) { return (typeof M2T !== 'undefined' && M2T[who]) || (window.M2T_LAB && window.M2T_LAB[who]) || null; }
@@ -6322,6 +6327,12 @@
 
           inner = '<g class="bd" stroke="' + cf.hi + '"><circle stroke-width="1.2"/><circle stroke-width="0.9" stroke-dasharray="2 4"/></g>' +
             '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".7" stroke="' + cf.hi + '" stroke-width="2"/>';
+        } else if (who === 'silas') {
+
+          var swd = ''; for (var sq = 0; sq < 4; sq++) { var sa0 = sq * Math.PI / 2, sd0 = ''; for (var sj = 0; sj <= 14; sj++) { var su = sj / 14, sr = cf.ir * (0.24 + 0.66 * su), sa = sa0 + su * 2.1; sd0 += (sj ? 'L' : 'M') + (Math.cos(sa) * sr).toFixed(1) + ' ' + (Math.sin(sa) * sr).toFixed(1); } swd += '<path d="' + sd0 + '" stroke-width="' + (sq % 2 ? 1.1 : 1.6) + '" opacity="' + (sq % 2 ? 0.7 : 1) + '"/>'; }
+          inner = '<g class="gw" stroke="' + cf.green + '">' + swd + '</g>' +
+            '<circle class="gwd" r="' + (cf.ir * 0.72).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="2 6"/>' +
+            '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".75" stroke="' + cf.hi + '" stroke-width="2"/>';
         } else if (who === 'bong') {
 
           inner = '<circle class="bra" stroke="' + cf.hi + '" stroke-width="1.2" stroke-dasharray="1.5 6"/><circle class="pup" fill="' + cf.bg0 + '" stroke="' + cf.hi + '" stroke-width="2"/>';
@@ -6373,6 +6384,7 @@
           '<ellipse class="halo" cx="500" cy="200" rx="420" ry="110" fill="' + cf.line + '" opacity="0" filter="url(#' + id + 'f)"/>' +
           (who === 'luke' ? '<path class="brk" fill="none" stroke="' + cf.line + '" stroke-width="1.5"/>' : '') +
           (who === 'noah' ? m2Myriad(id, cf) : '') +
+          (who === 'silas' ? m2Gale(id, cf, 0) : '') +
           '<path class="nose" fill="none" stroke="' + cf.line + '" stroke-width="1.2" stroke-linecap="round"/>' +
           '<g filter="url(#' + id + 'g)" fill="none" stroke-linecap="round" stroke-linejoin="round">' + eye(0) + eye(1) + '</g>' +
           (who === 'bong' ? m2Glasses(id, cf) : '') +
@@ -6380,6 +6392,7 @@
 
           (ch ? '<g class="chains" fill="none" stroke="' + cf.line + '" stroke-width="2.2" filter="url(#' + id + 'g)">' + ch + '</g>' : '') +
           (who === 'leon' ? '<path class="blade" fill="' + cf.hi + '" opacity="0"/>' : '') +
+          (who === 'silas' ? m2Gale(id, cf, 1) : '') +
           (who === 'noel' ? '<g class="thr" fill="none" stroke-linecap="round" filter="url(#' + id + 'g)"><path stroke="' + cf.noah + '" stroke-width="5" opacity="0"/><path stroke="' + cf.hi + '" stroke-width="1.8" opacity="0"/></g>' : '') +
           '<rect class="wash" x="-3000" y="-300" width="7000" height="920" fill="' + cf.hi + '" opacity="0"/>' +
         '</g>' +
@@ -6395,10 +6408,10 @@
           cr: g0.querySelectorAll('.cr circle'), kh: f('.kh'), khf: f('.khf'), rib: g0.querySelectorAll('.rib line'), rim: f('.rim'), slit: f('.slit'), gd: f('.gd'),
           wv: f('.wv'), wv2: f('.wv2'), rp: g0.querySelectorAll('.rp circle'), ap: f('.ap'), mole: f('.mole'), bra: f('.bra'),
           mcc: f('.mcc'), mg: f('.mg'), mt: f('.mt'), mrim: f('.mrim'), msp: f('.msp'), msf: f('.msf'), msg: f('.msg'), lt: f('.lt'), lr: g0.querySelectorAll('.lr circle'), apb: f('.apb'), pin: f('.pin'), fb: f('.fb'), fdot: f('.fdot'),
-          nr: f('.nr'), nrd: f('.nrd'), bd: g0.querySelectorAll('.bd circle') };
+          nr: f('.nr'), nrd: f('.nrd'), bd: g0.querySelectorAll('.bd circle'), gw: f('.gw'), gwd: f('.gwd') };
       });
       return { sv: sv, who: who, cf: cf, gls: q('.gls'), hair: q('.hair'), band: q('.bandclip'), e1: q('.e1'), e2: q('.e2'), sp: sv.querySelectorAll('.sp'), halo: q('.halo'), wash: q('.wash'),
-        nose: q('.nose'), brk: q('.brk'), blade: q('.blade'), myr: q('.myr'), thr: sv.querySelectorAll('.thr path'), ch: [].map.call(sv.querySelectorAll('.ch'), function (gg) { return gg.querySelectorAll('ellipse'); }), eyes: eyes };
+        nose: q('.nose'), brk: q('.brk'), blade: q('.blade'), myr: q('.myr'), gal: q('.gal0'), gal1: q('.gal1'), thr: sv.querySelectorAll('.thr path'), ch: [].map.call(sv.querySelectorAll('.ch'), function (gg) { return gg.querySelectorAll('ellipse'); }), eyes: eyes };
     }
     function m2Draw(E, t0, R) {
       var cf = E.cf, leon = E.who === 'leon', ti = cf.flash, t = hitstop(t0, ti, leon ? 0.12 : 0.1, 0.1), fu = t0 - ti, fs = t - ti, dk = C.dark;
@@ -6421,6 +6434,10 @@
 
         o = cf.o0 * es((t - 0.2) / 0.4);
         if (fs > 0) { o = lerp(cf.o0, who === 'riina' ? 0.9 : 1, es(fs / 0.06)); if (fs > 0.3) o = lerp(who === 'riina' ? 0.9 : 1, cf.o1, es((fs - 0.3) / 0.5)); }
+      } else if (who === 'silas') {
+
+        o = 0.8 * es((t - 0.2) / 0.4);
+        if (fs > 0) { o = lerp(0.8, 1, es(fs / 0.06)); if (fs > 0.45) o = lerp(1, 0.76, es((fs - 0.45) / 0.5)); }
       } else if (who === 'noah' || who === 'noel') {
 
         var nb0 = who === 'noah' ? 0.74 : 0.68, nb1 = who === 'noah' ? 0.72 : 0.66;
@@ -6622,6 +6639,16 @@
           Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (0.24 + 0.03 * beat)).toFixed(2));
           Y.pup.setAttribute('stroke', tint > 0.5 ? cf.noah : cf.hi);
           E.nc = E.nc || []; E.nc[e] = [cx, cy];
+        } else if (who === 'silas') {
+
+          var gz = fu > 0 ? es(fu / 0.45) : 0;
+          Y.ib.setAttribute('stroke', cf.green); Y.iglow.setAttribute('stroke', cf.line);
+          Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') rotate(' + (s * (t * 24 + 660 * gz)).toFixed(2) + ') scale(' + (1 + (fu > 0 && fu < 0.25 ? 0.1 * (1 - fu / 0.25) : 0)).toFixed(3) + ')');
+          Y.gw.setAttribute('opacity', (0.45 + 0.55 * lit).toFixed(3));
+          Y.gwd.setAttribute('cx', cx.toFixed(1)); Y.gwd.setAttribute('cy', cy.toFixed(1));
+          Y.gwd.setAttribute('transform', 'rotate(' + (-s * (t * 30 + 240 * gz)).toFixed(2) + ' ' + P(cx, cy) + ')'); Y.gwd.setAttribute('opacity', (0.3 + 0.4 * lit).toFixed(3));
+          Y.ib2.setAttribute('opacity', (0.2 + 0.3 * lit).toFixed(3));
+          Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (fu > 0 ? lerp(0.22, 0.15, es(fu / 0.1)) : 0.22)).toFixed(2));
         } else if (who === 'bong') {
 
           var dkE = fu > 0 ? es((fu - 0.12) / 0.4) : 0;
@@ -6691,6 +6718,7 @@
       }
       if (E.gls) m2GlsDraw(E, t0, fu);
       if (E.myr) m2MyriadDraw(E, t0, fu, ea);
+      if (E.gal) m2GaleDraw(E, t0, fu, ea);
       if (E.who === 'noel' && E.nc) {
 
         var tu = fu > 0 ? es((fu - 0.08) / 0.4) : 0, tfo = fu > 0 && t0 < 2.4 ? Math.min(1, fu / 0.1) * (t0 > 1.9 ? 1 - es((t0 - 1.9) / 0.4) : 1) * ea : 0, c0 = E.nc[1];
@@ -6816,6 +6844,36 @@
       }
     }
 
+    var M2GIO = [[40, 1.0, 0.00], [120, 0.8, 0.06], [175, 1.2, 0.02], [250, 0.9, 0.1], [300, 1.1, 0.04], [-20, 0.7, 0.12], [340, 0.8, 0.14]];
+    var M2LA = [[60, 0.05, 1], [150, 0.12, -1], [230, 0.02, 1], [300, 0.18, -1], [20, 0.22, 1], [110, 0.3, -1], [270, 0.34, 1], [190, 0.4, -1], [330, 0.46, 1]];
+    function m2Gale(id, cf, top) {
+      var h = '<g class="gal' + top + '" fill="none" stroke-linecap="round" filter="url(#' + id + 'g)">', i;
+      if (!top) for (i = 0; i < M2GIO.length; i++) h += '<path pathLength="100" stroke="' + (i % 2 ? cf.hi : cf.line) + '" stroke-width="' + (i % 3 ? 1.4 : 2.4) + '" opacity="0"/>';
+      else for (i = 0; i < M2LA.length; i++) h += '<path d="M0 -10C7 -5 7 5 0 10C-7 5 -7 -5 0 -10ZM0 -10L0 12" fill="' + cf.bg0 + '" fill-opacity=".6" stroke="' + cf.green + '" stroke-width="1.3" opacity="0"/>';
+      return h + '</g>';
+    }
+    function m2GaleDraw(E, t0, fu, ea) {
+      var end = t0 > 2.0 ? 1 - es((t0 - 2.0) / 0.4) : 1, gs = E.gal.querySelectorAll('path'), ls = E.gal1.querySelectorAll('path'), i;
+      for (i = 0; i < gs.length; i++) {
+        var g = M2GIO[i], y = g[0], v = (fu - g[2]) / (0.55 * g[1] + 0.25), p = gs[i];
+        if (fu <= 0 || v <= 0 || v >= 1.4) { p.setAttribute('opacity', 0); continue; }
+
+        var cx = 180 + (i * 137) % 560, cr = 20 + (i % 3) * 8;
+        p.setAttribute('d', i % 2 ? 'M-140 ' + (y + 20) + 'C' + (cx - 260) + ' ' + (y - 24) + ' ' + (cx - 140) + ' ' + (y + 30) + ' ' + cx + ' ' + y + 'C' + (cx + cr * 1.6) + ' ' + (y - cr * 0.4) + ' ' + (cx + cr * 1.4) + ' ' + (y - cr * 2) + ' ' + (cx + cr * 0.4) + ' ' + (y - cr * 2) + 'C' + (cx - cr * 0.6) + ' ' + (y - cr * 2) + ' ' + (cx - cr * 0.5) + ' ' + (y - cr * 0.5) + ' ' + (cx + cr * 1.2) + ' ' + (y - cr * 0.2) + 'C' + (cx + 300) + ' ' + (y + 20) + ' ' + (cx + 500) + ' ' + (y - 30) + ' 1140 ' + (y + 6)
+          : 'M-140 ' + (y + 24) + 'C160 ' + (y - 26) + ' 420 ' + (y + 30) + ' 620 ' + y + 'S900 ' + (y - 24) + ' 1140 ' + (y + 8));
+        var len = 34 + 10 * g[1], head = v * (100 + len);
+        p.setAttribute('stroke-dasharray', len.toFixed(1) + ' 300'); p.setAttribute('stroke-dashoffset', (len - head).toFixed(1));
+        p.setAttribute('opacity', (0.85 * Math.min(1, v * 4) * Math.min(1, (1.4 - v) * 2.5) * end * ea).toFixed(3));
+      }
+      for (i = 0; i < ls.length; i++) {
+        var l = M2LA[i], u = (fu - 0.08 - l[1]) / 1.1, q = ls[i];
+        if (fu <= 0 || u <= 0 || u >= 1) { q.setAttribute('opacity', 0); continue; }
+        var x = -80 + u * 1180, yy = l[0] + Math.sin(u * 9 + i) * 26 - u * 40 * l[2], rot = l[2] * (u * 720 + i * 40), sc = 1.5 + (i % 3) * 0.35;
+        q.setAttribute('transform', 'translate(' + P(x, yy) + ') rotate(' + rot.toFixed(1) + ') scale(' + sc.toFixed(2) + ',' + (sc * (0.55 + 0.45 * Math.abs(Math.cos(u * 12 + i)))).toFixed(2) + ')');
+        q.setAttribute('opacity', (0.95 * Math.min(1, u * 8) * Math.min(1, (1 - u) * 6) * end * ea).toFixed(3));
+      }
+    }
+
     var M2IMG = {};
     function m2Rgba(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
     function m2HairCanvas(d, cf) {
@@ -6843,7 +6901,7 @@
     function m2Prewarm() {
       if (typeof Path2D === 'undefined') return;
       if (!document.querySelector('[data-fx*="eye2"]') && !/skill-lab/.test(location.pathname)) return;
-      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel'].forEach(function (who, i) {
+      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas'].forEach(function (who, i) {
         setTimeout(function () {
           var T = m2T(who);
           if (M2IMG[who] || !T || !T.sk) return;
@@ -6895,6 +6953,7 @@
     MORE['mic-eye2'] = m2Run('mic', true);
     MORE['noah-eye2'] = m2Run('noah', true);
     MORE['noel-eye2'] = m2Run('noel', true);
+    MORE['silas-eye2'] = m2Run('silas', true);
     MORE['leon-eye2-strike'] = function (t0, R) {
       var a = t0 <= 2.85 || (R._m2leonh && R._m2leonh.sv.parentNode) ? MORE['leon-eye2'](t0, R) : true, b = t0 > 2.3 ? MORE['leon-strike'](t0 - 2.3, R) : false;
       return a && b;

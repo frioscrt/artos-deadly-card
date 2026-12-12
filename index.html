@@ -200,7 +200,7 @@ h2 small{color:var(--soft);font-weight:400;font-style:italic;letter-spacing:0}
 .fan{display:flex;justify-content:center;margin:18px 0 22px;--cw:104px}
 .fan .ac{margin:0 -14px}
 .fan .ac:nth-child(1){transform:rotate(-9deg) translateY(10px)} .fan .ac:nth-child(3){transform:rotate(9deg) translateY(10px)} .fan .ac:nth-child(2){z-index:1}
-/* dải mắt Silas (chưa có SVG): loé art mắt sáng của card */
+/* dự phòng cho nhân vật chưa có dải mắt SVG: loé art mắt sáng của card (12/12: ai cũng đã có dải mắt) */
 .flash{position:fixed;left:0;right:0;top:34%;height:150px;z-index:50;pointer-events:none;background:#030503;border-top:1px solid #9CC79A;border-bottom:1px solid #9CC79A;overflow:hidden;animation:fl 2.4s ease forwards}
 .flash img{width:100%;height:auto;position:absolute;left:0;top:-34%;filter:drop-shadow(0 0 8px #9CC79A)}
 @keyframes fl{0%{opacity:0;transform:scaleY(.05)}12%{opacity:1;transform:scaleY(1)}80%{opacity:1}100%{opacity:0}}
@@ -1616,49 +1616,49 @@ const LINKS = [
   { id: 'anhem', ten: 'Anh em', members: ['sylvie', 'silas'], mo: 'Quái trong đội né thành công thì chém trả 70% ATK thay vì 50%.' },
   { id: 'kiemdao', ten: 'Bộ ba kiếm đạo', members: ['luke', 'leon', 'silas'], mo: 'Thẻ Kiếm cộng ATK gấp rưỡi.' },
   { id: 'chinhdien', ten: 'Bộ ba chính diện', members: ['luke', 'leon', 'clevia'], mo: 'Mỗi ván một lần, một quái thua lượt không mất tim.' },
-  { id: 'songsinh', ten: 'Song sinh', members: ['noah', 'noel'], mo: 'Một đứa chết trong trận thì trận kế đứa kia +30% ATK.' },
+  { id: 'songsinh', ten: 'Song sinh', members: ['noah', 'noel'], mo: 'Một đứa chết trong trận thì trận kế đứa kia +40% ATK, các trận sau đó +25% ATK tới hết ván.' },
 ];
 const CHARS = {
-  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', hp: 2740, atk: 720, def: 360, spd: 300, cost: 3, sig: null,
+  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', hp: 2740, atk: 720, def: 360, spd: 300, cost: 8, sig: null,
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'den', stat: 'def' },
     san: ['Unlock', 'Luôn bật. Đầu trận gỡ 1 lá chức năng đối thủ đang mang, lá đó vô hiệu trận này.'],
     ban: ['Gỡ', '2 lần mỗi ván. Lúc lật bài, huỷ 1 lá chức năng của đối thủ.'] },
-  luke: { ten: 'Luke', he: 'Inner', phe: 'unframed', hp: 1900, atk: 620, def: 240, spd: 405, cost: 7, sig: null,
+  luke: { ten: 'Luke', he: 'Inner', phe: 'unframed', hp: 1900, atk: 620, def: 240, spd: 405, cost: 6, sig: null,
     thuan: { tag: 'toi', stat: 'atk' }, nghich: { tag: 'on', stat: 'atk' },
     san: ['Anomaly Sense', 'Luôn bật. Mỗi trận 2 lần, từ pha 1: xem thế đối thủ úp trước khi chọn thế của mình.'],
     ban: ['Linh cảm', '2 lần mỗi ván, lượt thủ: quái bị nhắm xem được thế pha 1 của bên công.'] },
-  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1560, atk: 740, def: 160, spd: 500, cost: 8, sig: null,
+  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1560, atk: 740, def: 160, spd: 500, cost: 6, sig: null,
     thuan: { tag: 'den', stat: 'atk', them: 'pha 1 ra đòn trước' }, nghich: { tag: 'toi', stat: 'atk' },
     san: ['The Shadow', 'Luôn bật. Cảnh Đèn sáng: pha 1 ra đòn trước, đòn đầu từ bóng +40%. Cảnh Tối đen: mất bóng.'],
     ban: ['Tách bóng', '2 lần mỗi ván. Nhìn trộm tay bài đối thủ.'] },
   leon: { ten: 'Leon', he: 'Manifest', phe: 'unframed', hp: 2540, atk: 900, def: 280, spd: 310, cost: 10, sig: 'xich',
     thuan: { tag: 'chat', stat: 'atk' }, nghich: { tag: 'gio', stat: 'atk' },
     san: ['Chain', 'Cần Xích. Đối thủ −100 SPD, kéo được kẻ đang bay, Ô của Riina không đỡ được. Xích Nối: khi thủ, Leon còn từ 2 tim thì vào đỡ thay đồng đội.'],
-    ban: ['Sòng phẳng', '1 lần mỗi ván. Một lượt hoà thành cả hai không mất tim.'] },
+    ban: ['Sòng phẳng', '1 lần mỗi ván. Lúc lật bài: quái bên mình không cầm vũ khí thì tước vũ khí của quái đối thủ (như thẻ Disarm); quái bên mình đang bị yếu đi gì (Trauma, cảnh nghịch, Xích) thì quái đối thủ cũng bị y hệt trong trận đó.'] },
   riina: { ten: 'Riina', he: 'Manifest', phe: 'hunters', hp: 2940, atk: 920, def: 240, spd: 290, cost: 10, sig: 'o',
     thuan: { tag: 'mua', stat: 'def' }, nghich: { tag: 'chat', stat: 'def' },
     san: ['Parasol', 'Cần Ô đen. Ô chặn trọn đòn đầu mỗi trận, chặn hết đòn tầm xa. Mỗi lần trúng đòn, các pha sau +10% ATK (cộng dồn).'],
-    ban: ['Tự ý', '1 lần mỗi ván. Lượt công được trang bị cả hai quái, chọn quái nào đánh sau khi bên thủ đã úp.'] },
-  sylvie: { ten: 'Sylvie', he: 'Manifest', phe: 'unframed', hp: 1520, atk: 620, def: 120, spd: 510, cost: 6, sig: 'drone',
+    ban: ['Tự ý', '1 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% HP.'] },
+  sylvie: { ten: 'Sylvie', he: 'Manifest', phe: 'unframed', hp: 1520, atk: 620, def: 120, spd: 510, cost: 3, sig: 'drone',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tether', 'Cần Drone. Đòn tầm xa. Cảnh ngoài trời (không có trần) thì bay: kẻ không có tầm xa chỉ gây nửa sát thương (trừ Xích, Ô). Drone tự né đòn đầu.'],
-    ban: ['Ra giá', '2 lần mỗi ván. Bỏ 1 lá trên tay, chọn 1 lá bất kỳ trong chồng bài.'] },
+    ban: ['Ra giá', '2 lần mỗi ván. Giữa trận, lúc chọn thế: đổi SPD của quái bên mình với quái đối thủ trong 4 pha.'] },
   silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 2000, atk: 680, def: 180, spd: 490, cost: 6, sig: 'quat',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
-    san: ['Gale', 'Cần Quạt xếp. Cảnh có Gió: thuận thành +40% ATK thay vì +20%.'],
-    ban: ['Người nhắc cho cả hai', '1 lần mỗi ván. Xoá 1 Fear của một quái.'] },
-  vesper: { ten: 'Vesper', he: 'Manifest', phe: 'hunters', hp: 1880, atk: 840, def: 200, spd: 415, cost: 9, sig: 'micro',
+    san: ['Gale', 'Cần Quạt xếp. Cảnh có Gió: thuận thành +40% ATK thay vì +20%, thêm +15% DEF.'],
+    ban: ['Nhắc nhở', '2 lần mỗi ván. Đầu một trận, quái bên mình +15% SPD trong trận đó.'] },
+  vesper: { ten: 'Vesper', he: 'Manifest', phe: 'hunters', hp: 1880, atk: 840, def: 200, spd: 415, cost: 7, sig: 'micro',
     thuan: { tag: 'on', stat: 'atk' }, nghich: { tag: 'im', stat: 'atk' },
-    san: ['Encore', 'Cần Micro. +20% ATK. Ai bị Vesper giết nhận 2 Fear thay vì 1.'],
-    ban: ['Sân khấu', '1 lần mỗi ván. Trong một trận, xem thế đối thủ úp ở pha 1.'] },
+    san: ['Encore 1st', 'Cần Micro. +20% ATK. Ai bị Vesper giết nhận 2 Fear thay vì 1.'],
+    ban: ['Encore 2nd', '2 lần mỗi ván. Giữa trận, lúc chọn thế: pha này được dùng lại thế vừa ra pha trước (như thẻ Feint).'] },
   // Noah, Noel (Clair chốt bộ chiêu 11/12). an: chưa có art card nên bản chơi chưa cho chọn; máy chơi thử vẫn dùng.
   noah: { ten: 'Noah', he: 'Manifest', phe: 'osd', hp: 2320, atk: 980, def: 140, spd: 370, cost: 8, sig: 'vongten',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tích tên', 'Cần Vòng tên. Đòn tầm xa: Ô chặn được, kẻ bay không giảm. Pha nào không Attack thì tích 1 vòng (+15% đòn, tối đa 3), pha Attack bắn hết.'],
-    ban: ['Mưa tên', '1 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% máu.'] },
+    ban: ['Mưa tên', '2 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% HP.'] },
   noel: { ten: 'Noel', he: 'Inner', phe: 'osd', hp: 1860, atk: 640, def: 280, spd: 460, cost: 5, sig: null,
     thuan: { tag: 'chat', stat: 'def' }, nghich: { tag: 'gio', stat: 'def' },
-    san: ['Ké tên', 'Có Noah trong đội (sân hay ghế) thì cầm được Vòng tên và tích tên như Noah, nhưng tối đa 2 vòng.'],
+    san: ['Ké tên', 'Có Noah trong đội (sân hay ghế) thì cầm được Vòng tên và tích tên như Noah, nhưng tối đa 2 vòng. Song sinh kết (1 lần mỗi ván): Noah đứng sân cùng đội mà Noel thua lượt lúc còn tim cuối thì Noah mất 1 tim thay.'],
     ban: ['Liên kết', '1 lần mỗi ván. Khi bị đánh, đưa quái còn lại ra chịu đòn thay.'] },
 };
 const BUDGET = 16; // = 8 sao
@@ -1668,7 +1668,7 @@ const WEAPONS = {
   o: { ten: 'Ô đen', atk: 100, spd: 0, users: ['riina'], mo: '+100 ATK, bật Parasol. Chỉ Riina.' },
   drone: { ten: 'Drone', atk: 120, spd: 0, users: ['sylvie'], mo: '+120 ATK tầm xa, bật Tether. Chỉ Sylvie.' },
   quat: { ten: 'Quạt xếp', atk: 100, spd: 0, users: ['silas'], mo: '+100 ATK, bật Gale. Chỉ Silas.' },
-  micro: { ten: 'Micro', atk: 0, spd: 0, users: ['vesper'], mo: 'Bật Encore (+20% ATK). Chỉ Vesper.' },
+  micro: { ten: 'Micro', atk: 0, spd: 0, def: 50, users: ['vesper'], mo: '+50 DEF, bật Encore 1st (+20% ATK). Chỉ Vesper.' }, // Clair 12/12 (0.24): +50 DEF
   vongten: { ten: 'Vòng tên', atk: 120, spd: 0, users: ['noah', 'noel'], mo: '+120 ATK tầm xa, bật Tích tên. Noah; Noel khi có Noah trong đội.' },
   kiemtre: { ten: 'Kiếm tre', atk: 100, spd: 100, users: null, mo: '+100 ATK, +100 SPD. Ai cũng dùng được.' },
   daobep: { ten: 'Dao bếp', atk: 160, spd: -100, users: null, mo: '+160 ATK, −100 SPD. Ai cũng dùng được.' },
@@ -1685,7 +1685,7 @@ const SCENES = [
   { id: 'sankhau', ten: 'Sân khấu concert', tags: ['den', 'on'], mo: 'Đèn rọi: pha 1, ai ra đòn trước +20%.' },
   { id: 'maimua', troi: true, ten: 'Mái nhà dưới mưa', tags: ['mua', 'toi'], mo: 'Mưa trơn: ai không bay −100 SPD.' },
   { id: 'benhvien', ten: 'Bệnh viện bỏ hoang', tags: ['toi', 'im'], mo: 'Mọi quái +15% HP đầu trận.' },
-  { id: 'thuvien', ten: 'Thư viện về đêm', tags: ['toi', 'im', 'chat'], mo: 'Im phăng phắc: không ai xem trước thế được (Anomaly Sense, Linh cảm, Sân khấu).' },
+  { id: 'thuvien', ten: 'Thư viện về đêm', tags: ['toi', 'im', 'chat'], mo: 'Im phăng phắc: không ai xem trước thế được (Anomaly Sense, Linh cảm).' },
   { id: 'tiemkygui', ten: 'Tiệm ký gửi', tags: ['chat'], mo: 'Đồ cũ chất đống: Dao bếp, Kiếm tre +15% ATK.' },
   { id: 'gatau', ten: 'Ga tàu điện ngầm', tags: ['den', 'on'], mo: 'Tiếng tàu át hết: trận này bỏ qua Fear.' },
 ];
@@ -1715,12 +1715,12 @@ const FN = {
 const N = { protect: 160, remedy: 600, adrenAtk: 0.2, adrenHp: 400, counterFn: 400, quickstep: 200, smokeMiss: 0.3, smokePh: 3, bandage: 120, whet: 0.5, lucky: 0.15, caltrops: 200, dodgeTired: 0.2 }; // thang số to (Clair 12/12): HP, ATK, DEF và số phẳng ×20
 const PASSIVE = { teleport: 1, lastbreath: 1 };
 const FN_RANK = { lastbreath: 10, teleport: 9, remedy: 8, adrenaline: 7, disarm: 7, smoke: 6, guard: 6, protect: 5, counter: 5, quickstep: 5, caltrops: 5, whetstone: 5, bandage: 5, lucky: 4, decoy: 4, feint: 3, steady: 3, flare: 2, blackout: 2 };
-// thẻ úp (Clair 12/12): bật thì bên kia chỉ thấy lá loé sáng, không biết lá gì
-const HIDDEN = { counter: 1, smoke: 1, feint: 1, lucky: 1, caltrops: 1 };
+// thẻ úp: bật thì bên kia chỉ thấy lá loé sáng, không biết lá gì. Clair 12/12 (0.23): mọi thẻ chức năng đều úp; vũ khí vẫn lộ
+const HIDDEN = Object.fromEntries(FNS.map(f => [f, 1]));
 const STANCE = ['Attack', 'Guard', 'Dodge'];
 const HAND_MAX = 9; // Clair 12/12: mỗi lượt hai bên cùng rút 3 nên tay nới 7 → 9
 const DRAW_ATT = 3, DRAW_DEF = 3; // Clair 12/12: bên công, bên thủ mỗi bên rút 3 (trước 2 và 1)
-const USES = { clevia: 2, gerald: 2, leon: 1, sylvie: 2, silas: 1, riina: 1, vesper: 1, luke: 2, noah: 1, noel: 1 };
+const USES = { clevia: 2, gerald: 2, leon: 1, sylvie: 2, silas: 2, riina: 1, vesper: 2, luke: 2, noah: 2, noel: 1 }; // 0.24 (Clair 12/12): Noah 2, Silas 2, Vesper 2
 
 function stars(cost) { return cost / 2; }
 // team: các nhân vật trong đội (tính cả ghế). Noel cầm Vòng tên khi có Noah trong đội.
@@ -1758,11 +1758,12 @@ function sceneFit(char, tags, s) {
     const f = c[kind]; if (!f || !tags.includes(f.tag)) continue;
     let pct = f.stat ? (kind === 'thuan' ? THUAN : NGHICH) : 0;
     if (kind === 'thuan' && f.stat && s) {
-      if (char === 'silas' && s.w === 'quat' && f.tag === 'gio') pct = 0.4; // Gale
+      if (char === 'silas' && s.w === 'quat' && s.sig && f.tag === 'gio') pct = 0.4; // Gale
     }
     if (kind === 'thuan' && f.stat && tags.includes('gio') && f.tag === 'gio' && s && s.sceneId === 'ruong') pct += 0.1;
     out.push({ kind, tag: f.tag, stat: f.stat || null, pct, skill: f.skill || f.them || null });
   }
+  if (char === 'silas' && s && s.w === 'quat' && s.sig && tags.includes('gio')) out.push({ kind: 'thuan', tag: 'gio', stat: 'def', pct: 0.15, skill: null }); // 0.24: Gale thêm +15% DEF ở cảnh có Gió
   return out;
 }
 // chữ trên thẻ cảnh: ai được gì (chars = null thì cả roster, bỏ người chưa mở)
@@ -1797,7 +1798,7 @@ function mkSide(u, opp, scene) {
   if (w === 'kiem' && fx.links.includes('kiemdao')) wAtk = Math.round(wAtk * 1.5);
   const s = {
     char: u.char, w, fns: u.fns.slice(), sceneId: scene.id, team,
-    atk0: c.atk + wAtk, def0: c.def, spd0: c.spd + (W ? W.spd : 0),
+    atk0: c.atk + wAtk, def0: c.def + (W && W.def || 0), spd0: c.spd + (W ? W.spd : 0), wDef: W && W.def || 0, lives: u.lives || 3,
     pct: { atk: 0, def: 0, spd: 0 }, spdAdd: 0,
     hp: c.hp, maxHp: c.hp,
     fear: u.fear, steady: false, absorb: 0, parasolBlock: 0, protect: 0,
@@ -1820,14 +1821,16 @@ function mkSide(u, opp, scene) {
   if (scene.id === 'gatau') s.steady = true;
   if (scene.id === 'khachsan') { s.teleport = false; }
   if (u.traumaVs && u.traumaVs === opp.char) { s.pct.atk -= 0.1; s.trauma = true; }
-  if (u.twin) { s.pct.atk += 0.3; s.twin = true; s.buffs.push('Song sinh +30% ATK'); }
+  if (u.twin) { const tp = u.twin === 2 ? 0.25 : 0.4; s.pct.atk += tp; s.twin = true; s.buffs.push('Song sinh ' + pctTxt(tp) + ' ATK'); } // 0.24: trận kế +40%, sau đó +25% tới hết ván
   return s;
 }
 function fitOf(s, st, stat) { let p = 0; for (const f of sceneFit(s.char, tagsAt(st), s)) if (f.stat === stat) p += f.pct; return p; }
 function flying(s, st, o) { return !!(s.drone && st.scene.troi && !(o && o.chain)); } // Clair 11/12: chỗ nào không có trần là bay được
 function effAtk(s, st) { return Math.max(1, Math.round(s.atk0 * (1 + s.pct.atk + fitOf(s, st, 'atk')))); }
 function effDef(s, st) { return Math.max(0, Math.round(s.def0 * (1 + s.pct.def + fitOf(s, st, 'def')))); }
-function effSpd(s, o, st) {
+// 0.24: Ra giá của Sylvie (ghế) đổi SPD hai quái trong 4 pha
+function effSpd(s, o, st) { return st && st.spdSwap > 0 && o && o.char ? spdRaw(o, s, st) : spdRaw(s, o, st); }
+function spdRaw(s, o, st) {
   let v = s.spd0 + s.spdAdd + s.spd0 * s.pct.spd;
   if (st) { if (st.scene.id === 'thanhpho' && flying(s, st, o)) v += R.spdUnit; if (st.scene.id === 'maimua' && !flying(s, st, o)) v -= R.spdUnit; }
   if (o && o.chain) v -= R.chain;
@@ -1907,12 +1910,13 @@ function phase(st, sA, sB, rA, rB, ev) {
     if (X.smoke > 0) X.smoke--; if (X.slow > 0) X.slow--;
     X.tired = X.tiredNext; X.tiredNext = false;
   }
+  if (st.spdSwap > 0) st.spdSwap--;
   void mA; void mB;
 }
 function cloneSide(s) { const o = Object.assign({}, s); o.pct = Object.assign({}, s.pct); return o; }
-function cloneSt(st) { return { A: cloneSide(st.A), B: cloneSide(st.B), phase: st.phase, scene: st.scene, tags: st.tags.slice(), flared: st.flared, eval: true }; } // eval: máy ước lượng, Smoke tính theo kì vọng chứ không tung
+function cloneSt(st) { return { A: cloneSide(st.A), B: cloneSide(st.B), phase: st.phase, scene: st.scene, tags: st.tags.slice(), flared: st.flared, spdSwap: st.spdSwap, eval: true }; } // eval: máy ước lượng, Smoke tính theo kì vọng chứ không tung
 function missP(s, seen) { const f = s.steady || !seen ? 0 : s.fear; return Math.min(19, 1 + f) / 20; }
-const KILL = 2000;
+const KILL = 2000, HP_W = 2000; // HP_W: 100% HP quy ra điểm, cỡ máu trung bình
 // giá trị một pha nhìn từ phía A. seenA/seenB: có biết Fear của A/B không
 function evalPhase(st, sA, sB, seenA, seenB) {
   const pmA = missP(st.A, seenA), pmB = missP(st.B, seenB);
@@ -1920,13 +1924,13 @@ function evalPhase(st, sA, sB, seenA, seenB) {
   let v = 0; const last = st.phase === MAX_PHASE;
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
     const p = (sA === 0 ? pA[i] : (i === 1 ? 1 : 0)) * (sB === 0 ? pB[j] : (j === 1 ? 1 : 0)); if (p <= 0) continue;
-    const c = cloneSt(st); const a0 = c.A.dealt, b0 = c.B.dealt;
+    const c = cloneSt(st); const a0 = hpPct(c.A), b0 = hpPct(c.B);
     phase(c, sA, sB, i, j, null);
-    let x = (c.A.dealt - a0) - (c.B.dealt - b0);
+    let x = HP_W * ((b0 - hpPct(c.B)) - (a0 - hpPct(c.A))); // 0.23: tính theo % HP mất, không theo sát thương gây ra
     if (c.B.dead || c.B.escaped) x += KILL; if (c.A.dead || c.A.escaped) x -= KILL;
     if (!last) x += 0.6 * ((c.A.mult - 1) * effAtk(c.A, c) - (c.B.mult - 1) * effAtk(c.B, c));
     if (!last && c.A.archer) x += 0.15 * c.A.arrows * effAtk(c.A, c) * 0.5; if (!last && c.B.archer) x -= 0.15 * c.B.arrows * effAtk(c.B, c) * 0.5;
-    if (last && !(c.A.dead || c.B.dead || c.A.escaped || c.B.escaped)) x += 1000 * Math.sign(c.A.dealt - c.B.dealt);
+    if (last && !(c.A.dead || c.B.dead || c.A.escaped || c.B.escaped)) x += 1000 * Math.sign(hpPct(c.A) - hpPct(c.B));
     v += p * x;
   }
   return v;
@@ -1965,12 +1969,11 @@ function aiStance(st, meIsA, known) {
   return pick(p);
 }
 function rollD20(s) { const r = 1 + ri(20); const mf = s.steady ? 1 : 1 + s.fear; return { face: r, res: r <= mf ? 0 : r === 20 ? 2 : 1 }; }
-// quyền xem trước thế: 'sense' (Luke sân) | 'linh' (Luke ghế, bên thủ, pha 1) | 'vesper' (ghế, pha 1) | null
+// quyền xem trước thế: 'sense' (Luke sân) | 'linh' (Luke ghế, bên thủ, pha 1) | null (0.24: bỏ Sân khấu của Vesper)
 function peekKind(st, me, P, isDef) {
   if (st.scene.id === 'thuvien') return null;
   if (me.sense > 0) return 'sense';
   if (st.phase === 1 && isDef && P.table === 'luke' && P.uses.table > 0) return 'linh';
-  if (st.phase === 1 && P.table === 'vesper' && P.uses.table > 0) return 'vesper';
   return null;
 }
 
@@ -2001,7 +2004,7 @@ function applyFn(s, st, f) {
 // Disarm: vũ khí đối thủ mất tác dụng (ATK/SPD của vũ khí, chiêu riêng đi kèm, buff cảnh cho vũ khí)
 function disarm(o) {
   if (!o.w || o.disarmed) return; o.disarmed = true;
-  o.atk0 -= o.wAtk; o.wAtk = 0; o.spd0 -= o.wSpd; o.wSpd = 0;
+  o.atk0 -= o.wAtk; o.wAtk = 0; o.spd0 -= o.wSpd; o.wSpd = 0; o.def0 -= o.wDef || 0; o.wDef = 0;
   if (o.wPct) { o.pct.atk -= o.wPct; o.wPct = 0; }
   if (o.sig) {
     if (o.char === 'vesper') o.pct.atk -= 0.2;
@@ -2049,6 +2052,57 @@ function stripBest(fns) { if (!fns.length) return null; let b = fns[0]; for (con
 function stripFn(s, f) { const i = s.fns.indexOf(f); if (i < 0) return; s.fns.splice(i, 1); if (f === 'lastbreath') s.lastbreath = false; if (f === 'teleport') s.teleport = false; }
 // Mưa tên (Noah ngồi bàn): quái đối thủ mất 10% máu đầu trận
 function arrowRain(o) { const n = Math.round(o.maxHp * 0.1); o.hp -= n; return n; }
+// ---------- kỹ năng ghế bản 0.24 (Clair 12/12) ----------
+// 'start': đầu trận, lúc lật bài (Mưa tên, Tự ý, Sòng phẳng, Nhắc nhở). 'mid': giữa trận, lúc chọn thế (Encore 2nd, Ra giá).
+// Gỡ (Clevia), Liên kết (Noel), Tách bóng (Gerald), Linh cảm (Luke) giữ chỗ dùng cũ.
+const TB_WHEN = { noah: 'start', riina: 'start', leon: 'start', silas: 'start', vesper: 'mid', sylvie: 'mid' };
+function tableCan(P, me, o, st, when) {
+  const k = P.table; if (!k || !(P.uses.table > 0) || TB_WHEN[k] !== when) return false;
+  if (k === 'leon') return (!me.w && !!o.w && !o.disarmed) || leonDebuffs(me, o, st).length > 0; // Sòng phẳng: mình tay không thì tước vũ khí; mình đang bị yếu đi gì thì bên kia y hệt
+  if (k === 'vesper') return st.phase >= 2 && me.lastS != null; // Encore 2nd: như Feint
+  if (k === 'sylvie') return !(st.spdSwap > 0);
+  return true;
+}
+// Sòng phẳng (0.24, Clair 12/12): những thứ quái bên mình đang bị yếu đi lúc lật bài: Trauma, cảnh nghịch, Xích của đối thủ
+function leonDebuffs(me, o, st) {
+  const out = [];
+  if (me.trauma && !o.trauma) out.push({ stat: 'atk', v: -0.1, trauma: true, ten: 'Trauma −10% ATK' });
+  for (const f of sceneFit(me.char, tagsAt(st), me)) if (f.kind === 'nghich' && f.stat && f.pct < 0) out.push({ stat: f.stat, v: f.pct, ten: 'nghịch cảnh ' + pctTxt(f.pct) + ' ' + STAT_TEN[f.stat] });
+  if (o.chain) out.push({ stat: 'spd_flat', v: R.chain, ten: '−' + R.chain + ' SPD' });
+  return out;
+}
+// dùng kỹ năng ghế: trả số máu đối thủ mất (Mưa tên, Tự ý) hoặc 0
+function tableUse(P, me, o, st) {
+  const k = P.table; P.uses.table--;
+  if (k === 'noah' || k === 'riina') return arrowRain(o);
+  if (k === 'leon') {
+    if (!me.w && o.w) disarm(o);
+    for (const d of leonDebuffs(me, o, st)) { // Clair 12/12: chỉ tính thứ đang có lúc lật bài, không tính Fear
+      if (d.stat === 'spd_flat') o.spdAdd -= d.v; else o.pct[d.stat] += d.v;
+      if (d.trauma) o.trauma = true;
+      o.buffs.push('Sòng phẳng: ' + d.ten);
+    }
+  }
+  if (k === 'silas') { me.pct.spd += 0.15; me.buffs.push('Nhắc nhở +15% SPD'); }
+  if (k === 'vesper') me.lastS = null;
+  if (k === 'sylvie') st.spdSwap = 4;
+  return 0;
+}
+// máy có dùng kỹ năng ghế lúc này không
+function aiTable(P, me, o, st, when) {
+  if (!tableCan(P, me, o, st, when)) return false;
+  const a = effSpd(me, o, st), b = effSpd(o, me, st);
+  switch (P.table) {
+    case 'silas': return a <= b || me.lives === 1; // chậm hơn hay bằng đối thủ, hoặc quái đang ở tim cuối
+    case 'sylvie': return b - a >= 60 && st.phase <= MAX_PHASE - 2;
+    case 'vesper': { // dùng khi thế vừa ra đang là thế tốt
+      const isA = st.A === me, keep = me.lastS; me.lastS = null;
+      const [pa, pb] = solve(matrixFor(st, isA)); me.lastS = keep;
+      return (isA ? pa : pb)[keep] >= 0.4;
+    }
+  }
+  return true;
+}
 
 // trận nhanh máy đấu máy (để máy ước lượng cửa thắng)
 function quickBattle(uA, uB, scene) {
@@ -2065,10 +2119,15 @@ function quickBattle(uA, uB, scene) {
   }
   return battleWinner(A, B);
 }
+// Clair 12/12 (0.23): bên còn HP thắng. Cùng gục một pha thì hoà; hết pha mà cả hai còn đứng thì bên còn nhiều % HP hơn thắng.
+// Song sinh sau một trận: +40% hết, chuyển sang +25% tới hết ván
+function twinAfter(u) { if (u.twin) u.twin = 2; }
+function hpPct(X) { return Math.max(0, X.hp) / X.maxHp; }
 function battleWinner(A, B) {
-  if (A.dead && B.dead) return A.dealt === B.dealt ? 0 : (A.dealt > B.dealt ? 1 : 2);
+  if (A.dead && B.dead) return 0;
   if (B.dead || B.escaped) return 1; if (A.dead || A.escaped) return 2;
-  return A.dealt > B.dealt ? 1 : B.dealt > A.dealt ? 2 : 0;
+  const a = hpPct(A), b = hpPct(B);
+  return Math.abs(a - b) < 1e-9 ? 0 : a > b ? 1 : 2;
 }
 const WEAPON_PREF = { clevia: 'kiemtre', gerald: 'daobep', noel: 'kiemtre' };
 function defWeapon(char) { const c = CHARS[char]; if (c.sig) return c.sig; if (char === 'luke') return 'kiem'; return WEAPON_PREF[char] || 'daobep'; }
@@ -2117,7 +2176,7 @@ function newGame(cfg) {
     const full = c.team.concat(c.table ? [c.table] : []);
     const p = { i, ctrl: c.ctrl, name: c.name, table: c.table, team: c.team.slice(),
       units: c.team.map(ch => ({ char: ch, lives: 3, fear: 0, alive: true, killedBy: null, killedTurn: -9, twin: false })),
-      deck: buildDeck(full, c.deck), hand: [], uses: { table: USES[c.table] || 0, chinhdien: hasLink(full, 'chinhdien') ? 1 : 0 } };
+      deck: buildDeck(full, c.deck), hand: [], uses: { table: USES[c.table] || 0, chinhdien: hasLink(full, 'chinhdien') ? 1 : 0, songket: c.team.includes('noel') && c.team.includes('noah') ? 1 : 0 } };
     draw(p, 5); G.sides.push(p);
   });
   const d = [1 + ri(20), 1 + ri(20)]; while (d[0] === d[1]) { d[1] = 1 + ri(20); }
@@ -2128,18 +2187,22 @@ function fullTeam(p) { return p.team.concat(p.table ? [p.table] : []); }
 // dựng "u" cho mkSide từ một quái của một bên
 function unitFor(G, si, ui, eq) {
   const p = G.sides[si], u = p.units[ui]; eq = eq || { w: null, fns: [] };
-  return { lives: u.lives, char: u.char, w: eq.w, fns: eq.fns.slice(), fear: u.fear, team: fullTeam(p), twin: !!u.twin,
+  return { lives: u.lives, char: u.char, w: eq.w, fns: eq.fns.slice(), fear: u.fear, team: fullTeam(p), twin: u.twin === 2 ? 2 : u.twin ? 1 : 0,
     traumaVs: u.killedTurn === G.turn - 1 ? u.killedBy : null };
 }
 // mất tim sau lượt; trả true nếu Bộ ba chính diện cứu
 // quái chết trong trận: thêm Fear (Vesper cầm Micro giết thì 2), ghi kẻ giết (Trauma), bật Song sinh cho đứa còn lại
 function markDeath(G, p, u, killerSide, killerChar) {
   const f = killerChar === 'vesper' && killerSide && killerSide.w === 'micro' ? 2 : 1; u.fear += f; u.killedBy = killerChar; u.killedTurn = G.turn;
-  if (u.char === 'noah' || u.char === 'noel') { const tw = p.units.find(x => x !== u && x.alive && (x.char === 'noah' || x.char === 'noel')); if (tw && hasLink(fullTeam(p), 'songsinh')) tw.twin = true; }
+  if (u.char === 'noah' || u.char === 'noel') { const tw = p.units.find(x => x !== u && x.alive && (x.char === 'noah' || x.char === 'noel')); if (tw && hasLink(fullTeam(p), 'songsinh')) tw.twin = 1; }
 }
 function loseLife(G, p, u, killerSide, killerChar, dead) {
   if (dead) markDeath(G, p, u, killerSide, killerChar);
   if (p.uses.chinhdien > 0 && u.lives === 1) { p.uses.chinhdien--; return true; } // tự bật lúc quái sắp mất tim cuối
+  if (p.uses.songket > 0 && u.char === 'noel' && u.lives === 1) { // 0.24 Song sinh kết: Noah đứng sân mất tim thay (Clair: Noah chết thay được)
+    const nh = p.units.find(x => x.char === 'noah' && x.alive);
+    if (nh) { p.uses.songket--; nh.lives--; if (nh.lives <= 0) nh.alive = false; return 'songket'; }
+  }
   u.lives--;
   if (u.lives <= 0) u.alive = false;
   return false;
@@ -2241,7 +2304,7 @@ function cleanup(G, ai, attPlan, defPlan, fought) {
 }
 
 root.DC = { MAX_PHASE, DARK_FROM, R, N, seed, getSeed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, TAGS, STAT_TEN, PHE, LINKS, THUAN, NGHICH, FN, FNS, FN_RANK, PASSIVE, HIDDEN, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName, pctTxt, DRAW_ATT, DRAW_DEF,
-  teamFx, hasLink, fullTeam, unitFor, loseLife, markDeath, newBattle, tagsAt, hasTag, sceneFit, sceneLines, flying, shadowOn, arrowRain, peekKind, battleWinner,
+  teamFx, hasLink, fullTeam, unitFor, loseLife, markDeath, newBattle, tagsAt, hasTag, sceneFit, sceneLines, flying, shadowOn, arrowRain, peekKind, battleWinner, leonDebuffs, TB_WHEN, tableCan, tableUse, aiTable, twinAfter,
   mkSide, phase, checkDeath, effAtk, effDef, effSpd, aiStance, matrixFor, solve, rollD20, canActivate, applyFn, aiActivate, stripBest, stripFn,
   roster, legalTeams, buildDeck, autoDeck, deckProblem, deckCount, usableWeapons, DECK_SIZE, COPY_MAX, draw, takeFromHand, newGame, attackerOf, flipScenes, returnScenes, aiTeam, aiAttackPlan, aiDefendPlan,
   attackCands, planCards, cleanup, pWin, chooseWeapon, chooseFns, tableGet, clearTable, quickBattle, defWeapon };
@@ -2254,7 +2317,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.22';
+const GAME_VERSION = '0.24';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2264,8 +2327,8 @@ let G = null, ME = 0; // ME: bên người chơi đang cầm máy
 // ---------- hình ----------
 // Màu nhân vật lấy theo card nhân vật trên trang đọc (tools/card-nhan-vat/README.md).
 const MAU = { clevia: '#D4697E', luke: '#8EAEE3', leon: '#B4C2D0', riina: '#F0DCA8', silas: '#9CC79A', gerald: '#A49ACC', sylvie: '#F2946A', vesper: '#E27BC4', noah: '#7E9A6A', noel: '#8FD6C2' };
-// Dải hai mắt của trang đọc (mat.js là bản fx của trang đọc). Silas chưa có dải mắt: loé art mắt sáng của card.
-const EYE = { clevia: 'clevia-eye2', luke: 'luke-eye2', leon: 'leon-eye2', riina: 'riina-eye2', gerald: 'bong-eye2', sylvie: 'lens-eye2', vesper: 'mic-eye2', noah: 'noah-eye2', noel: 'noel-eye2' };
+// Dải hai mắt của trang đọc (mat.js là bản fx của trang đọc). Silas có dải mắt từ 12/12 (đồ từ sketch Clair gửi).
+const EYE = { clevia: 'clevia-eye2', luke: 'luke-eye2', leon: 'leon-eye2', riina: 'riina-eye2', gerald: 'bong-eye2', sylvie: 'lens-eye2', vesper: 'mic-eye2', noah: 'noah-eye2', noel: 'noel-eye2', silas: 'silas-eye2' };
 // Ảnh đã có trong anh/: cảnh canh-<id>.webp, vũ khí vk-<id>.webp. Ảnh mới vẽ xong thì thêm id vào đây.
 const HD_SKY = `<svg class="sky" viewBox="0 0 400 46" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="hdm" cx=".4" cy=".4"><stop offset="0" stop-color="#FF7383"/><stop offset=".7" stop-color="#C21F38"/><stop offset="1" stop-color="#7A1020"/></radialGradient><filter id="hdg"><feGaussianBlur stdDeviation="3"/></filter></defs><circle cx="66" cy="23" r="15" fill="#E0465A" opacity=".5" filter="url(#hdg)"/><circle cx="66" cy="23" r="12" fill="url(#hdm)"/><path d="M59 18q4-3 7 0M70 27q3 2 6-1M62 29q2 1 3 0" stroke="#5A0C1A" stroke-width="1.2" fill="none" opacity=".6"/><path d="M0 20q60-8 120 2t130-6 150 4" stroke="#7A1626" stroke-width="5" fill="none" opacity=".35" filter="url(#hdg)"/><path d="M0 46V34h10v-8h8v6h6V22h10v12h6v-8h12v20h8V30h6v-10h10v14h8v-6h10v18h6V26h12v10h8V18h4v-6h3v6h4v28h8V32h10v-6h8v8h10V24h12v22h8V30h6v-8h10v12h8v-10h10v22h6V20h6v-8h4v8h6v26h8V30h10v10h8V26h12v20h6V34h10v-6h8v18h10V24h10v22z" fill="#05070d" opacity=".95"/><path d="M0 46h400" stroke="#2C3A56"/></svg>`;
 const IMG_SCENE = new Set(['thanhpho', 'khachsan', 'lang', 'ham', 'ruong', 'giangduong', 'santap', 'sankhau', 'maimua', 'benhvien', 'thuvien', 'tiemkygui', 'gatau']);
@@ -2792,7 +2855,7 @@ function eqChips(eq, rmIdx, showEmpty, hideHid) { // hideHid: lá của bên kia
 // 0.22 (Clair 12/12): vừa gắn vũ khí là card hiện ngay vũ khí + ATK/SPD đã cộng, không đợi vào trận
 function wpnStats(p, i, eq) {
   if (!eq || !eq.w) return {};
-  try { const s = D.mkSide(D.unitFor(G, p.i, i, eq), { char: null }, { id: '' }); return { wpn: eq.w, atk: Math.round(s.atk0 * (1 + (p.units[i].char === 'vesper' && s.sig ? 0.2 : 0))), spd: s.spd0 }; }
+  try { const s = D.mkSide(D.unitFor(G, p.i, i, eq), { char: null }, { id: '' }); return { wpn: eq.w, atk: Math.round(s.atk0 * (1 + (p.units[i].char === 'vesper' && s.sig ? 0.2 : 0))), def: s.def0, spd: s.spd0 }; }
   catch (e) { return { wpn: eq.w }; }
 }
 function unitHtml(p, i, o = {}) {
@@ -2927,7 +2990,7 @@ function skillTap(p) {
   const c = D.CHARS[p.table];
   const btns = CTX && CTX.ctx ? tableButtons(p, CTX.ctx) : '';
   setTimeout(() => sheet(`<h2>${esc(c.ban[0])} <small>${c.ten} ngồi ghế A</small></h2><p class="muted">${esc(c.ban[1])}</p>
-    ${btns || `<p class="muted" style="font-size:13px">${p.table === 'luke' && p.uses.table ? `Linh cảm tự bật lượt cậu thủ (còn ${p.uses.table}).` : p.uses.table ? 'Lúc này chưa dùng được.' : 'Đã dùng hết.'}</p>`}`,
+    ${btns || `<p class="muted" style="font-size:13px">${p.table === 'luke' && p.uses.table ? `Linh cảm tự bật lượt cậu thủ (còn ${p.uses.table}).` : p.uses.table ? tbWhenTxt(p.table) : 'Đã dùng hết.'}</p>`}`,
     (el, close) => bindTable(el, p, () => { close(); CTX && CTX.rerender && CTX.rerender(); }, CTX && CTX.ctx, () => { close(); CTX.onRiina && CTX.onRiina(); })), EYE[p.table] ? 1500 : 900);
 }
 function sheet(html, bind) {
@@ -2954,13 +3017,13 @@ function infoChar(k, u, mine) {
 }
 // lời giải thích dài cho từng thẻ chức năng (chạm thẻ là đọc): tác dụng + mẹo
 const FN_HELP = {
-  smoke: ['Khói che 3 pha (tính cả pha bật): mỗi đòn nhắm vào quái này có 30% trượt hẳn. Lá úp: đối thủ không biết cậu bật gì.', 'Bật sớm để khói che được nhiều đòn.'],
-  feint: ['Pha này quái được dùng lại thế vừa ra ở pha trước (bỏ luật cấm lặp thế một lần). Lá úp.', 'Bật khi đối thủ đang chờ cậu đổi thế.'],
+  smoke: ['Khói che 3 pha (tính cả pha bật): mỗi đòn nhắm vào quái này có 30% trượt hẳn.', 'Bật sớm để khói che được nhiều đòn.'],
+  feint: ['Pha này quái được dùng lại thế vừa ra ở pha trước (bỏ luật cấm lặp thế một lần).', 'Bật khi đối thủ đang chờ cậu đổi thế.'],
   bandage: ['Từ pha bật, cuối mỗi pha quái hồi 120 HP (không quá máu tối đa).', 'Bật càng sớm hồi càng nhiều.'],
   whetstone: ['ATK của vũ khí đang cầm tăng 50% tới hết trận. Không cầm vũ khí thì vô dụng.', 'Hợp với vũ khí ATK cao như Kiếm, Dao bếp.'],
   disarm: ['Vũ khí của đối thủ mất tác dụng tới hết trận: mất ATK, SPD của vũ khí và cả chiêu riêng đi kèm (Xích, Ô, Drone, Micro, Vòng tên…).', 'Gặp quái mạnh nhờ vũ khí thì bật ngay pha 1.'],
-  lucky: ['Tung xúc xắc: quái +15% một chỉ số ngẫu nhiên (ATK, DEF, SPD hoặc HP) tới hết trận. Lá úp.', 'Bật pha 1 để hưởng cả trận.'],
-  caltrops: ['Tung xúc xắc 1–3: đối thủ −200 SPD trong ngần ấy pha (tính cả pha bật). Lá úp.', 'Bật trước pha cậu định Dodge mà đang chậm hơn.'],
+  lucky: ['Tung xúc xắc: quái +15% một chỉ số ngẫu nhiên (ATK, DEF, SPD hoặc HP) tới hết trận.', 'Bật pha 1 để hưởng cả trận.'],
+  caltrops: ['Tung xúc xắc 1–3: đối thủ −200 SPD trong ngần ấy pha (tính cả pha bật).', 'Bật trước pha cậu định Dodge mà đang chậm hơn.'],
   protect: ['Từ pha bật tới hết trận, mỗi đòn trúng quái này bớt 160 sát thương.', 'Bật càng sớm càng đỡ được nhiều đòn.'],
   guard: ['Dựng một tấm chắn đỡ trọn đòn trúng kế tiếp, đỡ xong thì vỡ.', 'Hợp khi đối thủ có ATK cao.'],
   teleport: ['Không cần bấm. Khi quái sắp chết trong trận, thẻ tự bật và quái rút khỏi trận: cậu thua lượt đó (vẫn mất 1 tim) nhưng quái không chết và không thêm Fear.', 'Gắn cho quái hay bị nhắm để giữ mạng.'],
@@ -2968,7 +3031,7 @@ const FN_HELP = {
   lastbreath: ['Không cần bấm. Lần đầu quái nhận đòn đủ để chết, quái còn lại 1 HP thay vì chết. Dùng xong thẻ bị loại khỏi ván.', 'Thẻ mạnh nhất để cứu một trận sắp thua.'],
   adrenaline: ['+20% ATK, đổi lại mất 400 HP ngay lúc bật.', 'Dùng khi quái còn nhiều HP và cần kết thúc nhanh.'],
   quickstep: ['+200 SPD. SPD không thấp hơn đối thủ thì Dodge né trọn và chém trả.', 'Bật trước pha cậu định Dodge.'],
-  counter: ['Lần đầu quái này trúng đòn sau khi bật, đối thủ nhận lại 400 sát thương. Lá úp.', 'Hợp khi cậu định Guard chịu đòn.'],
+  counter: ['Lần đầu quái này trúng đòn sau khi bật, đối thủ nhận lại 400 sát thương.', 'Hợp khi cậu định Guard chịu đòn.'],
   steady: ['Trong trận này quái bỏ qua Fear, không bị tăng tỉ lệ Miss vì Fear.', 'Dành cho quái đã có nhiều vết nứt Fear.'],
   flare: ['Bật đèn: cảnh có dấu Đèn sáng, mất dấu Tối đen.', 'Ai thuận Đèn sáng (Gerald) mạnh lên, ai thuận Tối đen (Clevia, Luke) mất buff.'],
   blackout: ['Tắt đèn: cảnh có dấu Tối đen, mất dấu Đèn sáng.', 'Gặp Gerald thì bật ngay pha 1; Clevia, Luke thuận Tối đen.'],
@@ -3030,9 +3093,9 @@ function rulesSheet() {
   <h3>Trận tối đa 10 pha</h3>
   <p>Trận đánh tới khi có quái gục (chết hoặc Teleport rút), tối đa 10 pha. Không được dùng cùng một thế hai pha liền. Mỗi pha hai bên bật tối đa 1 thẻ chức năng, rồi cùng úp một thế:</p>
   <p><b>Attack</b>: gây đủ DMG. Hai bên cùng Attack thì ai SPD cao hơn đánh trước.<br><b>Guard</b>: chặn 30% đòn và trừ thêm theo DEF, nhưng bị Attack phá thế thì pha sau đòn yếu đi (×0,7); gặp Dodge thì bắt bài, pha sau đòn ×1,5.<br><b>Dodge</b>: SPD không thấp hơn bên Attack thì né trọn và chém trả 50% ATK, nhưng pha sau mệt, −20% SPD; thấp hơn thì né sượt, vẫn nhận 60%.</p>
-  <p><b>Lá úp</b> (Smoke Veil, Counter, Feint, Lucky Coin, Caltrops): bên kia chỉ thấy ô lá loé sáng, không biết cậu vừa bật lá gì.</p>
+  <p><b>Thẻ chức năng luôn úp</b>: bên kia chỉ thấy cậu gắn mấy lá và lúc nào ô lá loé sáng, không biết là lá gì. Vũ khí thì hai bên đều thấy.</p>
   <p><b>DMG</b> = ATK + vũ khí + thẻ + cảnh. <b>Roll</b> xúc xắc 20 mặt khi Attack: mặt 1 là Miss (đòn bằng 0), mặt 20 là Crit (+1). Mỗi điểm Fear thêm một mặt Miss.</p>
-  <p>Giết được đối thủ là thắng lượt; không ai chết thì bên gây nhiều sát thương hơn thắng. Thua mất 1 tim, hoà cả hai mất 1 tim.</p>
+  <p>Hạ hết HP đối thủ là thắng lượt; hết 10 pha mà cả hai còn đứng thì bên còn nhiều % HP hơn thắng. Thua mất 1 tim, hoà cả hai mất 1 tim.</p>
   <h3>Fear và Trauma</h3>
   <p>Chết trong trận: +1 Fear, giữ cả ván. Fear quái mình thấy, quái đối thủ ẩn tới biên bản cuối ván. Gặp lại kẻ vừa giết mình ngay lượt kế: −1 ATK (Trauma).</p>
   <h3>Hết lượt</h3>
@@ -3088,7 +3151,7 @@ function hdSlides() {
         `${st(1)} chỉ nhận nửa sát thương và đánh trả 1.`,
         `${st(2)} né trọn nếu SPD của cậu <b>bằng hoặc cao hơn</b> đối thủ. Không được chọn cùng một thế hai pha liền.`] },
     { t: 'Ai thắng lượt', v: `<div class="hd-v row2"><div class="rs"><span>Clevia gây <em>4</em></span><span>Luke gây <em>2</em></span></div></div>`,
-      p: ['Có quái gục là trận dừng. Hết 10 pha mà cả hai còn đứng, bên <b>gây nhiều sát thương hơn</b> thắng lượt. Bên thua <b>mất 1 tim</b>. Hoà thì cả hai mất 1 tim.',
+      p: ['Có quái gục là trận dừng. Hết 10 pha mà cả hai còn đứng, bên <b>còn nhiều % HP hơn</b> thắng lượt. Cùng gục một pha là hoà. Bên thua <b>mất 1 tim</b>. Hoà thì cả hai mất 1 tim.',
         'Quái bị đánh gục trong trận thêm 1 <b>Fear</b> (vết nứt trên card). Mỗi Fear làm quái dễ Miss hơn. Fear của đối thủ bị giấu tới cuối ván.'] },
     { t: 'Cảnh và Skill', v: `<div class="hd-v row2"><div class="scm"><div class="scm-i">${sceneArt('thanhpho')}</div></div><i class="ske-e" style="width:110px">${eyeMotif('luke')}</i></div>`,
       p: ['Mỗi cảnh có ánh sáng (Sáng / Tối / Tối hẳn) và Thoáng hay Kín. Vài quái mạnh lên hoặc yếu đi theo cảnh.',
@@ -3582,7 +3645,7 @@ async function netBegin(fighters, table, deck) {
     <button class="btn main" data-go>Bắt đầu</button>` });
   $app.querySelector('[data-go]').onclick = loop;
 }
-// chọn thế khi đấu bạn: ai có quyền nhìn (Anomaly Sense, Linh cảm, Sân khấu) thì chờ thế của bên kia rồi mới chọn
+// chọn thế khi đấu bạn: ai có quyền nhìn (Anomaly Sense, Linh cảm) thì chờ thế của bên kia rồi mới chọn
 function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
   const oi = 1 - hi, kMe = netKey('p' + ph + '.st' + hi), kOp = netKey('p' + ph + '.st' + oi);
   if (AUTO) {
@@ -3590,16 +3653,18 @@ function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
     return (async () => {
       let od0 = null;
       if (myPeek && !oppPeek) { used = myPeek; consumePeek(T, me, G.sides[hi], myPeek); od0 = await netWait(kOp, false); seen = od0.s; }
+      let tb = 0; if (aside(() => D.aiTable(G.sides[hi], me, o, st, 'mid'))) { tb = 1; await tbUse(hi, G.sides[hi], me, o, st, notes); }
       let mine = aside(() => D.aiStance(st, hi === T.ai, seen));
       if (me.lastS === mine) mine = [0, 1, 2].find(x => x !== me.lastS);
-      netSend(kMe, { s: mine, peek: used });
+      netSend(kMe, { s: mine, peek: used, tb });
       const od = od0 || await netWait(kOp, false);
       if (od.peek) consumePeek(T, o, G.sides[oi], od.peek);
+      if (od.tb) await tbUse(oi, G.sides[oi], o, me, st, notes);
       return { stance: mine, oppStance: od.s };
     })();
   }
   return choose(done => {
-    let seen = null, peekMsg = '', used = null, waiting = false, sent = false;
+    let seen = null, peekMsg = '', used = null, waiting = false, sent = false, tbSent = 0;
     const doPeek = async (kind) => {
       consumePeek(T, me, G.sides[hi], kind); used = kind;
       if (oppPeek) { peekMsg = 'Hai bên cùng đọc nhau, không ai thấy trước.'; return; }
@@ -3610,18 +3675,19 @@ function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
     };
     const render = () => {
       const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${fnSeen(act[T.ai], T.ai)}` : '', act[T.di] ? `${bName(T, 1)} bật ${fnSeen(act[T.di], T.di)}` : ''].filter(Boolean).join(' · ');
-      const canSense = !used && myPeek === 'sense', canVesper = !used && myPeek === 'vesper';
+      const canSense = !used && myPeek === 'sense', P = G.sides[hi], canTb = !waiting && D.tableCan(P, me, o, st, 'mid');
       battleView(T, st, { ctl: waiting ? 'none' : 'stance', rows, notes,
-        mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}
+        mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}${waiting ? '' : tbHint(P, me, o, st)}
           ${waiting ? '<br><span class="muted">Đang đọc thế của bạn…</span>' : ''}</div>
-          ${canSense && !waiting ? `<button class="btn" data-sense>Anomaly Sense: xem thế đối thủ (còn ${me.sense})</button>` : ''}${canVesper && !waiting ? '<div class="muted" style="font-size:12px;margin-top:4px">Bấm Skill để dùng Sân khấu: xem thế pha 1.</div>' : ''}`,
-        onSkill: canVesper ? () => { playEye('vesper'); doPeek('vesper').then(() => setTimeout(render, 600)); } : null,
+          ${canSense && !waiting ? `<button class="btn" data-sense>Anomaly Sense: xem thế đối thủ (còn ${me.sense})</button>` : ''}`,
+        onSkill: canTb ? () => { tbSent = 1; tbUse(hi, P, me, o, st, notes).then(render); } : null,
         onStance: async mine => {
           if (sent) return; sent = true;
-          netSend(kMe, { s: mine, peek: used });
+          netSend(kMe, { s: mine, peek: used, tb: tbSent });
           battleView(T, st, { ctl: 'none', rows, notes, mid: `<div class="say"><b>Pha ${ph}</b><br>Cậu chọn <b>${D.STANCE[mine]}</b>.<br><span class="muted">Chờ ${esc(NET.oppName)} chọn thế…</span></div>` });
           const od = await netWait(kOp, 'chọn thế');
           if (od.peek) consumePeek(T, o, G.sides[oi], od.peek);
+          if (od.tb) await tbUse(oi, G.sides[oi], o, me, st, notes);
           done({ stance: mine, oppStance: od.s });
         } });
       const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { eyeFx('luke', ['Luke', 'Anomaly Sense', MAU.luke, true]); doPeek('sense').then(render); };
@@ -3640,8 +3706,6 @@ function sideLabel(i) { return G.sides[i].ctrl === 'human' && i === ME ? 'Cậu'
 
 async function playTurn() {
   const ai = D.attackerOf(G), di = 1 - ai, Pa = G.sides[ai], Pd = G.sides[di];
-  // Silas ngồi bàn của máy: xoá Fear khi một quái từ 2 Fear
-  for (const p of G.sides) if (p.ctrl === 'ai' && p.table === 'silas' && p.uses.table > 0) { const u = p.units.find(x => x.alive && x.fear >= 2); if (u) { u.fear--; p.uses.table--; G.log.push({ text: `${p.name} dùng Người nhắc: xoá 1 Fear của ${D.CHARS[u.char].ten}.` }); } }
   if (!AUTO) { board({ mid: '' }); await turnBanner(); }
   const h0 = Pa.hand.length;
   if (Pa.ctrl === 'human') await drawCine(Pa, D.DRAW_ATT); else await oppDrawCine(Pa, D.DRAW_ATT);
@@ -3654,7 +3718,6 @@ async function playTurn() {
   if (Pa.ctrl === 'human') { T.att = AUTO && NET.on ? aside(() => netAutoAtt(T, Pa)) : await humanAttack(T); if (NET.on) { T.att = JSON.parse(JSON.stringify(T.att)); netSend(netKey('att'), { plan: T.att, snap: privSnap(Pa) }); netFrozen(T, ai, T.att.equip); } }
   else if (Pa.ctrl === 'remote') { attP = netWait(netKey('att'), false); attP.then(d => { attP.d = d; }); } // bên thủ úp bài cùng lúc, không phải chờ
   else T.att = D.aiAttackPlan(G, ai, flip);
-  if (Pa.ctrl === 'ai' && Pa.table === 'riina' && Pa.uses.table > 0 && Pa.units.every(u => u.alive) && Pd.units.every(u => u.alive)) aiRiinaEquip(T, Pa);
   // bên thủ
   if (Pd.ctrl === 'human') { T.def = AUTO && NET.on ? aside(() => D.aiDefendPlan(G, di, flip, null)) : await humanDefend(T); if (NET.on) { T.def = JSON.parse(JSON.stringify(T.def)); netSend(netKey('def'), { plan: T.def, snap: privSnap(Pd) }); netFrozen(T, di, T.def.equip); } }
   else if (Pd.ctrl === 'remote') { const m = await netWait(netKey('def'), 'úp bài'); T.def = m.plan; applySnap(Pd, m.snap); }
@@ -3689,7 +3752,6 @@ async function playTurn() {
 }
 function netAutoAtt(T, Pa) { // máy tự chơi khi thử chế độ đấu bạn
   T.att = D.aiAttackPlan(G, T.ai, T.flip);
-  if (Pa.table === 'riina' && Pa.uses.table > 0 && Pa.units.every(u => u.alive) && G.sides[T.di].units.every(u => u.alive)) aiRiinaEquip(T, Pa);
   return T.att;
 }
 function aiRiinaEquip(T, Pa) {
@@ -3747,9 +3809,6 @@ function tableButtons(p, ctx) {
   if (NET.on && ctx !== 'att' && ctx !== 'def') return ''; // đấu bạn: kỹ năng ghế chỉ dùng lúc đang úp bài, để hai máy không lệch
   const t = p.table, n = p.uses.table; const out = [];
   if (t === 'gerald' && n > 0) out.push(`<button class="btn sm" data-tb="gerald">Tách bóng: xem tay đối thủ (còn ${n})</button>`);
-  if (t === 'sylvie' && n > 0 && p.hand.length && p.deck.length) out.push(`<button class="btn sm" data-tb="sylvie">Ra giá: đổi 1 lá (còn ${n})</button>`);
-  if (t === 'silas' && n > 0 && p.units.some(u => u.alive && u.fear > 0)) out.push(`<button class="btn sm" data-tb="silas">Người nhắc: xoá 1 Fear (còn ${n})</button>`);
-  if (t === 'riina' && n > 0 && ctx === 'att' && p.units.every(u => u.alive) && G.sides[1 - p.i].units.every(u => u.alive)) out.push(`<button class="btn sm" data-tb="riina">Tự ý: trang bị cả hai, chọn sau</button>`);
   return out.length ? `<div class="row" style="margin-top:6px">${out.join('')}</div>` : '';
 }
 function bindTable(root, p, rerender, ctx, onRiina) {
@@ -4072,7 +4131,7 @@ async function reveal(T) {
   const attEq = T.att.equip[T.att.att] || { w: null, fns: [] }, defEq = T.def.equip[T.tgt] || { w: null, fns: [] };
   T.uA = D.unitFor(G, T.ai, T.att.att, attEq);
   T.uD = D.unitFor(G, T.di, T.tgt, defEq);
-  a.twin = false; d.twin = false; // Song sinh chỉ cho trận kế
+  D.twinAfter(a); D.twinAfter(d); // 0.24: Song sinh +40% trận kế, sau đó +25% tới hết ván
   if (AUTO) return;
   const guessed = T.def.equip[T.tgt] && (T.def.equip[T.tgt].w || T.def.equip[T.tgt].fns.length);
   const sc = D.SCENES.find(s => s.id === T.att.sid);
@@ -4084,6 +4143,31 @@ async function reveal(T) {
   });
   if (T.geraldPeek) { playEye('gerald'); await sleep(1600); }
   await revealCine(T, a, d, attEq, defEq, sc, guessed);
+}
+// 0.24: chữ hỏi và chữ báo của kỹ năng ghế
+function tbAsk(P, me, o) {
+  const k = P.table, n = P.uses.table, on = D.CHARS[o.char].ten, mn = D.CHARS[me.char].ten, nm = D.CHARS[k].ban[0];
+  if (k === 'noah' || k === 'riina') return `Dùng ${nm} (còn ${n})? ${on} mất 10% HP ngay đầu trận.`;
+  if (k === 'leon') { const st = { scene: D.SCENES.find(x => x.id === me.sceneId), phase: 1, tags: D.SCENES.find(x => x.id === me.sceneId).tags.slice() }; const parts = []; if (!me.w && o.w) parts.push(`tước ${D.WEAPONS[o.w].ten} của ${on}`); const db = D.leonDebuffs(me, o, st); if (db.length) parts.push(`${on} bị y hệt ${mn}: ${db.map(d => d.ten).join(', ')}`); return `Dùng Sòng phẳng (còn ${n})? ${parts.join('; ')}, trong trận này.`; }
+  if (k === 'silas') return `Dùng Nhắc nhở (còn ${n})? ${mn} +15% SPD trong trận này.`;
+  return `Dùng ${nm} (còn ${n})?`;
+}
+async function tbUse(i, P, me, o, st, notes) {
+  const k = P.table, nm = D.CHARS[k].ban[0], on = D.CHARS[o.char].ten, mn = D.CHARS[me.char].ten, w = o.w;
+  const lw = k === 'leon' ? (!me.w && o.w ? `${on} mất ${D.WEAPONS[o.w].ten}` : '') : '', ld = k === 'leon' ? D.leonDebuffs(me, o, st).map(d => d.ten).join(', ') : '';
+  const n = D.tableUse(P, me, o, st);
+  (window.__tb = window.__tb || []).push(k + (P.ctrl === 'remote' ? '@r' : '')); // để máy thử đếm
+  const txt = k === 'noah' || k === 'riina' ? `${on} mất ${n} HP` : k === 'leon' ? [lw, ld ? `${on} bị y hệt: ${ld}` : ''].filter(Boolean).join('; ') : k === 'silas' ? `${mn} +15% SPD trận này`
+    : k === 'vesper' ? `${mn} được dùng lại thế pha trước` : k === 'sylvie' ? 'SPD hai quái đổi cho nhau trong 4 pha' : '';
+  notes.push(`${nm} (${sideLabel(i)} ngồi bàn): ${txt}.`);
+  if (!AUTO) await eyeFx(k, [D.CHARS[k].ten + ' · ' + nm, txt, MAU[k], P.ctrl === 'human']);
+}
+function tbWhenTxt(k) { const w = D.TB_WHEN[k]; return w === 'start' ? 'Lúc vào trận, game sẽ hỏi cậu có dùng không.' : w === 'mid' ? (k === 'vesper' ? 'Dùng giữa trận từ pha 2, lúc chọn thế: bấm Skill.' : 'Dùng giữa trận, lúc chọn thế: bấm Skill.') : 'Lúc này chưa dùng được.'; }
+function tbHint(P, me, o, st) { // dòng nhắc ở màn chọn thế
+  const k = P.table; let h = '';
+  if (st.spdSwap > 0) h += `<br><span class="ice">Ra giá: SPD hai quái đang đổi cho nhau (còn ${st.spdSwap} pha).</span>`;
+  if (D.tableCan(P, me, o, st, 'mid')) h += `<div class="muted" style="font-size:12px;margin-top:4px">Bấm Skill để dùng ${esc(D.CHARS[k].ban[0])} (còn ${P.uses.table}).</div>`;
+  return h;
 }
 function confirmSheet(title, text, yes, no) {
   if (AUTO) return Promise.resolve(true);
@@ -4118,21 +4202,22 @@ async function battle(T) {
       let f;
       if (P.ctrl === 'remote') f = (await netWait(netKey('unlock' + i), 'chọn lá để Unlock')).f;
       else { f = P.ctrl === 'human' && !AUTO ? await pickFnSheet('Unlock', 'Gỡ 1 lá chức năng của đối thủ, lá đó vô hiệu trận này.', o.fns.slice(), null, true) : D.stripBest(o.fns); if (NET.on) netSend(netKey('unlock' + i), { f }); }
-      D.stripFn(o, f); notes.push(`Unlock: ${D.CHARS[me.char].ten} gỡ ${D.FN[f][0]}.`); await eyeFx('clevia', ['Clevia · Unlock', 'gỡ ' + fnSeen(f, 1 - i), MAU.clevia, P.ctrl === 'human']);
+      D.stripFn(o, f); notes.push(`Unlock: ${D.CHARS[me.char].ten} gỡ ${fnSeen(f, 1 - i)}.`); await eyeFx('clevia', ['Clevia · Unlock', 'gỡ ' + fnSeen(f, 1 - i), MAU.clevia, P.ctrl === 'human']);
     }
     if (P.table === 'clevia' && P.uses.table > 0 && o.fns.length) {
       if (P.ctrl === 'human' && !AUTO) { battleView(T, st, { mid: `<div class="say">Gỡ (Clevia ngồi bàn): huỷ 1 lá chức năng đối thủ vừa lật?</div>`, ctl: 'none', notes, rows: [] }); }
       let f;
       if (P.ctrl === 'remote') f = (await netWait(netKey('go' + i), 'quyết có dùng Gỡ')).f;
       else { f = P.ctrl === 'human' && !AUTO ? await pickFnSheet('Gỡ', `Dùng Gỡ (còn ${P.uses.table})? Huỷ 1 lá chức năng đối thủ vừa lật.`, o.fns.slice(), 'Để dành', true) : D.stripBest(o.fns); if (NET.on) netSend(netKey('go' + i), { f }); }
-      if (f) { D.stripFn(o, f); P.uses.table--; notes.push(`Gỡ (${sideLabel(i)} ngồi bàn): huỷ ${D.FN[f][0]}.`); if (!AUTO) playEye('clevia'); }
+      if (f) { D.stripFn(o, f); P.uses.table--; notes.push(`Gỡ (${sideLabel(i)} ngồi bàn): huỷ ${fnSeen(f, 1 - i)}.`); if (!AUTO) playEye('clevia'); }
     }
-    // Mưa tên (Noah ngồi bàn): đầu trận quái đối thủ mất 10% máu
-    if (P.table === 'noah' && P.uses.table > 0) {
+    // 0.24: kỹ năng ghế đầu trận (Mưa tên, Tự ý, Sòng phẳng, Nhắc nhở)
+    if (D.tableCan(P, me, o, st, 'start')) {
+      const k = P.table, nm = D.CHARS[k].ban[0];
       let yes;
-      if (P.ctrl === 'remote') yes = (await netWait(netKey('mua' + i), 'quyết Mưa tên')).yes;
-      else { yes = P.ctrl === 'human' && !AUTO ? await confirmSheet('Mưa tên', `Dùng Mưa tên (còn ${P.uses.table})? ${D.CHARS[o.char].ten} mất 10% máu ngay đầu trận.`, 'Bắn', 'Để dành') : true; if (NET.on) netSend(netKey('mua' + i), { yes }); }
-      if (yes) { const n = D.arrowRain(o); P.uses.table--; notes.push(`Mưa tên (${sideLabel(i)} ngồi bàn): ${D.CHARS[o.char].ten} mất ${n} máu.`); await eyeFx('noah', ['Noah · Mưa tên', D.CHARS[o.char].ten + ' mất ' + n + ' máu', MAU.noah, P.ctrl === 'human']); }
+      if (P.ctrl === 'remote') yes = (await netWait(netKey('tb' + i), 'quyết ' + nm)).yes;
+      else { yes = P.ctrl === 'human' && !AUTO ? await confirmSheet(nm, tbAsk(P, me, o), 'Dùng', 'Để dành') : aside(() => D.aiTable(P, me, o, st, 'start')); if (NET.on) netSend(netKey('tb' + i), { yes }); }
+      if (yes) await tbUse(i, P, me, o, st, notes);
     }
   }
   T.vesperUsed = {};
@@ -4152,6 +4237,7 @@ async function battle(T) {
       if (NET.on) { netSend(netKey('p' + ph + '.act' + hi), { f: act[hi] }); act[1 - hi] = (await netWait(netKey('p' + ph + '.act' + (1 - hi)), 'bật thẻ')).f; }
     }
     for (const i of [T.ai, T.di]) if (act[i]) D.applyFn(side(i), st, act[i]);
+    for (const i of [T.ai, T.di]) if (G.sides[i].ctrl === 'ai' && D.aiTable(G.sides[i], side(i), opp(i), st, 'mid')) await tbUse(i, G.sides[i], side(i), opp(i), st, notes); // 0.24: Encore 2nd, Ra giá của máy
     if (!AUTO) for (const i of [T.ai, T.di]) if (act[i]) {
       battleView(T, st, { mid: `<div class="say"><b>Pha ${ph}</b></div>`, ctl: 'none', notes, rows });
       if (hidFor(act[i], i)) { await hiddenFx(); continue; } // bên kia bật lá úp: chỉ thấy ô lá loé sáng
@@ -4236,7 +4322,7 @@ function slotsHtml(orig, s, can, side) {
   return `<div class="slots ${side || ''}">${h}</div>`;
 }
 function tagsOf(s, fear, opp) {
-  const st = []; if (s.multWhy === 'read') st.push('bắt bài ×1,5'); if (s.multWhy === 'stun') st.push('choáng ×0,7'); if (s.riinaStack) st.push(`+${s.riinaStack * 10}% ATK`); if (s.archer && s.arrows) st.push(`${s.arrows} vòng tên`); if (s.absorb) st.push(`chặn ${s.absorb} đòn`); if (s.parasolBlock) st.push('ô sẵn sàng'); if (s.protect) st.push('Protect'); if (s.counter && !s.counterUsed && !opp) st.push('Counter'); if (s.smoke && !opp) st.push(`khói ${s.smoke} pha`); if (s.slow) st.push(`−200 SPD`); if (s.tired) st.push('mệt −20% SPD'); if (s.bandage) st.push('Bandage'); if (s.disarmed) st.push('mất vũ khí'); if (s.steady) st.push('Steady'); if (s._fly) st.push('đang bay'); if (s.chain) st.push('Xích'); if (s.trauma) st.push('Trauma −10%'); if (s.twin) st.push('Song sinh');
+  const st = []; if (s.multWhy === 'read') st.push('bắt bài ×1,5'); if (s.multWhy === 'stun') st.push('choáng ×0,7'); if (s.riinaStack) st.push(`+${s.riinaStack * 10}% ATK`); if (s.archer && s.arrows) st.push(`${s.arrows} vòng tên`); if (s.absorb && (!opp || s.drone)) st.push(`chặn ${s.absorb} đòn`); if (s.parasolBlock) st.push('ô sẵn sàng'); if (s.protect && !opp) st.push('Protect'); if (s.counter && !s.counterUsed && !opp) st.push('Counter'); if (s.smoke && !opp) st.push(`khói ${s.smoke} pha`); if (s.slow) st.push(`−200 SPD`); if (s.tired) st.push('mệt −20% SPD'); if (s.bandage && !opp) st.push('Bandage'); if (s.disarmed) st.push('mất vũ khí'); if (s.steady && !opp) st.push('Steady'); if (s._fly) st.push('đang bay'); if (s.chain) st.push('Xích'); if (s.trauma) st.push('Trauma −10%'); if (s.twin) st.push('Song sinh');
   return `<div class="tags">${st.map(t => `<span class="tag on">${t}</span>`).join('')}${fear ? `<span class="tag">${fear}</span>` : ''}</div>`;
 }
 // cảnh có lợi cho quái này thì hiện ô Buff địa hình (nháp: "nếu có")
@@ -4290,7 +4376,7 @@ function battleView(T, st, o) {
     if (o.onSkill) { o.onSkill(); return; }
     playEye(me.table);
     const c = D.CHARS[me.table];
-    setTimeout(() => sheet(`<h2>${esc(c.ban[0])} <small>${c.ten} ngồi ghế A</small></h2><p class="muted">${esc(c.ban[1])}</p><p class="muted" style="font-size:13px">${me.table === 'luke' && me.uses.table ? 'Linh cảm tự bật pha 1 khi cậu thủ.' : me.uses.table ? 'Trong trận này chưa dùng được.' : 'Đã dùng hết.'}</p>`), EYE[me.table] ? 1500 : 900);
+    setTimeout(() => sheet(`<h2>${esc(c.ban[0])} <small>${c.ten} ngồi ghế A</small></h2><p class="muted">${esc(c.ban[1])}</p><p class="muted" style="font-size:13px">${me.table === 'luke' && me.uses.table ? 'Linh cảm tự bật pha 1 khi cậu thủ.' : me.uses.table ? tbWhenTxt(me.table) : 'Đã dùng hết.'}</p>`), EYE[me.table] ? 1500 : 900);
   };
   const nx = $app.querySelector('[data-next]'); if (nx && o.onNext) nx.onclick = o.onNext;
   const nb = $app.querySelector('[data-nofn]'); if (nb && o.onFn) nb.onclick = () => o.onFn(null);
@@ -4340,11 +4426,11 @@ function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
     if (myPeek === 'linh') { doPeek('linh'); peekMsg = 'Linh cảm: ' + peekMsg; playEye('luke'); }
     const render = () => {
       const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${fnSeen(act[T.ai], T.ai)}` : '', act[T.di] ? `${bName(T, 1)} bật ${fnSeen(act[T.di], T.di)}` : ''].filter(Boolean).join(' · ');
-      const canSense = !seen && !peekMsg && myPeek === 'sense', canVesper = !seen && !peekMsg && myPeek === 'vesper';
+      const canSense = !seen && !peekMsg && myPeek === 'sense', P = G.sides[hi], canTb = D.tableCan(P, me, o, st, 'mid');
       battleView(T, st, { ctl: 'stance', rows, notes,
-        mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}</div>
-          ${canSense ? `<button class="btn" data-sense>Anomaly Sense: xem thế đối thủ (còn ${me.sense})</button>` : ''}${canVesper ? '<div class="muted" style="font-size:12px;margin-top:4px">Bấm Skill để dùng Sân khấu: xem thế pha 1.</div>' : ''}`,
-        onSkill: canVesper ? () => { playEye('vesper'); doPeek('vesper'); setTimeout(render, 1200); } : null,
+        mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}${tbHint(P, me, o, st)}</div>
+          ${canSense ? `<button class="btn" data-sense>Anomaly Sense: xem thế đối thủ (còn ${me.sense})</button>` : ''}`,
+        onSkill: canTb ? () => { tbUse(hi, P, me, o, st, notes).then(render); } : null,
         onStance: mine => {
           let os;
           if (seen != null) os = seen;
@@ -4379,18 +4465,12 @@ async function result(T, r) {
   const lines = [];
   const lose = (u, killerSide, killerChar, dead) => {
     const P = Pa.units.includes(u) ? Pa : Pd;
-    if (D.loseLife(G, P, u, killerSide, killerChar, dead)) lines.push(`Bộ ba chính diện (${sideLabel(P.i)}): ${D.CHARS[u.char].ten} thua lượt nhưng không mất tim.`);
+    const sv = D.loseLife(G, P, u, killerSide, killerChar, dead);
+    if (sv === 'songket') lines.push(`Song sinh kết (${sideLabel(P.i)}): Noah mất 1 tim thay Noel.`);
+    else if (sv) lines.push(`Bộ ba chính diện (${sideLabel(P.i)}): ${D.CHARS[u.char].ten} thua lượt nhưng không mất tim.`);
   };
   let res = r.win;
   let sp = false;
-  if (res === 0) {
-    for (const P of [Pa, Pd]) if (!sp && P.table === 'leon' && P.uses.table > 0) {
-      let yes;
-      if (P.ctrl === 'remote') yes = (await netWait(netKey('sp' + P.i), 'quyết Sòng phẳng')).yes;
-      else { yes = P.ctrl === 'human' ? await confirmSheet('Sòng phẳng', 'Lượt này hoà. Dùng Sòng phẳng để cả hai không mất tim?', 'Dùng', 'Để dành') : true; if (NET.on) netSend(netKey('sp' + P.i), { yes }); }
-      if (yes) { P.uses.table--; sp = true; lines.push(`Sòng phẳng (${sideLabel(P.i)} ngồi bàn): hoà, không ai mất tim.`); if (!AUTO) playEye('leon'); }
-    }
-  }
   const fearBefore = [ua.fear, ud.fear];
   if (res === 1) lose(ud, A, ua.char, B.dead);
   else if (res === 2) lose(ua, B, ud.char, A.dead);
@@ -4398,7 +4478,7 @@ async function result(T, r) {
   else { if (A.dead) D.markDeath(G, Pa, ua, B, ud.char); if (B.dead) D.markDeath(G, Pd, ud, A, ua.char); }
   const nA = D.CHARS[ua.char].ten, nD = D.CHARS[ud.char].ten;
   const winTxt = res === 1 ? `${sideLabel(T.ai)} thắng lượt` : res === 2 ? `${sideLabel(T.di)} thắng lượt` : 'Hoà';
-  const how = (A.dead || B.dead) ? `${A.dead ? nA + ' chết' : ''}${A.dead && B.dead ? ', ' : ''}${B.dead ? nD + ' chết' : ''}` : (A.escaped || B.escaped) ? `${A.escaped ? nA : nD} Teleport thoát` : `sát thương ${A.dealt} – ${B.dealt}`;
+  const how = (A.dead || B.dead) ? `${A.dead ? nA + ' chết' : ''}${A.dead && B.dead ? ', ' : ''}${B.dead ? nD + ' chết' : ''}` : (A.escaped || B.escaped) ? `${A.escaped ? nA : nD} Teleport thoát` : `HP còn ${Math.round(100 * Math.max(0, A.hp) / A.maxHp)}% – ${Math.round(100 * Math.max(0, B.hp) / B.maxHp)}%`;
   G.log.push({ turn: G.turn, text: `Lượt ${G.turn + 1}: ${sideLabel(T.ai)} gửi ${nA} (Fear ${fearBefore[0]}) đánh ${nD} (Fear ${fearBefore[1]}) ở ${D.SCENES.find(s => s.id === T.att.sid).ten}. ${winTxt} (${how}).`, a: T.ai });
   if (AUTO) return;
   const iWon = (res === 1 && T.ai === ME) || (res === 2 && T.di === ME);
