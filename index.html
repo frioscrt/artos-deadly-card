@@ -1503,6 +1503,32 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .bt.chat .sl.buff span{font-size:9.5px}
 .bt.chat .bt-mid .say{font-size:12px;padding:4px 8px}
 .bt.chat .bt-mid .btn:not(.main){margin-top:3px;padding:3px 10px}
+/* 0.16: màn trận: thanh ROUND thu nhỏ; hàng thẻ chức năng + khe kéo vào để bật (Clair 12/12) */
+.bt .rnd,.bt.chat .rnd{width:auto;aspect-ratio:auto;background:none;flex-direction:row;gap:8px;margin:2px auto 0;padding:0;min-height:0}
+.bt .rnd b,.bt.chat .rnd b{font-size:10.5px;letter-spacing:.22em;color:#AEB9CB}
+.bt .rnd .dots,.bt.chat .rnd .dots{gap:4px}.bt .rnd .dots i,.bt.chat .rnd .dots i{width:6px;height:6px}
+.bt-fn{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.bt-fn .fn-t{flex:0 0 100%;text-align:center;font-family:"Cormorant SC",Georgia,serif;font-size:10px;letter-spacing:.2em;color:#8C97AB}
+.fn-row{display:flex;gap:6px}
+.fnc{--wc:clamp(46px,calc(var(--cw) * .5),78px);width:var(--wc);height:calc(var(--wc) * 1.458);padding:0;border:0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 0 6px rgba(79,134,217,.55));animation:stGlow 2.2s ease-in-out infinite}
+.fnc .fc{display:block;width:100%;height:100%;background-size:100% 100%}
+.fnc .fc>b{font-size:calc(var(--wc) * .15)}
+.fn-khe{position:relative;width:clamp(46px,calc(var(--cw) * .5),78px);aspect-ratio:1/1.458;display:flex;align-items:center;justify-content:center;border:1.5px dashed #FF6C80;background:rgba(5,8,16,.7);box-shadow:inset 0 0 14px rgba(0,0,0,.9);animation:kheOn 1.3s ease-in-out infinite}
+.fn-khe span{font-family:"Cormorant SC",Georgia,serif;font-weight:600;font-size:8px;line-height:1.25;letter-spacing:.08em;color:#FFC2CA;text-align:center}
+.fn-khe.hov{background:rgba(255,90,110,.25);border-style:solid}
+.fn-khe.in{border-color:#fff;box-shadow:0 0 24px #FF5A6E}
+.bt-fn .fn-no{flex:0 0 auto;width:auto;font-size:12px;padding:5px 12px;margin:0;border:1px solid #6E7C98;background:rgba(5,7,12,.85)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+.bt>.bt-fn{grid-column:1;grid-row:3/7;align-self:center;justify-self:center;flex-direction:column;max-width:300px;margin:0}
+.bt>.bt-fn .fn-row{flex-wrap:wrap;justify-content:center}
+.fnc,.fn-khe{--wc:clamp(60px,6.5vw,96px);width:var(--wc)}
+}
+.bt.chat .bt-fn .fn-t{display:none}
+.bt.chat .bt-fn{margin:0;gap:8px}
+.bt.chat .res{min-height:32px}
+.bt.chat .fnc,.bt.chat .fn-khe{--wc:40px;width:40px}
+.bt.chat .fn-khe span{font-size:6.5px}
+.bt-f.top .sl.buff.opp{order:-1}
 </style>
 </head>
 <body>
@@ -2150,7 +2176,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.15';
+const GAME_VERSION = '0.16';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3901,6 +3927,7 @@ function battleView(T, st, o) {
   const origMe = hi === T.ai ? T.uA : T.uD, origOpp = hi === T.ai ? T.uD : T.uA;
   const me = G.sides[ME], sc = st.scene, ph = st.phase;
   const buff = buffOf(mine, st);
+  const buffT = buffOf(theirs, st); // 0.16: ô Buff của đối thủ, bên trái hàng trên (Clair 12/12)
   const stanceBtns = ['Attack', 'Guard', 'Dodge'].map((n, i) => {
     const dis = o.ctl !== 'stance' || i === mine.lastS;
     const sub = i === mine.lastS ? 'vừa dùng' : i === 0 ? 'phá Guard' : i === 1 ? 'bắt Dodge' : ((D.effSpd(mine, theirs, st) >= D.effSpd(theirs, mine, st) ? 'né + chém trả' : 'chậm hơn, né sượt'));
@@ -3911,16 +3938,18 @@ function battleView(T, st, o) {
     <div class="bt-bg" style="${sceneBg(sc.id)}"></div>
     <div class="bt-hd"><span class="bt-t"></span><div class="bt-i"><span>${esc(sc.ten)} ${tagIcons(D.tagsAt(st))}</span><button data-hist aria-label="Diễn biến">☰</button></div></div>
     ${hpBar(theirs, o.hpShow ? o.hpShow[theirs === st.A ? 0 : 1] : null)}
-    <div class="bt-f top">${slotsHtml(origOpp, theirs, null, 'opp')}${fighterCard(theirs, st, false, origOpp.lives)}</div>
+    <div class="bt-f top">${buffT ? `<div class="sl buff opp"><small>Terrain Buff</small><i></i>${buffT.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${slotsHtml(origOpp, theirs, null, 'opp')}${fighterCard(theirs, st, false, origOpp.lives)}</div>
     <div class="bt-mid"><div class="rnd"><b>ROUND ${ph} / ${D.MAX_PHASE}</b><div class="dots">${Array.from({ length: D.MAX_PHASE }, (_, k) => k + 1).map(i => `<i class="${i === ph ? 'on' : i < ph ? 'past' : ''}"></i>`).join('')}</div></div><div class="res">${o.mid || '<i class="res-ph">RESULT</i>'}</div></div>
     ${hpBar(mine, o.hpShow ? o.hpShow[mine === st.A ? 0 : 1] : null)}
-    <div class="bt-f bot">${buff ? `<div class="sl buff"><small>Terrain Buff</small><i></i>${buff.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${fighterCard(mine, st, true, origMe.lives)}${slotsHtml(origMe, mine, o.ctl === 'act' ? o.can : null, 'me')}</div>
+    <div class="bt-f bot">${buff ? `<div class="sl buff"><small>Terrain Buff</small><i></i>${buff.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${fighterCard(mine, st, true, origMe.lives)}${slotsHtml(origMe, mine, null, 'me')}</div>
+    ${o.ctl === 'act' && o.can ? `<div class="bt-fn"><small class="fn-t">THẺ CHỨC NĂNG</small><div class="fn-row">${o.can.map(f => `<button class="fnc" data-fu="${f}">${faceInner('f:' + f)}</button>`).join('')}</div><div class="fn-khe" data-fkhe><span>KÉO THẺ<br>VÀO ĐÂY<br>ĐỂ DÙNG</span></div><button class="btn fn-no" data-nofn>Không bật</button></div>` : ''}
     <div class="bt-ctl" style="--c:${MAU[me.table]}"><button class="eye" data-bskill><i class="ske-e2">${eyeMotif(me.table)}</i><span>SKILL</span></button>${ctlBtns}</div>
   </div>`;
   $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}`);
   $app.querySelectorAll('[data-ci]').forEach(el => el.onclick = () => cardInfo(el.dataset.ci));
   $app.querySelectorAll('[data-bi]').forEach(el => el.onclick = () => infoChar(el.dataset.bi));
   $app.querySelectorAll('[data-fn]').forEach(el => el.onclick = () => o.onFn && o.onFn(el.dataset.fn));
+  bindFnDrag(o);
   $app.querySelectorAll('[data-s]').forEach(el => el.onclick = () => o.onStance && o.onStance(+el.dataset.s));
   $app.querySelector('[data-bskill]').onclick = () => {
     if (o.onSkill) { o.onSkill(); return; }
@@ -3932,13 +3961,35 @@ function battleView(T, st, o) {
   const nb = $app.querySelector('[data-nofn]'); if (nb && o.onFn) nb.onclick = () => o.onFn(null);
   fitBoard();
 }
+// 0.16: kéo thẻ chức năng vào khe để bật (Clair 12/12: thay cho chạm ô sáng). Chạm thẻ để đọc, trong tấm đọc có nút bật.
+function bindFnDrag(o) {
+  const khe = $app.querySelector('[data-fkhe]'); if (!khe || !o.onFn) return;
+  let done = false;
+  const use = f => { if (done) return; done = true; o.onFn(f); };
+  $app.querySelectorAll('[data-fu]').forEach(el => {
+    const f = el.dataset.fu; let g = null;
+    el.onclick = () => { if (el._drag) return; cardInfo('f:' + f, { label: 'Bật thẻ này', ok: true, run: () => use(f) }); };
+    dragKit(el, {
+      start: () => { g = dragGhost(el, 0.5); khe.classList.add('dz'); },
+      move: (s, x, y) => { ghostTo(g, x, y); const r = khe.getBoundingClientRect(), pad = 24; khe.classList.toggle('hov', x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad); },
+      end: (s, x, y) => {
+        const inK = khe.classList.contains('hov') && !isNaN(x); khe.classList.remove('dz', 'hov');
+        if (!inK) { ghostOff(g); return; }
+        const r = khe.getBoundingClientRect(); g.w.style.transition = 'transform .25s ease';
+        g.w.style.transform = `translate(${r.left + r.width / 2 - g.ox}px,${r.top + r.height / 2 - g.w.offsetHeight / 2}px) scale(${r.width / g.w.offsetWidth})`;
+        khe.classList.add('in'); sfx('clang');
+        setTimeout(() => { ghostOff(g); use(f); }, 330);
+      },
+    });
+  });
+}
 function humanActivate(T, st, hi, me, o, ph, rows, notes) {
   const isDef = hi === T.di;
   const can = me.fns.filter(f => D.canActivate(f, me, isDef));
   if (!can.length) return Promise.resolve(null);
   return choose(done => {
     battleView(T, st, { ctl: 'act', can, rows, notes, onFn: f => done(f),
-      mid: `<div class="say"><b>Pha ${ph}</b>: bật 1 thẻ chức năng? Chạm ô đang sáng.</div><button class="btn" data-nofn>Không bật</button>` });
+      mid: `<div class="say"><b>Pha ${ph}</b>: kéo thẻ chức năng vào khe để bật.</div>` });
   });
 }
 function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
