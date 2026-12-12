@@ -1541,6 +1541,27 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .dr-row .dr-c:nth-last-child(3).out-pile,.dr-row .dr-c:nth-child(2):nth-last-child(2).out-pile,.dr-row .dr-c:nth-child(3):last-child.out-pile{transform:translateX(var(--x,0)) rotate(calc((var(--i) - 1) * 3deg))}
 .dr-row .dr-c:nth-last-child(3) .dcf p,.dr-row .dr-c:nth-child(2):nth-last-child(2) .dcf p,.dr-row .dr-c:nth-child(3):last-child .dcf p{left:-4%;right:-4%;font-size:clamp(10.5px,3vw,13px);line-height:1.3}
 .dr-row .dr-c:nth-last-child(3) .dcf small,.dr-row .dr-c:nth-child(2):nth-last-child(2) .dcf small,.dr-row .dr-c:nth-child(3):last-child .dcf small{left:-4%;right:-4%;font-size:10px;letter-spacing:.06em}
+/* 0.22: lượt thủ có thêm chữ + nút VÀO TRẬN làm card co nhỏ (Clair 12/12). Laptop: nút sang mép phải giữa bàn; màn thấp: dồn chữ trước khi co card */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+.tbl>.mid:has(>.btn.main){padding-left:calc(min(17vw,230px) + 2.5vw);padding-right:calc(min(17vw,230px) + 2.5vw)}
+.tbl>.mid>.btn.main{position:absolute;left:1vw;top:50%;transform:translateY(-50%);width:min(17vw,230px);margin:0;font-size:15px;z-index:2}
+}
+.tbl.gon .mid .steps{display:none}
+.tbl.gon .mid .hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 auto}
+.tbl.gon2 .mid .hint{-webkit-line-clamp:1}
+.tbl.gon2 .mid .btn.main{width:min(46%,170px);font-size:13px}
+.tbl.gon .mid .btn.main{width:min(56%,210px);font-size:15px;margin-top:3px}
+.tbl.gon .phs{margin-bottom:0}
+.ac-w{position:absolute;right:5%;bottom:5%;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#141c2c,#05070c 70%);border:1.5px solid var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:3;color:#E8ECF2;animation:acWIn .35s cubic-bezier(.3,1.6,.5,1)}
+.ac-w img{width:118%;height:118%;object-fit:contain}.ac-w svg{width:62%;height:62%}
+@keyframes acWIn{from{transform:scale(.3);opacity:0}}
+.t8-phe{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0 2px}
+.t8-pf{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 10px;border:1px solid #4A5878;background:rgba(5,8,16,.8);color:#C9D2DF;font:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer;border-radius:2px}
+.t8-pf small{font-size:10px;color:#8FA0BC}
+.t8-pf.on{border-color:#9CCBF2;color:#fff;box-shadow:0 0 10px rgba(156,203,242,.45)}.t8-pf.on small{color:#9CCBF2}
+.t8-phe-t{margin:4px auto 8px;max-width:560px;text-align:center;font-size:12.5px;line-height:1.35;color:#C9D2DF}
+.t8-phe-t.muted{color:#7D889C}
+.t8-pt{display:block;margin-top:2px;font-size:10.5px;letter-spacing:.06em;color:#9CCBF2;opacity:.85}
 </style>
 </head>
 <body>
@@ -2233,7 +2254,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.21';
+const GAME_VERSION = '0.22';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2689,7 +2710,6 @@ async function playEye(k) {
 }
 
 // ---------- hiệu ứng chiêu (kho SVG của trang đọc, Clair 10/12: bớt chữ, hiện hiệu ứng cho người chơi thấy chuyện gì vừa xảy ra) ----------
-const SIG_FX = { xich: 'leon-eye2-chains', o: 'riina-parasol', drone: 'lens-tether', micro: 'mic-form-encore', quat: 'wind' };
 const FN_FX = { smoke: 'smoke', protect: 'protect', guard: 'dome', teleport: 'teleport', remedy: 'remedy', lastbreath: 'heal', adrenaline: 'heat',
   quickstep: 'rush', counter: 'guardbreak', steady: 'soothe', flare: 'flare', blackout: 'lampout', decoy: 'blink',
   feint: 'blink', bandage: 'remedy', whetstone: 'heat', disarm: 'guardbreak', lucky: 'flare', caltrops: 'rush' };
@@ -2702,15 +2722,22 @@ function skillBanner(who, name, col, mine) {
   d.innerHTML = `${who ? `<small>${esc(who)}</small>` : ''}<b>${esc(name)}</b>`;
   document.body.appendChild(d); setTimeout(() => d.remove(), 1900);
 }
-// chạy lần lượt, mỗi hiệu ứng ~1,7 giây; trả về lời hứa xong để trận chờ
+// 0.22 (Clair 12/12: SVG nhiều thừa, lag): thẻ chức năng, sự kiện trong pha chỉ còn băng tên ngắn + tiếng, không vẽ hiệu ứng SVG
 function playFx(kind, banner) {
-  if (AUTO || !kind) return Promise.resolve();
+  if (AUTO || !banner) return Promise.resolve();
   fxBusy = fxBusy.then(async () => {
-    try { await loadFx(); } catch (e) {}
+    skillBanner(...banner); sfx('fn');
+    await new Promise(r => setTimeout(r, 1000));
+  });
+  return fxBusy;
+}
+// dải mắt khi nhân vật dùng skill (thứ hiệu ứng SVG duy nhất còn giữ), xếp hàng để trận chờ xong mới đi tiếp
+function eyeFx(k, banner) {
+  if (AUTO) return Promise.resolve();
+  fxBusy = fxBusy.then(async () => {
     if (banner) skillBanner(...banner);
-    if (window.a07fx) { dimFor(1900); window.a07fx(kind, { ten: false, quiet: !AM.sfx }); }
-    else sfx('fn');
-    await new Promise(r => setTimeout(r, 1750));
+    await playEye(k);
+    await new Promise(r => setTimeout(r, EYE[k] ? 2700 : 1600));
   });
   return fxBusy;
 }
@@ -2728,8 +2755,8 @@ function hiddenFx() {
 // hiệu ứng mở trận: chiêu luôn bật của hai quái (vũ khí riêng của Manifest, The Shadow của Gerald khi cảnh Sáng)
 function introFx(s, st, mine) {
   const c = D.CHARS[s.char];
-  if (c.sig && s.w === c.sig) return playFx(SIG_FX[c.sig], [c.ten, c.san[0], MAU[s.char], mine]);
-  if (D.shadowOn(s, st)) return playFx('bong-eye2-split', [c.ten, c.san[0], MAU[s.char], mine]);
+  if (s.sig) return eyeFx(s.char, [c.ten, c.san[0], MAU[s.char], mine]);
+  if (D.shadowOn(s, st)) return eyeFx(s.char, [c.ten, c.san[0], MAU[s.char], mine]);
   return Promise.resolve();
 }
 
@@ -2748,7 +2775,7 @@ function artCard(k, o = {}) {
   const num = (v, base) => v == null || v === base ? `<b>${base}</b>` : `<b class="${v > base ? 'up' : 'dn'}">${v}</b>`;
   return `<div class="ac ${o.side || ''} ${o.cls || ''}" style="--c:${MAU[k]}" ${o.attr || ''}>
     <div class="ac-top"><span class="ac-st">${ban ? '<i>ngồi bàn</i>' : starsHtml(c.cost)}</span></div>
-    <div class="ac-art"><img src="anh/card-${k}.webp" alt="${c.ten}" draggable="false"><img class="ac-mat" src="anh/card-${k}-mat.webp" alt="" draggable="false" style="--ed:${(Object.keys(D.CHARS).indexOf(k) * 1.7).toFixed(1)}s"><i class="ac-sh"></i>${o.unit && o.mine ? crackSvg(o.unit.fear) : ''}<span class="ac-nm">${c.ten}</span></div>
+    <div class="ac-art"><img src="anh/card-${k}.webp" alt="${c.ten}" draggable="false"><img class="ac-mat" src="anh/card-${k}-mat.webp" alt="" draggable="false" style="--ed:${(Object.keys(D.CHARS).indexOf(k) * 1.7).toFixed(1)}s"><i class="ac-sh"></i>${o.wpn ? `<i class="ac-w" title="${esc(D.WEAPONS[o.wpn].ten)}">${cardIco('w:' + o.wpn)}</i>` : ''}${o.unit && o.mine ? crackSvg(o.unit.fear) : ''}<span class="ac-nm">${c.ten}</span></div>
     ${ban ? `<div class="ac-bot ban">${esc(c.ban[0])}</div>` : `<div class="ac-bot"><span>ATK ${num(o.atk, c.atk)}</span><i></i><span>SPD ${num(o.spd, c.spd)}</span></div><div class="ac-def"><small>DEF</small>${num(o.def, c.def)}</div>`}
     <i class="ac-fr"></i>
   </div>`;
@@ -2762,11 +2789,17 @@ function eqChips(eq, rmIdx, showEmpty, hideHid) { // hideHid: lá của bên kia
   if (showEmpty) for (let i = eq.fns.length; i < 3; i++) h += `<span class="eqm empty"></span>`;
   return h;
 }
+// 0.22 (Clair 12/12): vừa gắn vũ khí là card hiện ngay vũ khí + ATK/SPD đã cộng, không đợi vào trận
+function wpnStats(p, i, eq) {
+  if (!eq || !eq.w) return {};
+  try { const s = D.mkSide(D.unitFor(G, p.i, i, eq), { char: null }, { id: '' }); return { wpn: eq.w, atk: Math.round(s.atk0 * (1 + (p.units[i].char === 'vesper' && s.sig ? 0.2 : 0))), spd: s.spd0 }; }
+  catch (e) { return { wpn: eq.w }; }
+}
 function unitHtml(p, i, o = {}) {
   const u = p.units[i], mine = p.i === ME;
   const fearTxt = mine ? (u.fear ? 'Fear ' + u.fear : '') : 'Fear ?';
   return `<div class="un ${u.alive ? '' : 'dead'} ${o.cls || ''}" data-u="${p.i}:${i}">
-    ${artCard(u.char, { unit: u, mine, side: mine ? 'me' : 'opp' })}
+    ${artCard(u.char, Object.assign({ unit: u, mine, side: mine ? 'me' : 'opp' }, wpnStats(p, i, o.eq)))}
     <div class="hearts">${heartsHtml(u.lives)}<small>${fearTxt}</small></div>
     ${o.eq !== undefined ? `<div class="eqr">${eqChips(o.eq, o.rm ? i : null, o.empty, !mine)}</div>` : ''}
   </div>`;
@@ -2817,7 +2850,7 @@ function fitBoard() {
   const t = $app.querySelector('.tbl, .bt'); if (!t) return;
   const zs = t.matches('.bt') ? [t] : [...t.querySelectorAll('.zone')]; zs.forEach(z => z.style.removeProperty('--cw'));
   const de = document.documentElement, over = () => de.scrollHeight - window.innerHeight;
-  t.classList.remove('chat');
+  t.classList.remove('chat', 'gon', 'gon2');
   let o = over();
   // thiếu nhiều chỗ (card sẽ bé hơn ~3/4) thì bật bố cục gọn trước
   const ac = t.querySelector('.zone.me .ac, .bt-f.bot .ac');
@@ -2826,10 +2859,21 @@ function fitBoard() {
   // tìm cỡ card lớn nhất mà vẫn vừa (chia đôi), co đều mọi hàng quái
   const w0 = zs.map(z => { const c = z.querySelector('.ac'); return c ? c.offsetWidth : 0; });
   const set = k => zs.forEach((z, j) => { if (w0[j]) z.style.setProperty('--cw', Math.max(56, Math.floor(w0[j] * k)) + 'px'); });
-  let lo = 0.3, hi = 1;
-  set(lo); if (over() > 0) return;
-  for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; set(m); if (over() > 0) hi = m; else lo = m; }
-  set(lo);
+  const fit = () => {
+    let lo = 0.3, hi = 1;
+    set(lo); if (over() > 0) return lo;
+    for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; set(m); if (over() > 0) hi = m; else lo = m; }
+    set(lo); return lo;
+  };
+  fit();
+  // 0.22 (Clair 12/12: lượt thủ card bé không đọc được chỉ số): card sắp quá nhỏ thì dồn chữ hướng dẫn, thu nút trước
+  const meW = () => { const c = t.querySelector('.zone.me .ac'); return c ? c.offsetWidth : 999; };
+  const READ = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches ? 104 : 88;
+  for (const cls of ['gon', 'gon2']) {
+    if (!t.matches('.tbl') || meW() >= READ) break;
+    zs.forEach(z => z.style.removeProperty('--cw')); t.classList.add(cls);
+    if (over() > 0) fit();
+  }
 }
 addEventListener('resize', fitBoard);
 if (window.visualViewport) visualViewport.addEventListener('resize', fitBoard);
@@ -3102,8 +3146,14 @@ function teamFxHtml(team) {
   for (const id of fx.links) { const L = D.LINKS.find(x => x.id === id); out.push(`${esc(L.ten)}: ${esc(L.mo)}`); }
   return out.length ? `<div class="t8-fx">${out.map(t => `<span>${t}</span>`).join('')}</div>` : '';
 }
+// 0.22 (Clair 12/12): lọc theo phe ở màn chọn đội, người mới biết phe nào cho buff gì
+function pheBuffTxt(ph) {
+  const P = D.PHE[ph]; if (!P || !P.stat) return '';
+  const k = P.stat === 'spd' ? 0.5 : 1;
+  return `${D.pctTxt(0.1 * k)} ${D.STAT_TEN[P.stat]} (3 người ${D.pctTxt(0.2 * k)})`;
+}
 async function pickTeam() {
-  let fighters = [], table = null;
+  let fighters = [], table = null, pheF = null;
   if (AUTO) { const t = D.aiTeam(); fighters = t.team; table = t.table; return beginGame(fighters, table); }
   const keys = D.roster();
   const render = () => {
@@ -3111,14 +3161,19 @@ async function pickTeam() {
     const step = fighters.length < 2 ? 1 : 2;
     $app.innerHTML = `<div class="t8 t8-pick">${t8Head('CHỌN ĐỘI', `${cost / 2} / 8 ★`, step)}
     <p class="t8-tip">${step === 1 ? 'Chọn <b>2 người ra trận</b>, tổng không quá 8 sao.' : 'Chọn <b>1 người ngồi ghế A</b>: không đánh, cho cậu một Skill.'} <span>Giữ lá để đọc.</span></p>
-    <div class="pick-grid">${keys.map(k => {
+    ${(() => { const phs = Object.keys(D.PHE).filter(ph => D.PHE[ph].stat && keys.some(k => D.CHARS[k].phe === ph));
+      const chip = (ph, lbl, sub) => `<button class="t8-pf ${pheF === ph ? 'on' : ''}" data-pf="${ph || ''}"><b>${esc(lbl)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+      const P = pheF && D.PHE[pheF], inTeam = pheF ? fighters.concat(table ? [table] : []).filter(k => D.CHARS[k].phe === pheF).length : 0;
+      return `<div class="t8-phe">${chip(null, 'Tất cả', '')}${phs.map(ph => chip(ph, D.PHE[ph].ten, '+' + D.STAT_TEN[D.PHE[ph].stat])).join('')}</div>
+      ${P ? `<p class="t8-phe-t"><b>${esc(P.ten)}</b>: đội có 2 người cùng phe (tính cả ghế A) thì quái thuộc phe được ${esc(pheBuffTxt(pheF))}.${inTeam ? ` Đội cậu đang có ${inTeam}.` : ''}</p>` : '<p class="t8-phe-t muted">Chạm một phe để xem phe đó buff gì và ai thuộc phe.</p>'}`; })()}
+    <div class="pick-grid">${keys.filter(k => !pheF || D.CHARS[k].phe === pheF || fighters.includes(k) || table === k).map(k => {
       const c = D.CHARS[k], isF = fighters.includes(k), isT = table === k;
       const over = step === 1 && !isF && cost + c.cost > D.BUDGET;
       const off = (step === 1 && over) || (step === 2 && isF);
       const ban = step === 2 && !isF;
       return `<div class="it ${off ? 'off' : ''} ${isF ? 'is-f' : ''} ${isT ? 'is-t' : ''}" data-k="${k}">${artCard(k, { face: ban ? 'ban' : 'san', side: isT ? 'me' : isF ? '' : '', cls: (isF ? 'sel' : '') + (isT ? ' sel2' : '') })}
         ${isF ? '<em class="t8-tag r">CHIẾN ĐẤU</em>' : isT ? '<em class="t8-tag b">GHẾ A</em>' : ''}
-        <div class="ab"><b>${esc(ban ? c.ban[0] : c.san[0])}</b> ${esc(ban ? c.ban[1] : c.san[1])}</div></div>`;
+        <div class="ab"><b>${esc(ban ? c.ban[0] : c.san[0])}</b> ${esc(ban ? c.ban[1] : c.san[1])}</div>${D.PHE[c.phe] ? `<span class="t8-pt">${esc(D.PHE[c.phe].ten)}${D.PHE[c.phe].stat ? ' · +' + D.STAT_TEN[D.PHE[c.phe].stat] : ''}</span>` : ''}</div>`;
     }).join('')}</div>
     <div style="height:150px"></div>
     <div class="foot t8-foot"><div>
@@ -3138,6 +3193,7 @@ async function pickTeam() {
         render();
       };
     });
+    $app.querySelectorAll('[data-pf]').forEach(el => el.onclick = () => { pheF = el.dataset.pf || null; render(); });
     const b = $app.querySelector('[data-back]'); if (b) b.onclick = () => { fighters = []; table = null; render(); };
     const g = $app.querySelector('[data-go]'); if (g) g.onclick = () => deckBuild(fighters, table);
   };
@@ -3568,7 +3624,7 @@ function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
           if (od.peek) consumePeek(T, o, G.sides[oi], od.peek);
           done({ stance: mine, oppStance: od.s });
         } });
-      const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { playFx('luke-eye2-sense', ['Luke', 'Anomaly Sense', MAU.luke, true]); doPeek('sense').then(render); };
+      const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { eyeFx('luke', ['Luke', 'Anomaly Sense', MAU.luke, true]); doPeek('sense').then(render); };
     };
     if (myPeek === 'linh') { playEye('luke'); doPeek('linh').then(() => { peekMsg = 'Linh cảm: ' + peekMsg; render(); }); }
     render();
@@ -3679,10 +3735,7 @@ function equipHand(p, eq, cur, render) {
     onTap: c => { if (addCard(p, eq, cur, c)) { render(); sigFx(p, cur, c); } },
   };
 }
-function sigFx(p, cur, c) {
-  const ch = D.CHARS[p.units[cur].char];
-  if (c[0] === 'w' && ch.sig && c.slice(2) === ch.sig) playFx(SIG_FX[ch.sig], [ch.ten, ch.san[0], MAU[p.units[cur].char], true]);
-}
+function sigFx() {} // 0.22: bỏ hiệu ứng lúc gắn vũ khí riêng; card hiện vũ khí ngay
 function removeCard(eq, key) { const [i, c] = key.split('|'); const q = eq[i]; if (!q) return; if (c[0] === 'w') q.w = null; else q.fns.splice(q.fns.indexOf(c.slice(2)), 1); }
 function sigNote(p, eq, cur) {
   if (cur == null) return '';
@@ -4013,7 +4066,7 @@ async function reveal(T) {
     if (Pd.ctrl === 'human') { yes = await confirmSheet('Liên kết', `${G.sides[T.ai].name} nhắm ${D.CHARS[Pd.units[T.tgt].char].ten}. Đưa ${D.CHARS[Pd.units[swapI].char].ten} ra chịu đòn thay? (còn ${Pd.uses.table} lần)`, 'Đổi người', 'Thôi'); if (NET.on) netSend(netKey('lienket'), { yes }); }
     else if (Pd.ctrl === 'remote') yes = (await netWait(netKey('lienket'), 'quyết Liên kết')).yes;
     else { const a = Pa.units[T.att.att]; const [w1] = D.pWin(a, Pd.units[T.tgt], T.att.sid, G.turn, false, true), [w2] = D.pWin(a, Pd.units[swapI], T.att.sid, G.turn, false, true); yes = w2 + 0.05 < w1; }
-    if (yes) { T.tgt = swapI; T.noelSwap = true; Pd.uses.table--; }
+    if (yes) { T.tgt = swapI; T.noelSwap = true; Pd.uses.table--; await eyeFx('noel', ['Noel · Liên kết', D.CHARS[Pd.units[swapI].char].ten + ' ra chịu đòn thay', MAU.noel, Pd.ctrl === 'human']); }
   }
   const a = Pa.units[T.att.att], d = Pd.units[T.tgt];
   const attEq = T.att.equip[T.att.att] || { w: null, fns: [] }, defEq = T.def.equip[T.tgt] || { w: null, fns: [] };
@@ -4065,7 +4118,7 @@ async function battle(T) {
       let f;
       if (P.ctrl === 'remote') f = (await netWait(netKey('unlock' + i), 'chọn lá để Unlock')).f;
       else { f = P.ctrl === 'human' && !AUTO ? await pickFnSheet('Unlock', 'Gỡ 1 lá chức năng của đối thủ, lá đó vô hiệu trận này.', o.fns.slice(), null, true) : D.stripBest(o.fns); if (NET.on) netSend(netKey('unlock' + i), { f }); }
-      D.stripFn(o, f); notes.push(`Unlock: ${D.CHARS[me.char].ten} gỡ ${D.FN[f][0]}.`); await playFx('clevia-eye2-unlock', ['Clevia · Unlock', 'gỡ ' + D.FN[f][0], MAU.clevia, P.ctrl === 'human']);
+      D.stripFn(o, f); notes.push(`Unlock: ${D.CHARS[me.char].ten} gỡ ${D.FN[f][0]}.`); await eyeFx('clevia', ['Clevia · Unlock', 'gỡ ' + fnSeen(f, 1 - i), MAU.clevia, P.ctrl === 'human']);
     }
     if (P.table === 'clevia' && P.uses.table > 0 && o.fns.length) {
       if (P.ctrl === 'human' && !AUTO) { battleView(T, st, { mid: `<div class="say">Gỡ (Clevia ngồi bàn): huỷ 1 lá chức năng đối thủ vừa lật?</div>`, ctl: 'none', notes, rows: [] }); }
@@ -4079,7 +4132,7 @@ async function battle(T) {
       let yes;
       if (P.ctrl === 'remote') yes = (await netWait(netKey('mua' + i), 'quyết Mưa tên')).yes;
       else { yes = P.ctrl === 'human' && !AUTO ? await confirmSheet('Mưa tên', `Dùng Mưa tên (còn ${P.uses.table})? ${D.CHARS[o.char].ten} mất 10% máu ngay đầu trận.`, 'Bắn', 'Để dành') : true; if (NET.on) netSend(netKey('mua' + i), { yes }); }
-      if (yes) { const n = D.arrowRain(o); P.uses.table--; notes.push(`Mưa tên (${sideLabel(i)} ngồi bàn): ${D.CHARS[o.char].ten} mất ${n} máu.`); }
+      if (yes) { const n = D.arrowRain(o); P.uses.table--; notes.push(`Mưa tên (${sideLabel(i)} ngồi bàn): ${D.CHARS[o.char].ten} mất ${n} máu.`); await eyeFx('noah', ['Noah · Mưa tên', D.CHARS[o.char].ten + ' mất ' + n + ' máu', MAU.noah, P.ctrl === 'human']); }
     }
   }
   T.vesperUsed = {};
@@ -4300,7 +4353,7 @@ function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
           if (oppPeek) consumePeek(T, o, G.sides[oi], oppPeek);
           done({ stance: mine, oppStance: os });
         } });
-      const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { doPeek('sense'); playFx('luke-eye2-sense', ['Luke', 'Anomaly Sense', MAU.luke, true]).then(render); };
+      const sb = $app.querySelector('[data-sense]'); if (sb) sb.onclick = () => { doPeek('sense'); eyeFx('luke', ['Luke', 'Anomaly Sense', MAU.luke, true]).then(render); };
     };
     render();
   });
