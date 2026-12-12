@@ -2176,7 +2176,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.17';
+const GAME_VERSION = '0.18';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2305,6 +2305,7 @@ function fadeTo(a, v, ms, done) {
 function amUnlock() {
   if (unlocked) return; unlocked = true;
   try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  if (!AUTO) try { sfxInit(); } catch (e) {}
   if (bgmWant) { const w = bgmWant; bgmWant = null; nhac(Object.keys(NHAC).find(k => NHAC[k] === w)); }
 }
 document.addEventListener('pointerdown', amUnlock, { once: false, capture: true });
@@ -2320,36 +2321,76 @@ document.addEventListener('pointerdown', e => {
   el.appendChild(d); setTimeout(() => { d.remove(); el.classList.remove('prs'); }, 450);
 }, true);
 function setNhac(on) { AM.nhac = on; saveAm(); if (!on && bgm) { bgm.pause(); bgm = null; } else if (on) { const w = bgmWant; bgmWant = null; nhac(Object.keys(NHAC).find(k => NHAC[k] === w)); } }
-function noiseBuf(sec) {
-  const b = actx.createBuffer(1, actx.sampleRate * sec, actx.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  return b;
+// ---------- tiếng đánh 0.18: tiếng thu thật (SFX Kit của Wyzowl, CC0), chồng lớp kiểu Yugioh ----------
+// Clair 12/12: bỏ tiếng tự tổng hợp ("trong" quá). File ở am/<tên>.mp3, bộ chọn + trang nghe thử ở sim/sfx-nguon/.
+const SFX_FILES = ['impact-light-hard', 'foley-card-slide', 'foley-card-touch', 'swish-hard', 'impact-heavy-hard', 'impact-deep-hard', 'impact-medium-hard',
+  'appear-flip-quick', 'reverse-whoosh-short-strong', 'cinematic-metal-big', 'bass-808-short', 'whoosh-fast-hard', 'zip-out-hard', 'whoosh-medium-medium',
+  'cinematic-drum-big', 'appear-burst', 'riser-1s-strong', 'mechanical-lock-heavy', 'boom-hit-medium', 'bass-rumble-short', 'cinematic-slam-big',
+  'mechanical-ratchet-heavy', 'sting-bold-long', 'boom-drop-medium', 'faller-2s-soft', 'shimmer-short-soft'];
+const SBUF = {};
+let sBus = null, sRev = null, sLoad = null;
+function sfxInit() {
+  if (sBus || !actx) return;
+  const comp = actx.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.knee.value = 6; comp.ratio.value = 4; comp.attack.value = .003; comp.release.value = .2;
+  const sat = actx.createWaveShaper(), cv = new Float32Array(2048);
+  for (let i = 0; i < 2048; i++) { const x = i / 1024 - 1; cv[i] = Math.tanh(1.2 * x) / Math.tanh(1.2); }
+  sat.curve = cv;
+  const master = actx.createGain(); master.gain.value = .8;
+  comp.connect(sat); sat.connect(master); master.connect(actx.destination);
+  // vang sảnh lớn tối màu (xung tự sinh 2,8 giây)
+  const len = Math.floor(actx.sampleRate * 2.8), ir = actx.createBuffer(2, len, actx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < len; i++) { const k = i / len; lp += (.4 - .32 * k) * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - k, 2.6); } }
+  const conv = actx.createConvolver(); conv.buffer = ir;
+  const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220;
+  const wet = actx.createGain(); wet.gain.value = .45;
+  conv.connect(hp); hp.connect(wet); wet.connect(comp);
+  sBus = comp; sRev = conv;
+  sLoad = Promise.all(SFX_FILES.map(k => fetch('am/' + k + '.mp3').then(r => r.ok ? r.arrayBuffer() : null)
+    .then(ab => ab && new Promise(res => actx.decodeAudioData(ab, b => { SBUF[k] = b; res(); }, () => res())))
+    .catch(() => {})));
 }
-// sfx(loại): hit, crit, whoosh, clang, flip, heal
+// một lớp: tên file, trễ (giây), âm lượng, tốc độ (dưới 1 là trầm hơn), lọc cắt cao (Hz), pan, lượng vang
+function sPlay(k, at = 0, vol = 1, rate = 1, lp = 0, pan = 0, rv = .25) {
+  const b = SBUF[k]; if (!b) return;
+  const s = actx.createBufferSource(); s.buffer = b; s.playbackRate.value = rate;
+  let n = s;
+  if (lp) { const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; n.connect(f); n = f; }
+  const g = actx.createGain(); g.gain.value = vol; n.connect(g); n = g;
+  if (pan && actx.createStereoPanner) { const p = actx.createStereoPanner(); p.pan.value = pan; n.connect(p); n = p; }
+  n.connect(sBus); if (rv) { const r = actx.createGain(); r.gain.value = rv; n.connect(r); r.connect(sRev); }
+  s.start(actx.currentTime + .01 + at);
+}
+const sWide = (k, at, vol, rate, lp, rv) => { sPlay(k, at, vol * .7, rate * .985, lp, -.55, rv); sPlay(k, at + .012, vol * .7, rate * 1.015, lp, .55, rv); };
+// mỗi lúc trong game một tiếng. "pre" là tiếng hút gió dồn lại, gọi trước cú nện khoảng 0,42 giây.
+const SFX = {
+  tap:     () => sPlay('impact-light-hard', 0, .3, .9, 0, 0, 0),
+  pick:    () => sPlay('foley-card-slide', 0, .6, .9, 0, 0, .1),
+  swish:   () => sPlay('whoosh-medium-medium', 0, .45, .95, 0, 0, .1),
+  drop:    () => { sPlay('swish-hard', 0, .45, .8); sPlay('foley-card-touch', .1, .9); sPlay('impact-heavy-hard', .1, .8, .72, 0, 0, .25); },
+  aim:     () => { sPlay('swish-hard', 0, .5, .85); sPlay('impact-medium-hard', .06, .8, .8, 0, 0, .15); },
+  flip:    () => sPlay('appear-flip-quick', 0, .7, .9, 0, 0, .1),
+  hit:     () => { sPlay('swish-hard', 0, .7, .9, 0, 0, .15); sPlay('impact-heavy-hard', .07, 1, .75, 0, 0, .3); sPlay('impact-deep-hard', .07, .5, .85, 2500, 0, .2); },
+  pre:     () => sPlay('reverse-whoosh-short-strong', 0, .45, .85, 6000, 0, 0),
+  crit:    () => { sPlay('impact-deep-hard', 0, 1, .72, 0, 0, .35); sPlay('impact-heavy-hard', 0, .8, .65, 0, 0, .2); sWide('cinematic-metal-big', .01, .5, .85, 5000, .35); sPlay('bass-808-short', 0, .5, .8, 0, 0, 0); },
+  guard:   () => { sPlay('impact-heavy-hard', 0, .9, .85, 0, 0, .2); sPlay('cinematic-metal-big', 0, 1, 1, 0, 0, .3); },
+  dodge:   () => { sPlay('whoosh-fast-hard', 0, .8, .9, 0, -.6, .15); sPlay('zip-out-hard', .12, .45, .75, 0, .6, .15); },
+  miss:    () => sPlay('whoosh-medium-medium', 0, .7, .85, 0, 0, .15),
+  clash:   () => { sPlay('cinematic-drum-big', 0, 1.2, .85, 0, 0, .25); sPlay('impact-heavy-hard', 0, .7, .65, 0, 0, .1); },
+  gbreak:  () => { sPlay('cinematic-metal-big', 0, .9, .75, 0, 0, .3); sPlay('impact-deep-hard', 0, .9, .75, 0, 0, .2); sPlay('appear-burst', 0, .35, .7, 3000, 0, .1); },
+  fn:      () => { sPlay('riser-1s-strong', 0, .45, .75, 3500, 0, .2); sPlay('mechanical-lock-heavy', .9, .8, .75, 0, 0, .1); sPlay('boom-hit-medium', .92, .9, .85, 0, 0, .3); },
+  terrain: () => sPlay('bass-rumble-short', 0, 1, 1, 0, 0, .1),
+  slot:    () => { sPlay('foley-card-slide', 0, .6); sPlay('cinematic-slam-big', .18, 1, .88, 0, 0, .25); },
+  roll:    () => sPlay('mechanical-ratchet-heavy', 0, .8, .85, 0, 0, .1),
+  win:     () => { sPlay('riser-1s-strong', 0, .4, .8, 4000, 0, .2); sPlay('cinematic-drum-big', 1.05, 1.2, .85, 0, 0, .3); sPlay('sting-bold-long', 1.05, .6, .85, 0, 0, .3); },
+  lose:    () => { sPlay('cinematic-metal-big', 0, .5, .55, 2500, 0, .3); sPlay('boom-drop-medium', 0, 1.1, .8, 0, 0, .2); sPlay('faller-2s-soft', .1, .6, .65, 2500, 0, .3); },
+  heal:    () => sPlay('shimmer-short-soft', 0, 1.2, .85, 0, 0, .4),
+};
 function sfx(kind) {
-  if (AUTO || !AM.sfx || !actx) return;
-  const t = actx.currentTime, out = actx.createGain(); out.gain.value = .55; out.connect(actx.destination);
-  const noise = (dur, f0, f1, q, vol, type = 'bandpass') => {
-    const s = actx.createBufferSource(); s.buffer = noiseBuf(dur);
-    const f = actx.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    const g = actx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + dur);
-  };
-  const tone = (fr, dur, vol, type = 'sine', fr1) => {
-    const o = actx.createOscillator(); o.type = type; o.frequency.setValueAtTime(fr, t); if (fr1) o.frequency.exponentialRampToValueAtTime(fr1, t + dur);
-    const g = actx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur);
-  };
-  if (kind === 'hit') { noise(.18, 3200, 500, .8, .9); tone(140, .22, .8, 'sine', 50); }
-  if (kind === 'crit') { noise(.25, 5000, 400, .7, 1); tone(110, .35, 1, 'sine', 40); tone(1760, .5, .18, 'triangle'); }
-  if (kind === 'whoosh') noise(.32, 400, 2600, 1.2, .5);
-  if (kind === 'clang') { tone(620, .5, .35, 'triangle'); tone(1390, .4, .2, 'sine'); noise(.06, 4000, 3000, 1, .4); }
-  if (kind === 'flip') noise(.05, 2500, 1800, 2, .35);
-  if (kind === 'tap') { tone(880, .07, .12, 'triangle', 1320); noise(.03, 3000, 2000, 2, .15); }
-  if (kind === 'roll') { for (let k = 0; k < 6; k++) { const s = actx.createBufferSource(); s.buffer = noiseBuf(.04); const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800 + Math.random() * 1600; f.Q.value = 3; const g = actx.createGain(); g.gain.setValueAtTime(.5, t + k * .07); g.gain.exponentialRampToValueAtTime(.001, t + k * .07 + .05); s.connect(f); f.connect(g); g.connect(out); s.start(t + k * .07); } }
-  if (kind === 'boom') { noise(.5, 1800, 200, .6, .7); tone(220, .6, .35, 'triangle', 110); tone(880, .7, .1, 'sine', 660); }
-  if (kind === 'swish') noise(.45, 300, 3600, 1.4, .45);
-  if (kind === 'heal') { tone(660, .4, .2, 'sine', 990); tone(990, .5, .12, 'sine', 1320); }
+  if (AUTO || !AM.sfx || !actx || !SFX[kind]) return;
+  sfxInit();
+  if (actx.state === 'suspended') actx.resume();
+  SFX[kind]();
 }
 
 // ---------- hoạt cảnh một pha ----------
@@ -2377,12 +2418,12 @@ async function animPhase(T, st, r, hpFinal) {
     const j = 1 - i, rl = r.rl[i], dmg = r.got[i], me = cardOf(i), tg = cardOf(j);
     if (r.s[i] === 0) {
       if (me) { me.classList.add(i === myIdx ? 'lng-up' : 'lng-dn'); setTimeout(() => me.classList.remove('lng-up', 'lng-dn'), 520); }
-      await sleep(230);
-      if (rl && rl.res === 0) { float(j, 'MISS', 'miss'); sfx('whoosh'); }
+      if (rl && rl.res === 2 && dmg > 0) { sfx('pre'); await sleep(430); } else await sleep(230);
+      if (rl && rl.res === 0) { float(j, 'MISS', 'miss'); sfx('miss'); }
       else if (dmg > 0) { slash(j); shake(j, rl && rl.res === 2); impact(j, rl && rl.res === 2); float(j, (rl && rl.res === 2 ? 'CRIT  ' : '') + '−' + dmg, rl && rl.res === 2 ? 'crit' : 'dmg'); sfx(rl && rl.res === 2 ? 'crit' : 'hit'); }
-      else if (r.s[j] === 2) { if (tg) { tg.classList.add('dge'); setTimeout(() => tg.classList.remove('dge'), 600); } float(j, 'NÉ', 'dodge'); sfx('whoosh'); }
-      else if (r.s[j] === 1) { if (tg) { tg.classList.add('gfl'); setTimeout(() => tg.classList.remove('gfl'), 600); } float(j, 'CHẶN', 'guard'); sfx('clang'); impact(j, false, 'g'); }
-      else { float(j, '0', 'dmg'); sfx('clang'); }
+      else if (r.s[j] === 2) { if (tg) { tg.classList.add('dge'); setTimeout(() => tg.classList.remove('dge'), 600); } float(j, 'NÉ', 'dodge'); sfx('dodge'); }
+      else if (r.s[j] === 1) { if (tg) { tg.classList.add('gfl'); setTimeout(() => tg.classList.remove('gfl'), 600); } float(j, 'CHẶN', 'guard'); sfx('guard'); impact(j, false, 'g'); }
+      else { float(j, '0', 'dmg'); sfx('guard'); }
       await sleep(620);
     } else if (dmg > 0) { // Guard trả đòn, Counter…
       slash(j); shake(j); impact(j, false); float(j, '−' + dmg, 'dmg'); sfx('hit'); await sleep(560);
@@ -2429,10 +2470,10 @@ function diceIntro() {
     const iv = setInterval(() => { tt.textContent = 1 + Math.floor(Math.random() * 20); tb.textContent = 1 + Math.floor(Math.random() * 20); }, 70);
     setTimeout(() => sfx('roll'), 500);
     await el.wait(1600); clearInterval(iv);
-    tt.textContent = theirs; tb.textContent = mine; dt.classList.add('land'); db.classList.add('land'); sfx('clang');
+    tt.textContent = theirs; tb.textContent = mine; dt.classList.add('land'); db.classList.add('land'); sfx('drop');
     await el.wait(650);
     (meFirst ? db : dt).classList.add('win'); (meFirst ? dt : db).classList.add('lose');
-    root.querySelector('.ban-big').classList.add('on'); sfx('boom');
+    root.querySelector('.ban-big').classList.add('on'); sfx('clash');
     await el.wait(2100);
   });
 }
@@ -2469,12 +2510,12 @@ function revealCine(T, a, d, attEq, defEq, sc, guessed) {
     rs.style.setProperty('--x', 'calc(100% - 78px)'); rs.style.setProperty('--y', meAtt ? 'calc(100% - 130px)' : '40px');
     sfx('flip'); await el.wait(650);
     root.querySelectorAll('.rv').forEach(c => c.classList.add('open')); sfx('flip');
-    await el.wait(500); root.querySelector('.rv-mid').classList.add('on'); sfx('clang');
+    await el.wait(500); root.querySelector('.rv-mid').classList.add('on'); sfx('drop');
     await el.wait(1500);
     root.querySelector('.rv-mid').classList.remove('on');
     rs.classList.add('mid'); el.classList.add('scn'); sfx('swish'); await el.wait(650);
     rs.classList.add('open'); sfx('flip'); await el.wait(800);
-    el.classList.add('stage'); sfx('boom');
+    el.classList.add('stage'); sfx('slot');
     await el.wait(2300);
   });
 }
@@ -2505,8 +2546,10 @@ function stanceCine(T, r, ph) {
   return cineRun('', html, async (el, root) => {
     await el.wait(550);
     root.querySelectorAll('.cmp-c').forEach(x => x.classList.add('open', 'hit')); sfx('flip');
+    const big = v === 'CLASH' || v === 'TOO SLOW' || v === 'GUARD BREAK';
+    if (big) setTimeout(() => sfx('pre'), 330);
     await el.wait(750);
-    root.querySelector('.cmp-v').classList.add('on'); sfx(v === 'CLASH' || v === 'TOO SLOW' || v === 'GUARD BREAK' ? 'boom' : 'clang');
+    root.querySelector('.cmp-v').classList.add('on'); sfx(v === 'GUARD BREAK' ? 'gbreak' : big ? 'clash' : 'drop');
     await el.wait(1200);
   });
 }
@@ -2602,7 +2645,7 @@ function playFx(kind, banner) {
     try { await loadFx(); } catch (e) {}
     if (banner) skillBanner(...banner);
     if (window.a07fx) { dimFor(1900); window.a07fx(kind, { ten: false, quiet: !AM.sfx }); }
-    else sfx('whoosh');
+    else sfx('fn');
     await new Promise(r => setTimeout(r, 1750));
   });
   return fxBusy;
@@ -3209,7 +3252,7 @@ async function netHello(role) {
   const h = await netWait('hello', false);
   NET.oppName = (h.name || 'Bạn').slice(0, 16);
   if (h.v !== GAME_VERSION) toast(`Hai máy khác bản (${GAME_VERSION} và ${h.v}). Tải lại trang cả hai máy cho cùng bản.`, 5000);
-  try { sfx('boom'); } catch (e) {} toast('Đã nối với ' + NET.oppName);
+  try { sfx('clash'); } catch (e) {} toast('Đã nối với ' + NET.oppName);
   window.__netOk = true;
   pickTeam();
 }
@@ -3520,7 +3563,7 @@ function bindEquipDrag(p, o) {
   $app.querySelectorAll('[data-hc]').forEach(el => {
     const c = el.dataset.hc; let g = null;
     dragKit(el, {
-      start: () => { g = dragGhost(el); markDz(MY_UN, t => p.units[unIdx(t)].alive ? o.can(c, unIdx(t)) : null); sfx('swish'); },
+      start: () => { g = dragGhost(el); markDz(MY_UN, t => p.units[unIdx(t)].alive ? o.can(c, unIdx(t)) : null); sfx('pick'); },
       move: (s, x, y) => { ghostTo(g, x, y); hover(hitAt(x, y, MY_UN + '.dz')); },
       end: (s, x, y) => {
         const t = hitAt(x, y, MY_UN); ghostOff(g); clearDz();
@@ -3583,7 +3626,7 @@ function terrainDeck(sids, o = {}) {
   const cards = [...ov.querySelectorAll('[data-tc]')];
   // rút lên: từng lá bay từ bộ thẻ ra chỗ của nó
   cards.forEach((c, n) => { const r = c.getBoundingClientRect(); c.style.transition = 'none'; c.style.transform = `translate(${pr.left + pr.width / 2 - (r.left + r.width / 2)}px,${pr.top + pr.height / 2 - (r.top + r.height / 2)}px) scale(.35)`; c.style.opacity = '0'; });
-  void ov.offsetWidth; sfx('swish');
+  void ov.offsetWidth; sfx('terrain');
   cards.forEach((c, n) => setTimeout(() => { c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; sfx('flip'); }, 80 + n * 140));
   const slot = ov.querySelector('.tdk-khe');
   cards.forEach(c => {
@@ -3599,7 +3642,7 @@ function terrainDeck(sids, o = {}) {
         if (!inSlot) { ghostOff(g); return; }
         // lá trượt vào khe
         const r = slot.getBoundingClientRect(); g.w.style.transition = 'transform .28s ease'; g.w.style.transform = `translate(${r.left + r.width / 2 - g.ox}px,${r.top + r.height / 2 - g.w.offsetHeight / 2}px) scale(${kr.width / g.w.offsetWidth})`;
-        slot.classList.add('in'); sfx('clang');
+        slot.classList.add('in'); sfx('slot');
         setTimeout(() => { ghostOff(g); ov.remove(); o.pick(sid); }, 420);
       },
     });
@@ -3655,11 +3698,11 @@ function humanAttack(T) {
           setAtt(i); const q = plan.equip[i] || (plan.equip[i] = { w: null, fns: [] });
           if (c[0] === 'w' && q.w) toast(D.WEAPONS[q.w].ten + ' về lại tay');
           if (c[0] === 'w') q.w = c.slice(2); else q.fns.push(c.slice(2));
-          sfx('tap'); render(); sigFx(p, i, c);
+          sfx('drop'); render(); sigFx(p, i, c);
         },
         off: key => { removeCard(plan.equip, key); render(); },
       });
-      if (!plan.riina) bindAimDrag(p, opp, (i, j) => { setAtt(i); plan.tgt = j; sfx('clang'); render(); });
+      if (!plan.riina) bindAimDrag(p, opp, (i, j) => { setAtt(i); plan.tgt = j; sfx('aim'); render(); });
     };
     render();
   });
@@ -3676,7 +3719,7 @@ function humanRiinaPick(T) {
         terrain: { sel: T.att.sid },
         left: p.hand.filter(() => true),
       });
-      bindAimDrag(p, opp, (i, j) => { a = i; t = j; sfx('clang'); render(); });
+      bindAimDrag(p, opp, (i, j) => { a = i; t = j; sfx('aim'); render(); });
       const ok = $app.querySelector('[data-ok]'); if (ok) ok.onclick = () => { T.att.att = a; T.att.tgt = t; done(); };
     };
     render();
@@ -3713,7 +3756,7 @@ function humanDefend(T) {
           const q = plan.equip[i] || (plan.equip[i] = { w: null, fns: [] });
           if (c[0] === 'w' && q.w) toast(D.WEAPONS[q.w].ten + ' về lại tay');
           if (c[0] === 'w') q.w = c.slice(2); else q.fns.push(c.slice(2));
-          sfx('tap'); render(); sigFx(p, i, c);
+          sfx('drop'); render(); sigFx(p, i, c);
         },
         off: key => { removeCard(plan.equip, key); render(); },
       });
@@ -3977,7 +4020,7 @@ function bindFnDrag(o) {
         if (!inK) { ghostOff(g); return; }
         const r = khe.getBoundingClientRect(); g.w.style.transition = 'transform .25s ease';
         g.w.style.transform = `translate(${r.left + r.width / 2 - g.ox}px,${r.top + r.height / 2 - g.w.offsetHeight / 2}px) scale(${r.width / g.w.offsetWidth})`;
-        khe.classList.add('in'); sfx('clang');
+        khe.classList.add('in'); sfx('fn');
         setTimeout(() => { ghostOff(g); use(f); }, 330);
       },
     });
@@ -4089,6 +4132,7 @@ async function result(T, r) {
 function endScreen() {
   nhac('het');
   const w = G.over.win;
+  sfx(w === ME ? 'win' : w === -1 ? 'clash' : 'lose');
   const txt = w === -1 ? 'Hoà ván' : w === ME ? 'Cậu thắng ván' : 'Cậu thua ván';
   const sub = w === -1 ? 'Cả hai đội cùng mất hết quái.' : w === ME ? esc(G.sides[1 - ME].name) + ': cả hai quái đã gục.' : 'Đội cậu: cả hai quái đã gục.';
   $app.innerHTML = `<h1>${txt}</h1><p class="sub">${sub}</p>
