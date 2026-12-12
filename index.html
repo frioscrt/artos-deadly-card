@@ -1398,6 +1398,98 @@ svg.aim{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:
 .tdk-khe.hov{background:rgba(255,90,110,.25);border-style:solid}
 .tdk-khe.in{border-color:#fff;box-shadow:0 0 24px #FF5A6E}
 .tdk-x{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);background:rgba(5,7,12,.9);border:1px solid #5A6A86;color:#E4E9F2;padding:6px 14px;font-size:13px}
+/* 0.13: vừa khung nhìn thật trên điện thoại (dvh: Safari iOS có thanh địa chỉ) + bàn ngang trên laptop */
+body{min-height:100dvh}
+.tbl{min-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+body:has(.tbl){background:#070a12 url(anh/ui7/nen-ngang.webp) center/100% 100% no-repeat fixed}
+#app:has(.tbl){max-width:none;padding:6px 3vw 6px}
+.tbl{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr) minmax(170px,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:2vw;max-width:1500px;margin:0 auto}
+.tbl>.hd{grid-column:1/-1;grid-row:1;margin:0}
+.tbl>.zone.opp,.tbl>.dock,.tbl .dk1,.tbl .dk2{display:contents}
+.tbl .zone.opp{--cw:min(160px,10.5vw)}
+.tbl .zone.me{--cw:min(185px,12vw)}
+.tbl>.zone.opp>.units{grid-column:2;grid-row:2;justify-content:center;padding:0;gap:3vw}
+.tbl>.zone.opp>.seat.sb{grid-column:3;grid-row:2/4;align-self:start;justify-self:center;margin-top:10px}
+.tbl>.mid{grid-column:1/-1;grid-row:3;min-height:0;padding:6px 0}
+.tbl>.mid>*{width:100%;max-width:820px;margin-left:auto;margin-right:auto}
+.tbl>.zone.me{grid-column:2;grid-row:4}
+.tbl>.zone.me .units{gap:4vw}
+.tbl .dk2>.seat.sa{grid-column:1;grid-row:4;align-self:center;justify-self:center}
+.tbl .dk2>.scn{grid-column:3;grid-row:4;align-self:center;justify-self:start;margin-left:6%}
+.tbl .dk2>.tpile{grid-column:3;grid-row:4;align-self:center;justify-self:start;margin-left:calc(6% + 100px)}
+.tbl>.hd{height:64px;background-size:auto 56px}
+.tbl>.mid{font-size:16px}
+.tbl .mid .steps{font-size:13px}.tbl .mid .steps span{font-size:13px;padding:1px 10px}
+.tbl .mid .hint{font-size:14px}
+.tbl .phs{height:40px;font-size:14px}
+.tbl .dk1>.pile.xanh{grid-column:1;grid-row:5;align-self:end;justify-self:center;margin-bottom:10px}
+.tbl .dk1>.hand-wrap{grid-column:2;grid-row:5}
+.tbl .av-w,.tbl .seat.sa .av-w{width:104px}
+.tbl .khe,.tbl .khe.full .scm{width:82px}
+.tbl .dk2 .pile.do,.tbl .pile.xanh{width:72px}
+.tbl .hand-wrap .hc,.tbl .hand-wrap .hc.f,.tbl .hand-wrap .hc.w{--wc:min(112px,10.5vh,calc((100cqw - 10px) / (var(--n) * .8 + .2)))}
+.tbl .seat-cap{max-width:120px;font-size:12px}
+.tbl .seat.sb .seat-cap b{font-size:13px}
+}
+/* 0.13: màn thấp (iPhone SE + thanh Safari): thu ghế, tay bài, khe cho card quái còn chỗ */
+.tbl.chat>.hd{height:38px;background-size:auto 32px}
+.tbl.chat .av-w,.tbl.chat .seat.sa .av-w{width:56px}
+.tbl.chat .skb{width:64px;font-size:11px}
+.tbl.chat .ske-e{width:54px}.tbl.chat .ske .pl,.tbl.chat .seat.sa .ske .pl{width:46px;font-size:8.5px}
+.tbl.chat .seat-cap{font-size:9px;line-height:1.1}.tbl.chat .seat.sb .seat-cap b{font-size:10px}
+.tbl.chat .hand-wrap .hc,.tbl.chat .hand-wrap .hc.f,.tbl.chat .hand-wrap .hc.w{--wc:min(56px,calc((100cqw - 10px) / (var(--n) * .8 + .2)))}
+.tbl.chat .hand-wrap .hand{padding:8px 4px 2px}
+.tbl.chat .khe,.tbl.chat .khe.full .scm{width:44px}
+.tbl.chat .dk2 .pile.do,.tbl.chat .pile.xanh{width:42px}
+.tbl.chat>.mid{padding:0}
+.tbl.chat .phs{height:28px;margin-bottom:2px}
+.tbl.chat .mid .hint{font-size:10.5px;line-height:1.2}
+.tbl .zone .hearts{gap:calc(var(--cw) * .055);padding-top:calc(var(--cw) * .22)}
+.tbl .zone .hr{width:clamp(12px,calc(var(--cw) * .17),32px);height:clamp(11px,calc(var(--cw) * .16),30px)}
+/* 0.13: hoạt cảnh không tràn trên màn thấp (laptop, Safari có thanh địa chỉ): khoá cỡ theo cả chiều cao */
+.rv{--rw:min(44vw,210px,calc((100dvh - 120px) / 3.3))}
+.fly{--fw:min(38vw,170px,calc((100dvh - 120px) / 3.6))}
+.cmp-c{--cmw:min(36vw,160px,calc((100dvh - 150px) / 3.1));width:var(--cmw);margin-left:calc(var(--cmw) / -2)}
+.cmp-c.top{top:calc(50% - var(--cmw) * 1.42 - 40px)}
+.dr-c{--dw:min(54vw,230px,30dvh)}
+.dr-row .dr-c:first-child:nth-last-child(2),.dr-row .dr-c:last-child:nth-child(2){--dw:min(42vw,190px,27dvh)}
+.dr-c:has(.fc.w){--dw:min(46vw,196px,26dvh)}
+.dr-row .dr-c:has(.fc.w):first-child:nth-last-child(2),.dr-row .dr-c:has(.fc.w):last-child:nth-child(2){--dw:min(36vw,160px,24dvh)}
+/* 0.13: màn trận trên laptop: cột giữa rộng hơn, ba thẻ thế + Skill dời sang cột phải */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+#app:has(.bt){max-width:none;padding:6px 3vw 6px}
+.bt{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,600px) minmax(170px,1fr);grid-template-rows:auto auto auto 1fr auto auto;column-gap:2vw;align-content:start;--cw:min(170px,calc((100dvh - 300px) / 2.5))}
+.bt>*{grid-column:2}
+.bt>.bt-hd{grid-column:1/-1}
+.bt>.bt-ctl{grid-column:3;grid-row:3/7;align-self:center;justify-self:center;flex-wrap:wrap;justify-content:center;width:100%;max-width:340px;margin:0;gap:8px 4px}
+.bt>.bt-ctl .eye{flex:0 0 100%;display:flex;align-items:center}
+.bt>.bt-ctl .st,.bt>.bt-ctl .st.a,.bt>.bt-ctl .st.g,.bt>.bt-ctl .st.d{flex:0 0 31%;max-height:none}
+.bt>.bt-ctl .btn.main.nx{width:100%}
+.bt .bt-mid{font-size:16px}
+.bt>.hpw{width:min(100%,430px);justify-self:center;margin:2px 0}
+}
+/* 0.13: màn trận vừa màn thấp: ô trang bị và thẻ thế co theo chiều cao */
+.bt .sl:not(.buff),.bt .slots.opp .sl:not(.buff),.bt .slots.me .sl:not(.buff){width:clamp(28px,calc(var(--cw) * .36),46px)}
+.bt .bt-ctl .st,.bt .bt-ctl .st.a,.bt .bt-ctl .st.g,.bt .bt-ctl .st.d{max-height:min(112px,15dvh)}
+/* 0.13: màn trận gọn trên màn rất thấp */
+.bt.chat>.bt-hd{height:30px;background-size:auto 26px}
+.bt.chat .hpw{margin:1px 6px}
+.bt.chat .rnd{width:min(56%,210px);margin-top:2px}
+.bt.chat .rnd b{font-size:12px}
+.bt.chat .rnd .dots{gap:5px}.bt.chat .rnd .dots i{width:9px;height:9px}
+.bt.chat .res{min-height:40px;margin:3px -6px 0;padding:2px 10px}
+.bt.chat .res-ph{font-size:18px}
+.bt.chat .bt-mid{font-size:12.5px}
+.bt.chat .bt-ctl{margin-top:2px}
+.bt.chat .bt-ctl .eye,.bt.chat .bt-ctl .eye::before{width:62px}
+/* 0.13: hai quái đối thủ nằm giữa khoảng trống bên trái ghế đối thủ (Clair 12/12) */
+.tbl .zone.opp>.units{flex:1;justify-content:center;padding-left:0}
+/* 0.13: khung bạc luôn bám mép màn điện thoại (Clair 12/12: màn thấp thì nền co lại, khung lệch vào trong) */
+@media (max-width:899px),(max-aspect-ratio:1/1){
+body:has(.tbl){background:#070a12 url(anh/ui7/nen-ban.webp) center top/cover no-repeat}
+body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;border:calc(100vw * .1408) solid transparent;border-image:url(anh/ui7/nen-ban.webp) 120 stretch}
+}
 </style>
 </head>
 <body>
@@ -2045,7 +2137,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.12';
+const GAME_VERSION = '0.13';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2561,7 +2653,30 @@ function board(o = {}) {
 </div>
     </div></div>`;
   bindBoard(o);
+  fitBoard();
 }
+// 0.13: thu card quái cho vừa đúng chiều cao khung nhìn thật (thanh địa chỉ Safari, màn laptop thấp), không phải cuộn
+function fitBoard() {
+  const t = $app.querySelector('.tbl, .bt'); if (!t) return;
+  const zs = t.matches('.bt') ? [t] : [...t.querySelectorAll('.zone')]; zs.forEach(z => z.style.removeProperty('--cw'));
+  const de = document.documentElement, over = () => de.scrollHeight - window.innerHeight;
+  t.classList.remove('chat');
+  let o = over();
+  // thiếu nhiều chỗ (card sẽ bé hơn ~3/4) thì bật bố cục gọn trước
+  const ac = t.querySelector('.zone.me .ac, .bt-f.bot .ac');
+  if (o > 1 && ac && o > ac.offsetHeight * 0.5 && !matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches) { t.classList.add('chat'); o = over(); }
+  if (o <= 0) return;
+  // tìm cỡ card lớn nhất mà vẫn vừa (chia đôi), co đều mọi hàng quái
+  const w0 = zs.map(z => { const c = z.querySelector('.ac'); return c ? c.offsetWidth : 0; });
+  const set = k => zs.forEach((z, j) => { if (w0[j]) z.style.setProperty('--cw', Math.max(56, Math.floor(w0[j] * k)) + 'px'); });
+  let lo = 0.3, hi = 1;
+  set(lo); if (over() > 0) return;
+  for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; set(m); if (over() > 0) hi = m; else lo = m; }
+  set(lo);
+}
+addEventListener('resize', fitBoard);
+if (window.visualViewport) visualViewport.addEventListener('resize', fitBoard);
+if (document.fonts) document.fonts.ready.then(fitBoard);
 function longPress(el, fn) {
   let t = null, x0 = 0, y0 = 0;
   el.addEventListener('pointerdown', e => { el._lp = false; x0 = e.clientX; y0 = e.clientY; t = setTimeout(() => { if (el._drag) return; el._lp = true; fn(); }, 420); });
@@ -3802,6 +3917,7 @@ function battleView(T, st, o) {
   };
   const nx = $app.querySelector('[data-next]'); if (nx && o.onNext) nx.onclick = o.onNext;
   const nb = $app.querySelector('[data-nofn]'); if (nb && o.onFn) nb.onclick = () => o.onFn(null);
+  fitBoard();
 }
 function humanActivate(T, st, hi, me, o, ph, rows, notes) {
   const isDef = hi === T.di;
