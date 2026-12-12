@@ -1586,59 +1586,59 @@ const LINKS = [
   { id: 'songsinh', ten: 'Song sinh', members: ['noah', 'noel'], mo: 'Một đứa chết trong trận thì trận kế đứa kia +30% ATK.' },
 ];
 const CHARS = {
-  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', hp: 137, atk: 36, def: 18, spd: 300, cost: 2, sig: null,
+  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', hp: 2740, atk: 720, def: 360, spd: 300, cost: 2, sig: null,
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'den', stat: 'def' },
     san: ['Unlock', 'Luôn bật. Đầu trận gỡ 1 lá chức năng đối thủ đang mang, lá đó vô hiệu trận này.'],
     ban: ['Gỡ', '2 lần mỗi ván. Lúc lật bài, huỷ 1 lá chức năng của đối thủ.'] },
-  luke: { ten: 'Luke', he: 'Inner', phe: 'unframed', hp: 95, atk: 31, def: 12, spd: 405, cost: 7, sig: null,
+  luke: { ten: 'Luke', he: 'Inner', phe: 'unframed', hp: 1900, atk: 620, def: 240, spd: 405, cost: 7, sig: null,
     thuan: { tag: 'toi', stat: 'atk' }, nghich: { tag: 'on', stat: 'atk' },
     san: ['Anomaly Sense', 'Luôn bật. Mỗi trận 2 lần, từ pha 1: xem thế đối thủ úp trước khi chọn thế của mình.'],
     ban: ['Linh cảm', '2 lần mỗi ván, lượt thủ: quái bị nhắm xem được thế pha 1 của bên công.'] },
-  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 78, atk: 37, def: 8, spd: 500, cost: 10, sig: null,
+  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1560, atk: 740, def: 160, spd: 500, cost: 10, sig: null,
     thuan: { tag: 'den', stat: 'atk', them: 'pha 1 ra đòn trước' }, nghich: { tag: 'toi', stat: 'atk' },
     san: ['The Shadow', 'Luôn bật. Cảnh Đèn sáng: pha 1 ra đòn trước, đòn đầu từ bóng +40%. Cảnh Tối đen: mất bóng.'],
     ban: ['Tách bóng', '2 lần mỗi ván. Nhìn trộm tay bài đối thủ.'] },
-  leon: { ten: 'Leon', he: 'Manifest', phe: 'unframed', hp: 127, atk: 45, def: 14, spd: 310, cost: 8, sig: 'xich',
+  leon: { ten: 'Leon', he: 'Manifest', phe: 'unframed', hp: 2540, atk: 900, def: 280, spd: 310, cost: 8, sig: 'xich',
     thuan: { tag: 'chat', stat: 'atk' }, nghich: { tag: 'gio', stat: 'atk' },
     san: ['Chain', 'Cần Xích. Đối thủ −100 SPD, kéo được kẻ đang bay, Ô của Riina không đỡ được. Xích Nối: khi thủ, Leon còn từ 2 tim thì vào đỡ thay đồng đội.'],
     ban: ['Sòng phẳng', '1 lần mỗi ván. Một lượt hoà thành cả hai không mất tim.'] },
-  riina: { ten: 'Riina', he: 'Manifest', phe: 'hunters', hp: 147, atk: 46, def: 12, spd: 290, cost: 8, sig: 'o',
+  riina: { ten: 'Riina', he: 'Manifest', phe: 'hunters', hp: 2940, atk: 920, def: 240, spd: 290, cost: 8, sig: 'o',
     thuan: { tag: 'mua', stat: 'def' }, nghich: { tag: 'chat', stat: 'def' },
     san: ['Parasol', 'Cần Ô đen. Ô chặn trọn đòn đầu mỗi trận, chặn hết đòn tầm xa. Mỗi lần trúng đòn, các pha sau +10% ATK (cộng dồn).'],
     ban: ['Tự ý', '1 lần mỗi ván. Lượt công được trang bị cả hai quái, chọn quái nào đánh sau khi bên thủ đã úp.'] },
-  sylvie: { ten: 'Sylvie', he: 'Manifest', phe: 'unframed', hp: 76, atk: 31, def: 6, spd: 510, cost: 7, sig: 'drone',
+  sylvie: { ten: 'Sylvie', he: 'Manifest', phe: 'unframed', hp: 1520, atk: 620, def: 120, spd: 510, cost: 7, sig: 'drone',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tether', 'Cần Drone. Đòn tầm xa. Cảnh ngoài trời (không có trần) thì bay: kẻ không có tầm xa chỉ gây nửa sát thương (trừ Xích, Ô). Drone tự né đòn đầu.'],
     ban: ['Ra giá', '2 lần mỗi ván. Bỏ 1 lá trên tay, chọn 1 lá bất kỳ trong chồng bài.'] },
-  silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 100, atk: 34, def: 9, spd: 490, cost: 6, sig: 'quat',
+  silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 2000, atk: 680, def: 180, spd: 490, cost: 6, sig: 'quat',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Gale', 'Cần Quạt xếp. Cảnh có Gió: thuận thành +40% ATK thay vì +20%.'],
     ban: ['Người nhắc cho cả hai', '1 lần mỗi ván. Xoá 1 Fear của một quái.'] },
-  vesper: { ten: 'Vesper', he: 'Manifest', phe: 'hunters', hp: 94, atk: 42, def: 10, spd: 415, cost: 9, sig: 'micro',
+  vesper: { ten: 'Vesper', he: 'Manifest', phe: 'hunters', hp: 1880, atk: 840, def: 200, spd: 415, cost: 9, sig: 'micro',
     thuan: { tag: 'on', stat: 'atk' }, nghich: { tag: 'im', stat: 'atk' },
     san: ['Encore', 'Cần Micro. +20% ATK. Ai bị Vesper giết nhận 2 Fear thay vì 1.'],
     ban: ['Sân khấu', '1 lần mỗi ván. Trong một trận, xem thế đối thủ úp ở pha 1.'] },
   // Noah, Noel (Clair chốt bộ chiêu 11/12). an: chưa có art card nên bản chơi chưa cho chọn; máy chơi thử vẫn dùng.
-  noah: { ten: 'Noah', he: 'Manifest', phe: 'osd', hp: 116, atk: 49, def: 7, spd: 370, cost: 6, sig: 'vongten',
+  noah: { ten: 'Noah', he: 'Manifest', phe: 'osd', hp: 2320, atk: 980, def: 140, spd: 370, cost: 6, sig: 'vongten',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tích tên', 'Cần Vòng tên. Đòn tầm xa: Ô chặn được, kẻ bay không giảm. Pha nào không Attack thì tích 1 vòng (+15% đòn, tối đa 3), pha Attack bắn hết.'],
     ban: ['Mưa tên', '1 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% máu.'] },
-  noel: { ten: 'Noel', he: 'Inner', phe: 'osd', hp: 93, atk: 32, def: 14, spd: 460, cost: 6, sig: null,
+  noel: { ten: 'Noel', he: 'Inner', phe: 'osd', hp: 1860, atk: 640, def: 280, spd: 460, cost: 6, sig: null,
     thuan: { tag: 'chat', stat: 'def' }, nghich: { tag: 'gio', stat: 'def' },
     san: ['Ké tên', 'Có Noah trong đội (sân hay ghế) thì cầm được Vòng tên và tích tên như Noah, nhưng tối đa 2 vòng.'],
     ban: ['Liên kết', '1 lần mỗi ván. Khi bị đánh, đưa quái còn lại ra chịu đòn thay.'] },
 };
 const BUDGET = 16; // = 8 sao
 const WEAPONS = {
-  kiem: { ten: 'Kiếm', atk: 8, spd: 0, users: ['luke', 'leon', 'silas'], mo: '+8 ATK. Luke, Leon, Silas.' },
-  xich: { ten: 'Xích', atk: 5, spd: 0, users: ['leon'], mo: '+5 ATK, bật Chain. Chỉ Leon.' },
-  o: { ten: 'Ô đen', atk: 5, spd: 0, users: ['riina'], mo: '+5 ATK, bật Parasol. Chỉ Riina.' },
-  drone: { ten: 'Drone', atk: 6, spd: 0, users: ['sylvie'], mo: '+6 ATK tầm xa, bật Tether. Chỉ Sylvie.' },
-  quat: { ten: 'Quạt xếp', atk: 5, spd: 0, users: ['silas'], mo: '+5 ATK, bật Gale. Chỉ Silas.' },
+  kiem: { ten: 'Kiếm', atk: 160, spd: 0, users: ['luke', 'leon', 'silas'], mo: '+160 ATK. Luke, Leon, Silas.' },
+  xich: { ten: 'Xích', atk: 100, spd: 0, users: ['leon'], mo: '+100 ATK, bật Chain. Chỉ Leon.' },
+  o: { ten: 'Ô đen', atk: 100, spd: 0, users: ['riina'], mo: '+100 ATK, bật Parasol. Chỉ Riina.' },
+  drone: { ten: 'Drone', atk: 120, spd: 0, users: ['sylvie'], mo: '+120 ATK tầm xa, bật Tether. Chỉ Sylvie.' },
+  quat: { ten: 'Quạt xếp', atk: 100, spd: 0, users: ['silas'], mo: '+100 ATK, bật Gale. Chỉ Silas.' },
   micro: { ten: 'Micro', atk: 0, spd: 0, users: ['vesper'], mo: 'Bật Encore (+20% ATK). Chỉ Vesper.' },
-  vongten: { ten: 'Vòng tên', atk: 6, spd: 0, users: ['noah', 'noel'], mo: '+6 ATK tầm xa, bật Tích tên. Noah; Noel khi có Noah trong đội.' },
-  kiemtre: { ten: 'Kiếm tre', atk: 5, spd: 100, users: null, mo: '+5 ATK, +100 SPD. Ai cũng dùng được.' },
-  daobep: { ten: 'Dao bếp', atk: 8, spd: -100, users: null, mo: '+8 ATK, −100 SPD. Ai cũng dùng được.' },
+  vongten: { ten: 'Vòng tên', atk: 120, spd: 0, users: ['noah', 'noel'], mo: '+120 ATK tầm xa, bật Tích tên. Noah; Noel khi có Noah trong đội.' },
+  kiemtre: { ten: 'Kiếm tre', atk: 100, spd: 100, users: null, mo: '+100 ATK, +100 SPD. Ai cũng dùng được.' },
+  daobep: { ten: 'Dao bếp', atk: 160, spd: -100, users: null, mo: '+160 ATK, −100 SPD. Ai cũng dùng được.' },
 };
 // Cảnh: dấu + một tác dụng chung (bản 4). lateToi: từ pha DARK_FROM thêm Tối đen.
 const SCENES = [
@@ -1659,20 +1659,20 @@ const SCENES = [
 const FNS = ['smoke', 'protect', 'guard', 'teleport', 'remedy', 'lastbreath', 'adrenaline', 'quickstep', 'counter', 'steady', 'flare', 'blackout', 'decoy'];
 const FN = {
   smoke: ['Smoke Veil', 'Đòn đầu tiên nhắm vào mình bị trượt.'],
-  protect: ['Protect', 'Từ lúc bật, mỗi đòn nhận vào giảm 8.'],
+  protect: ['Protect', 'Từ lúc bật, mỗi đòn nhận vào giảm 160.'],
   guard: ['Guard', 'Chặn trọn một đòn rồi vỡ.'],
   teleport: ['Teleport', 'Tự bật khi sắp chết: rút khỏi trận, thua lượt nhưng không chết, không thêm Fear.'],
-  remedy: ['Remedy', 'Hồi 30 HP.'],
+  remedy: ['Remedy', 'Hồi 600 HP.'],
   lastbreath: ['Last Breath', 'Tự bật: đòn chí mạng không giết, còn 1 HP. Dùng xong rời ván.'],
-  adrenaline: ['Adrenaline', '+20% ATK, −20 HP.'],
+  adrenaline: ['Adrenaline', '+20% ATK, −400 HP.'],
   quickstep: ['Quickstep', '+200 SPD.'],
-  counter: ['Counter', 'Lần đầu trúng đòn, trả lại 20.'],
+  counter: ['Counter', 'Lần đầu trúng đòn, trả lại 400.'],
   steady: ['Steady', 'Trận này bỏ qua Fear.'],
   flare: ['Flare', 'Bật đèn: cảnh thành Đèn sáng (mất Tối đen).'],
   blackout: ['Blackout', 'Tắt đèn: cảnh thành Tối đen (mất Đèn sáng).'],
   decoy: ['Decoy', 'Chỉ bên thủ: đòn đầu của đối thủ đánh vào hình nhân.'],
 };
-const N = { protect: 8, remedy: 30, adrenAtk: 0.2, adrenHp: 20, counterFn: 20, quickstep: 200 };
+const N = { protect: 160, remedy: 600, adrenAtk: 0.2, adrenHp: 400, counterFn: 400, quickstep: 200 }; // thang số to (Clair 12/12): HP, ATK, DEF và số phẳng ×20
 const PASSIVE = { teleport: 1, lastbreath: 1 };
 const FN_RANK = { lastbreath: 10, teleport: 9, remedy: 8, adrenaline: 7, smoke: 6, guard: 6, protect: 5, counter: 5, quickstep: 5, decoy: 4, steady: 3, flare: 2, blackout: 2 };
 const STANCE = ['Attack', 'Guard', 'Dodge'];
@@ -1859,7 +1859,7 @@ function phase(st, sA, sB, rA, rB, ev) {
 function cloneSide(s) { const o = Object.assign({}, s); o.pct = Object.assign({}, s.pct); return o; }
 function cloneSt(st) { return { A: cloneSide(st.A), B: cloneSide(st.B), phase: st.phase, scene: st.scene, tags: st.tags.slice(), flared: st.flared }; }
 function missP(s, seen) { const f = s.steady || !seen ? 0 : s.fear; return Math.min(19, 1 + f) / 20; }
-const KILL = 100;
+const KILL = 2000;
 // giá trị một pha nhìn từ phía A. seenA/seenB: có biết Fear của A/B không
 function evalPhase(st, sA, sB, seenA, seenB) {
   const pmA = missP(st.A, seenA), pmB = missP(st.B, seenB);
@@ -1873,7 +1873,7 @@ function evalPhase(st, sA, sB, seenA, seenB) {
     if (c.B.dead || c.B.escaped) x += KILL; if (c.A.dead || c.A.escaped) x -= KILL;
     if (!last) x += 0.6 * ((c.A.mult - 1) * effAtk(c.A, c) - (c.B.mult - 1) * effAtk(c.B, c));
     if (!last && c.A.archer) x += 0.15 * c.A.arrows * effAtk(c.A, c) * 0.5; if (!last && c.B.archer) x -= 0.15 * c.B.arrows * effAtk(c.B, c) * 0.5;
-    if (last && !(c.A.dead || c.B.dead || c.A.escaped || c.B.escaped)) x += 50 * Math.sign(c.A.dealt - c.B.dealt);
+    if (last && !(c.A.dead || c.B.dead || c.A.escaped || c.B.escaped)) x += 1000 * Math.sign(c.A.dealt - c.B.dealt);
     v += p * x;
   }
   return v;
@@ -2176,7 +2176,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.16';
+const GAME_VERSION = '0.17';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2793,14 +2793,14 @@ function infoChar(k, u, mine) {
 // lời giải thích dài cho từng thẻ chức năng (chạm thẻ là đọc): tác dụng + mẹo
 const FN_HELP = {
   smoke: ['Đòn đầu tiên nhắm vào quái này sau khi bật sẽ trượt hẳn, không mất HP.', 'Bật ở pha cậu đoán đối thủ sẽ Attack.'],
-  protect: ['Từ pha bật tới hết trận, mỗi đòn trúng quái này bớt 8 sát thương.', 'Bật càng sớm càng đỡ được nhiều đòn.'],
+  protect: ['Từ pha bật tới hết trận, mỗi đòn trúng quái này bớt 160 sát thương.', 'Bật càng sớm càng đỡ được nhiều đòn.'],
   guard: ['Dựng một tấm chắn đỡ trọn đòn trúng kế tiếp, đỡ xong thì vỡ.', 'Hợp khi đối thủ có ATK cao.'],
   teleport: ['Không cần bấm. Khi quái sắp chết trong trận, thẻ tự bật và quái rút khỏi trận: cậu thua lượt đó (vẫn mất 1 tim) nhưng quái không chết và không thêm Fear.', 'Gắn cho quái hay bị nhắm để giữ mạng.'],
-  remedy: ['Hồi 30 HP ngay khi bật.', 'Để dành tới pha 2 hoặc 3, lúc đã mất máu.'],
+  remedy: ['Hồi 600 HP ngay khi bật.', 'Để dành tới pha 2 hoặc 3, lúc đã mất máu.'],
   lastbreath: ['Không cần bấm. Lần đầu quái nhận đòn đủ để chết, quái còn lại 1 HP thay vì chết. Dùng xong thẻ bị loại khỏi ván.', 'Thẻ mạnh nhất để cứu một trận sắp thua.'],
-  adrenaline: ['+20% ATK, đổi lại mất 20 HP ngay lúc bật.', 'Dùng khi quái còn nhiều HP và cần kết thúc nhanh.'],
+  adrenaline: ['+20% ATK, đổi lại mất 400 HP ngay lúc bật.', 'Dùng khi quái còn nhiều HP và cần kết thúc nhanh.'],
   quickstep: ['+200 SPD. SPD không thấp hơn đối thủ thì Dodge né trọn và chém trả.', 'Bật trước pha cậu định Dodge.'],
-  counter: ['Lần đầu quái này trúng đòn sau khi bật, đối thủ nhận lại 20 sát thương.', 'Hợp khi cậu định Guard chịu đòn.'],
+  counter: ['Lần đầu quái này trúng đòn sau khi bật, đối thủ nhận lại 400 sát thương.', 'Hợp khi cậu định Guard chịu đòn.'],
   steady: ['Trong trận này quái bỏ qua Fear, không bị tăng tỉ lệ Miss vì Fear.', 'Dành cho quái đã có nhiều vết nứt Fear.'],
   flare: ['Bật đèn: cảnh có dấu Đèn sáng, mất dấu Tối đen.', 'Ai thuận Đèn sáng (Gerald) mạnh lên, ai thuận Tối đen (Clevia, Luke) mất buff.'],
   blackout: ['Tắt đèn: cảnh có dấu Tối đen, mất dấu Đèn sáng.', 'Gặp Gerald thì bật ngay pha 1; Clevia, Luke thuận Tối đen.'],
