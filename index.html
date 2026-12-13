@@ -1635,7 +1635,8 @@ const CHARS = {
     thuan: { tag: 'chat', stat: 'atk' }, nghich: { tag: 'gio', stat: 'atk' },
     san: ['Chain', 'Cần Xích. Đối thủ −100 SPD, kéo được kẻ đang bay, Ô của Riina không đỡ được. Xích Nối: khi thủ, Leon còn từ 2 tim thì vào đỡ thay đồng đội.'],
     ban: ['Sòng phẳng', '1 lần mỗi ván. Lúc lật bài: quái bên mình không cầm vũ khí thì tước vũ khí của quái đối thủ (như thẻ Disarm); quái bên mình đang bị yếu đi gì (Trauma, cảnh nghịch, Xích) thì quái đối thủ cũng bị y hệt trong trận đó.'] },
-  riina: { ten: 'Riina', he: 'Manifest', phe: 'hunters', hp: 2940, atk: 920, def: 240, spd: 290, cost: 10, sig: 'o',
+  riina: { ten: 'Riina', he: 'Manifest', phe: 'hunters', hp: 2650, // 0.29 (Clair 13/12): 2940 → 2650
+    atk: 920, def: 240, spd: 290, cost: 10, sig: 'o',
     thuan: { tag: 'mua', stat: 'def' }, nghich: { tag: 'chat', stat: 'def' },
     san: ['Parasol', 'Cần Ô đen. Ô chặn trọn đòn đầu mỗi trận, chặn hết đòn tầm xa. Mỗi lần trúng đòn, các pha sau +10% ATK (cộng dồn).'],
     ban: ['Tự ý', '1 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% HP.'] },
@@ -2441,7 +2442,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.28';
+const GAME_VERSION = '0.29';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
