@@ -1664,6 +1664,16 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .gl-grid.nv .gl-it{width:var(--cw)}
 .gl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px}
 }
+/* 0.38: nút Đổi bài trên chồng RÚT, lá úp đã lật, xúc xắc Lucky Coin */
+.pile .swb{position:absolute;top:-8px;right:-10px;z-index:3;display:flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #9CCBF2;border-radius:10px;background:rgba(8,14,26,.92);color:#DCEBFA;font:600 9.5px/1 "Cormorant SC",Georgia,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 8px rgba(156,203,242,.45)}
+.pile .swb i{font-style:normal;font-size:11px;color:#9CCBF2}
+.pile .swb.off{opacity:.4;box-shadow:none}
+.sheet .hand.swh{flex-wrap:wrap;justify-content:center;gap:6px;height:auto;margin:10px 0}
+.sheet .hand.swh .hc{--r:0deg!important;--y:0px!important;margin:0!important}
+.slots .sl.f.lat{position:relative;outline:1px solid #FF6B7D;outline-offset:-1px}
+.slots .sl.f.lat.used{opacity:.85}
+.slots .sl.f.lat::after{content:"LẬT";position:absolute;top:-6px;left:50%;transform:translateX(-50%);padding:1px 4px;background:#7A1E2C;border-radius:3px;font:600 8px/1 "Cormorant SC",Georgia,serif;color:#FFE1E5;letter-spacing:.1em}
+.die.lk .dn{font-size:20px}
 </style>
 </head>
 <body>
@@ -1983,6 +1993,7 @@ function mkSide(u, opp, scene) {
     dead: false, escaped: false, lastS: null, sense: u.char === 'luke' ? 2 : 0, notes: [], buffs: [],
     wAtk, wSpd: W ? W.spd : 0, sig, smoke: 0, slow: 0, bandage: 0, tired: false, tiredNext: false, disarmed: false,
     bear: false, trapped: false, net: false, netted: 0, netNext: false, bomb: false, poison: 0, steep: 0, rot: false, taunted: 0, retal: false, feintNow: false, weak: 0, vantage: 0, curS: null,
+    on: {}, shown: {}, flips: [], absorbQ: [], flipNext: [], // lật bài (Clair 13/12): lá úp đã có tác dụng thì lật lên cho bên kia thấy
   };
   for (const pk of (c.both ? phesOf(u.char) : [buffPhe(u.char, team)])) { // Mary ăn buff cả hai phe (Clair 13/12)
     const P = fx.phe[pk];
@@ -2049,24 +2060,26 @@ function strike(att, def, raw, st, ev, guard, graze) {
   if (att.domBoost) { att.domBoost = false; raw *= 1 + N.domBoost; } // Dominion: đòn ngay sau cú dịch chuyển +25%
   if (def.parasol && att.ranged) { ev && ev.push([def, 'Ô chặn đòn tầm xa']); return 0; }
   if (def.parasolBlock > 0 && !att.chain) { def.parasolBlock--; ev && ev.push([def, 'Ô xoay chặn trọn đòn']); return 0; }
-  if (def.absorb > 0) { def.absorb--; ev && ev.push([def, 'đòn bị chặn trọn']); return 0; }
-  if (def.smoke > 0) { if (st.eval) raw *= 1 - N.smokeMiss; else if (rnd() < N.smokeMiss) { ev && ev.push([def, 'khói che, đòn trượt']); return 0; } }
+  if (def.absorb > 0) { def.absorb--; const q = def.absorbQ && def.absorbQ.shift(); if (q) flipFn(def, q); ev && ev.push([def, q === 'decoy' ? 'đòn đánh vào hình nhân' : 'đòn bị chặn trọn']); return 0; }
+  if (def.smoke > 0) { if (st.eval) raw *= 1 - N.smokeMiss; else if (rnd() < N.smokeMiss) { flipFn(def, 'smoke'); ev && ev.push([def, 'khói che, đòn trượt']); return 0; } }
   if (def.dominion > 0 && !N.domDodge) { def.dominion--; def.domBoost = true; ev && ev.push([def, 'Dominion: dịch chuyển, né trọn']); return 0; }
   const D = att.weak > 0 ? 0 : effDef(def, st) * (att.blueprint ? N.bpDef : 1); // Weak Point: bỏ qua DEF; Blueprint (Joel): bỏ qua nửa DEF
   const cut = (st.scene.id === 'giangduong' ? 0.4 : R.guardCut) * (att.blueprint || att.titan ? N.bpGuard : 1); // Blueprint, Titan: Guard chỉ chặn nửa
   let d = guard ? raw * (1 - cut) - D * R.defGuard : raw - D * R.defHit;
   d = Math.max(raw * R.floor, d);
   if (graze) d *= R.graze;
-  if (def.vantage > 0 && def.curS !== 0) d *= 1 - N.vantage; // Vantage: không Attack thì đỡ 30%
+  if (def.vantage > 0 && def.curS !== 0) { d *= 1 - N.vantage; flipFn(def, 'vantage'); } // Vantage: không Attack thì đỡ 30%
   if (flying(def, st, att) && !(att.ranged || att.chain || att.parasol)) d /= 2;
   if (def.titan && !att.blueprint && d < N.titanUnder) { d *= N.titanHit; ev && ev.push([def, 'Titan: da cứng, đòn chỉ trầy']); } // Titan (Dante); Joel bỏ qua
+  if (def.protect && Math.round(d) > 0) flipFn(def, 'protect');
   d = Math.round(d) - def.protect;
   if (d <= 0) return 0;
+  if (att.weak > 0) flipFn(att, 'weakpoint');
   if (att.cw > 0 && att.cwStore > 0) { const x = Math.round(att.cwStore); d += x; att.cwStore = 0; att.cw--; ev && ev.push([att, 'Counterweight trả lại ' + x]); }
   def.hp -= d; att.dealt += d;
-  if (def.net) { def.net = false; att.netNext = true; ev && ev.push([att, 'dính Net, pha sau không được Dodge']); } // 0.32: trúng đòn là trói
+  if (def.net) { def.net = false; att.netNext = true; flipFn(def, 'net'); ev && ev.push([att, 'dính Net, pha sau không được Dodge']); } // 0.32: trúng đòn là trói
   if (def.riina) def._hitNow = (def._hitNow || 0) + 1;
-  if (def.counter && !def.counterUsed) { def.counterUsed = true; direct(def, att, N.counterFn); ev && ev.push([def, 'Counter trả ' + N.counterFn]); }
+  if (def.counter && !def.counterUsed) { def.counterUsed = true; flipFn(def, 'counter'); direct(def, att, N.counterFn); ev && ev.push([def, 'Counter trả ' + N.counterFn]); }
   return d;
 }
 // Steeped (Edgar cầm Gậy chống): đối thủ Attack trúng lúc Edgar Guard thì +1 tầng độc, chung trần 3 với Venom
@@ -2078,8 +2091,8 @@ function steepHit(def, att, hit, ev) {
 function steepDodge(def, att, hit, ev) { if (N.steepDodge) steepHit(def, att, hit, ev); }
 function checkDeath(s, ev) {
   if (s.hp > 0 || s.dead || s.escaped) return;
-  if (s.lastbreath) { s.lastbreath = false; s.usedLB = true; s.hp = 1; ev && ev.push([s, 'Last Breath: còn 1 HP']); return; }
-  if (s.teleport) { s.teleport = false; s.usedTP = true; s.escaped = true; ev && ev.push([s, 'Teleport rút khỏi trận']); return; }
+  if (s.lastbreath) { s.lastbreath = false; s.usedLB = true; s.hp = 1; flipFn(s, 'lastbreath'); ev && ev.push([s, 'Last Breath: còn 1 HP']); return; }
+  if (s.teleport) { s.teleport = false; s.usedTP = true; s.escaped = true; flipFn(s, 'teleport'); ev && ev.push([s, 'Teleport rút khỏi trận']); return; }
   s.dead = true;
 }
 // sát thương thô của X ở pha này (trước DEF). r: 0 Miss, 1 thường, 2 Crit
@@ -2099,7 +2112,7 @@ function phase(st, sA, sB, rA, rB, ev) {
   let first = 0;
   if (shA && !shB) first = 1; else if (shB && !shA) first = 2; else if (spA > spB) first = 1; else if (spB > spA) first = 2;
   A._hitNow = 0; B._hitNow = 0; A.curS = sA; B.curS = sB;
-  for (const [X, O, so] of [[A, B, sB], [B, A, sA]]) if (X.bear && so === 2) { X.bear = false; O.trapped = true; const n = direct(X, O, N.bear); ev && ev.push([O, 'dính Bear Trap, mất ' + n + ' HP, không né được']); } // 0.28
+  for (const [X, O, so] of [[A, B, sB], [B, A, sA]]) if (X.bear && so === 2) { X.bear = false; O.trapped = true; flipFn(X, 'beartrap'); const n = direct(X, O, N.bear); ev && ev.push([O, 'dính Bear Trap, mất ' + n + ' HP, không né được']); } // 0.28
   const dA = rawDmg(A, st, rA, first === 1 || (sB !== 0)), dB = rawDmg(B, st, rB, first === 2 || (sA !== 0));
   const mA = 1, mB = 1; let nmA = 1, nmB = 1, whyA = null, whyB = null;
   // att đánh vào def đang ở thế sDef
@@ -2128,8 +2141,9 @@ function phase(st, sA, sB, rA, rB, ev) {
   for (const [X, s, so] of [[A, sA, sB], [B, sB, sA]]) if (X.archer) X.arrows = s !== 0 ? Math.min(X.arrowMax || 3, X.arrows + 1) : so === 2 ? Math.max(0, X.arrows - 1) : 0; // 0.28 (Clair 13/12): bị Dodge chỉ mất 1 vòng
   // hết pha: Bandage hồi, Smoke/Caltrops đếm lùi, mệt sau khi né (Clair 12/12)
   for (const X of [A, B]) {
-    if (X.bandage && !X.rot && !X.dead && !X.escaped && X.hp > 0) { const h = Math.min(X.maxHp - X.hp, N.bandage * X.bandage); if (h > 0) { X.hp += h; ev && ev.push([X, 'Bandage hồi ' + h]); } }
+    if (X.bandage && !X.rot && !X.dead && !X.escaped && X.hp > 0) { const h = Math.min(X.maxHp - X.hp, N.bandage * X.bandage); if (h > 0) { X.hp += h; flipFn(X, 'bandage', X.bandage); ev && ev.push([X, 'Bandage hồi ' + h]); } }
     if (X.smoke > 0) X.smoke--; if (X.slow > 0) X.slow--; if (X.lenh > 0) X.lenh--; if (X.taunted > 0) X.taunted--; if (X.weak > 0) X.weak--; if (X.vantage > 0) X.vantage--; X.feintNow = false;
+    if (X.flipNext && X.flipNext.length) { for (const f of X.flipNext) flipFn(X, f); X.flipNext = []; }
     X.netted = X.netNext ? 1 : 0; X.netNext = false;
     if (X.locked && st.phase >= 2) unlockFns(X, ev); // Arrest: hết 2 pha đầu, lá bị khoá dùng lại được
     X.tired = X.tiredNext; X.tiredNext = false;
@@ -2141,12 +2155,12 @@ function phase(st, sA, sB, rA, rB, ev) {
     if (X.poison + X.steep > 0) { const n = direct(O, X, N.venom * (X.poison + X.steep)); ev && ev.push([X, 'trúng độc, mất ' + n]);
       if (O.steeped && !O.rot && !O.dead && !O.escaped && O.hp > 0) { const h = Math.min(O.maxHp - O.hp, Math.round(n * N.steepHeal)); if (h > 0) { O.hp += h; ev && ev.push([O, 'Steeped hồi ' + h]); } } }
     if (X.rot) { const n = direct(O, X, N.rot); ev && ev.push([X, 'Rot, mất ' + n]); } // 0.32
-    if (O.bomb && ph === N.bombPh) { O.bomb = false; const n = direct(O, X, X.maxHp * N.bomb); ev && ev.push([X, 'Time Bomb nổ, mất ' + n]); }
+    if (O.bomb && ph === N.bombPh) { O.bomb = false; flipFn(O, 'timebomb'); const n = direct(O, X, X.maxHp * N.bomb); ev && ev.push([X, 'Time Bomb nổ, mất ' + n]); }
     checkDeath(X, ev);
   }
   void mA; void mB;
 }
-function cloneSide(s) { const o = Object.assign({}, s); o.pct = Object.assign({}, s.pct); return o; }
+function cloneSide(s) { const o = Object.assign({}, s); o.pct = Object.assign({}, s.pct); o.absorbQ = (s.absorbQ || []).slice(); o.shown = null; o.flipNext = []; return o; } // bản nháp của máy: không lật bài thật
 function cloneSt(st) { return { A: cloneSide(st.A), B: cloneSide(st.B), phase: st.phase, maxPh: st.maxPh, scene: st.scene, tags: st.tags.slice(), flared: st.flared, spdSwap: st.spdSwap, eval: true }; } // eval: máy ước lượng, Smoke tính theo kì vọng chứ không tung
 function missP(s, seen) { const f = s.steady || !seen ? 0 : s.fear; return Math.min(19, 1 + f) / 20; }
 const KILL = 2000, HP_W = 2000; // HP_W: 100% HP quy ra điểm, cỡ máu trung bình
@@ -2227,6 +2241,7 @@ function fnFor(f, char) { const c = CHARS[char]; if (f === 'weakpoint') return !
 function applyFn(s, st, f) {
   const card = f.startsWith('switch') ? 'switch' : f; // Switch: nước đi mang theo bật hay tắt đèn
   s.fns.splice(s.fns.indexOf(card), 1);
+  s.on[card] = (s.on[card] || 0) + 1;
   const o = st.A === s ? st.B : st.A;
   switch (f) {
     case 'feint': s.feintNow = true; break;
@@ -2246,7 +2261,7 @@ function applyFn(s, st, f) {
     case 'retaliate': s.retal = true; break;
     case 'adrenaline': s.pct.atk += N.adrenAtk; s.hp -= N.adrenHp; s.maxHp -= N.adrenHp; if (s.hp <= 0) s.hp = 1; break;
     case 'smoke': s.smoke = N.smokePh; break;
-    case 'guard': case 'decoy': s.absorb += 1; break;
+    case 'guard': case 'decoy': s.absorb += 1; s.absorbQ.push(f); break;
     case 'protect': s.protect = N.protect; break;
     case 'counter': s.counter = true; break;
     case 'quickstep': s.spdAdd += N.quickstep; break;
@@ -2258,7 +2273,13 @@ function applyFn(s, st, f) {
     case 'switch-den': st.tags = st.tags.filter(t => t !== 'toi'); if (!st.tags.includes('den')) st.tags.push('den'); st.flared = true; break;
     case 'switch-toi': st.tags = st.tags.filter(t => t !== 'den'); if (!st.tags.includes('toi')) st.tags.push('toi'); break;
   }
+  if (FLIP_NOW[card]) flipFn(s, card); else if (FLIP_END[card]) s.flipNext.push(card);
 }
+// Lật bài (Clair 13/12): lá úp có tác dụng rồi thì lật lên. Lá có tác dụng thấy ngay (chỉ số, cảnh, độc, xúc xắc) lật lúc bật;
+// Feint, Steady lật cuối pha (sau khi đã chọn thế); lá chờ (Guard, Decoy, Bandage, Counter, bẫy...) lật lúc chạy lần đầu.
+const FLIP_NOW = { remedy: 1, adrenaline: 1, quickstep: 1, switch: 1, whetstone: 1, disarm: 1, lucky: 1, caltrops: 1, venom: 1, rot: 1, taunt: 1, tailwind: 1, reinforce: 1 };
+const FLIP_END = { feint: 1, steady: 1 };
+function flipFn(s, f, n = 1) { if (!s || !s.shown) return; const lim = PASSIVE[f] ? 1 : (s.on[f] || 0); for (let k = 0; k < n && (s.shown[f] || 0) < lim; k++) { s.shown[f] = (s.shown[f] || 0) + 1; s.flips.push(f); } }
 // Disarm: vũ khí đối thủ mất tác dụng (ATK/SPD của vũ khí, chiêu riêng đi kèm, buff cảnh cho vũ khí)
 function disarm(o) {
   if (!o.w || o.disarmed) return; o.disarmed = true;
@@ -2488,6 +2509,35 @@ function autoDeck(team, table) { // nút "Tự xếp" và bộ của máy: vũ k
 }
 function buildDeck(team, deck, table) { return shuffle((deck && !deckProblem(team, deck) ? deck : autoDeck(team, table)).slice()); }
 function draw(p, n) { let k = 0; for (let i = 0; i < n && p.deck.length && p.hand.length < HAND_MAX; i++) { p.hand.push(p.deck.pop()); k++; } return k; }
+// Đổi bài (Clair 13/12): mỗi ván mỗi bên 3 lần, lúc đang úp bài. Bỏ hẳn 1 lá trên tay (ra khỏi ván), xem 3 lá trên cùng chồng rút,
+// lấy 1 lá; 2 lá còn lại về đáy chồng rút (cuối lượt chồng rút vẫn xáo như mọi khi). Không dùng xúc xắc chung nên online không lệch.
+const SWAPS = 3, SWAP_SEE = 3;
+function swapTop(p) { return p.deck.slice(-SWAP_SEE).reverse(); } // lá trên cùng đứng đầu
+function swapCan(p) { return (p.uses.swap || 0) > 0 && p.deck.length > 0 && p.hand.length > 0; }
+function swapDo(p, out, pick) {
+  const i = p.hand.indexOf(out); if (i < 0 || !swapCan(p)) return false;
+  const top = swapTop(p); if (!(pick >= 0 && pick < top.length)) return false;
+  p.hand.splice(i, 1); p.deck.splice(p.deck.length - top.length, top.length);
+  p.hand.push(top[pick]); p.deck.unshift(...top.filter((_, k) => k !== pick));
+  p.uses.swap--; return true;
+}
+// lá chết: không quái nào còn sống (trên sân) dùng được
+function deadCard(p, c) {
+  const us = p.units.filter(u => u.alive).map(u => u.char), k = c.slice(2);
+  if (c[0] === 'w') return !us.some(ch => canUse(ch, k, fullTeam(p)));
+  return !us.some(ch => fnFor(k, ch));
+}
+// máy: có lá chết trên tay thì đổi, lấy lá dùng được tốt nhất trong 3 lá
+function aiSwap(p) {
+  let n = 0;
+  while (swapCan(p)) {
+    const out = p.hand.find(c => deadCard(p, c)); if (!out) break;
+    const top = swapTop(p), sc = c => deadCard(p, c) ? -1 : c[0] === 'w' ? 6 : (FN_RANK[c.slice(2)] || 3);
+    let b = 0; top.forEach((c, k) => { if (sc(c) > sc(top[b])) b = k; });
+    swapDo(p, out, b); n++;
+  }
+  return n;
+}
 function takeFromHand(p, cards) { for (const c of cards) { const i = p.hand.indexOf(c); if (i >= 0) p.hand.splice(i, 1); } }
 
 function newGame(cfg) {
@@ -2497,7 +2547,7 @@ function newGame(cfg) {
     const full = c.team.concat(c.table ? [c.table] : []);
     const p = { i, ctrl: c.ctrl, name: c.name, table: c.table, team: c.team.slice(),
       units: c.team.map(ch => ({ char: ch, lives: 3, fear: 0, alive: true, killedBy: null, killedTurn: -9, twin: false })),
-      deck: buildDeck(full, c.deck, c.table), hand: [], uses: { table: USES[c.table] || 0, chinhdien: hasLink(full, 'chinhdien') ? 1 : 0, songket: c.team.includes('noel') && c.team.includes('noah') ? 1 : 0 } };
+      deck: buildDeck(full, c.deck, c.table), hand: [], uses: { table: USES[c.table] || 0, chinhdien: hasLink(full, 'chinhdien') ? 1 : 0, songket: c.team.includes('noel') && c.team.includes('noah') ? 1 : 0, swap: SWAPS } };
     draw(p, 5); G.sides.push(p);
   });
   const d = [1 + ri(20), 1 + ri(20)]; while (d[0] === d[1]) { d[1] = 1 + ri(20); }
@@ -2521,6 +2571,8 @@ function markDeath(G, p, u, killerSide, killerChar) {
 // X/Y: hai mặt trận; ux/uy: quái thật của hai bên (tim). Trả mảng [p, u, kết quả loseLife] để giao diện ghi chữ.
 function retaliate(G, px, ux, X, py, uy, Y) {
   const out = [];
+  if (X.dead && X.retal && uy.alive) flipFn(X, 'retaliate');
+  if (Y.dead && Y.retal && ux.alive) flipFn(Y, 'retaliate');
   if (X.dead && X.retal && uy.alive) out.push([py, uy, loseLife(G, py, uy, null, null, false)]);
   if (Y.dead && Y.retal && ux.alive) out.push([px, ux, loseLife(G, px, ux, null, null, false)]);
   return out;
@@ -2644,7 +2696,7 @@ function cleanup(G, ai, attPlan, defPlan, fought) {
 }
 
 root.DC = { MAX_PHASE, TEA_PHASE, maxPh, DARK_FROM, R, N, seed, getSeed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, TAGS, STAT_TEN, PHE, LINKS, THUAN, NGHICH, FN, FNS, FN_RANK, fnFor, PASSIVE, HIDDEN, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName, pctTxt, DRAW_ATT, DRAW_DEF,
-  teamFx, hasLink, banned, retaliate, phesOf, buffPhe, arrestLock, unlockFns, joinUnit, aiJoin, fullTeam, unitFor, loseLife, markDeath, newBattle, tagsAt, hasTag, sceneFit, sceneLines, flying, shadowOn, arrowRain, peekKind, battleWinner, leonDebuffs, TB_WHEN, tableCan, tableUse, aiTable, twinAfter, canCanLoser, pickCard,
+  teamFx, hasLink, banned, SWAPS, SWAP_SEE, swapTop, swapCan, swapDo, deadCard, aiSwap, flipFn, FLIP_NOW, FLIP_END, retaliate, phesOf, buffPhe, arrestLock, unlockFns, joinUnit, aiJoin, fullTeam, unitFor, loseLife, markDeath, newBattle, tagsAt, hasTag, sceneFit, sceneLines, flying, shadowOn, arrowRain, peekKind, battleWinner, leonDebuffs, TB_WHEN, tableCan, tableUse, aiTable, twinAfter, canCanLoser, pickCard,
   mkSide, phase, checkDeath, effAtk, effDef, effSpd, aiStance, matrixFor, solve, rollD20, canActivate, applyFn, aiActivate, stripBest, stripFn,
   roster, legalTeams, buildDeck, autoDeck, deckProblem, deckCount, usableWeapons, DECK_SIZE, COPY_MAX, draw, takeFromHand, newGame, attackerOf, flipScenes, returnScenes, aiTeam, aiAttackPlan, aiDefendPlan,
   attackCands, planCards, cleanup, pWin, chooseWeapon, chooseFns, tableGet, clearTable, quickBattle, defWeapon };
@@ -2657,7 +2709,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.37';
+const GAME_VERSION = '0.38';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3280,7 +3332,7 @@ function board(o = {}) {
     <div class="zone me"><div class="units">${me.units.map((u, i) => unitHtml(me, i, { cls: o.cls ? o.cls(me.i, i) : '', eq: eqOf(me.i, i) || { w: null, fns: [] }, rm: o.rm, empty: (o.empty && o.empty(i)) || !(eqOf(me.i, i) && (eqOf(me.i, i).w || eqOf(me.i, i).fns.length)) })).join('')}</div></div>
     <div class="dock">
       <div class="dk2">${seatHtml(me, true)}<div class="scn">${scn}</div><div class="pile do tpile ${tr.ready ? 'on' : ''}" data-terrain><b>${G.box.length}</b><span>TERRAIN</span></div></div>
-      <div class="dk1"><div class="pile xanh" data-deck><b>${me.deck.length}</b><span>RÚT</span></div>
+      <div class="dk1"><div class="pile xanh" data-deck><b>${me.deck.length}</b><span>RÚT</span>${o.swap ? `<button class="swb ${o.swap.n > 0 && me.deck.length ? '' : 'off'}" data-swap>ĐỔI<i>${o.swap.n}</i></button>` : ''}</div>
         <div class="hand-wrap"><div class="hand" style="--n:${Math.max(4,left.length)}">${handHtml(left, o)}</div><span class="lbl">Trên tay ${me.hand.length}/${D.HAND_MAX}${o.dragHint ? ' · kéo thẻ lên quái để gắn, chạm để đọc' : ' · chạm thẻ để đọc'}</span></div>
 </div>
     </div></div>`;
@@ -3367,7 +3419,8 @@ function bindBoard(o) {
   });
   $app.querySelectorAll('[data-seat]').forEach(el => el.onclick = () => seatInfo(G.sides[+el.dataset.seat]));
   $app.querySelectorAll('[data-skill]').forEach(el => el.onclick = () => skillTap(G.sides[+el.dataset.skill]));
-  const dk = $app.querySelector('[data-deck]'); if (dk) dk.onclick = () => toast(`Chồng bài còn ${G.sides[ME].deck.length} lá. Lượt công hay lượt thủ đều rút ${D.DRAW_ATT} lá.`);
+  const sw = $app.querySelector('[data-swap]'); if (sw) sw.onclick = e => { e.stopPropagation(); o.swap.run(); };
+  const dk = $app.querySelector('[data-deck]'); if (dk) dk.onclick = () => o.swap ? o.swap.run() : toast(`Chồng bài còn ${G.sides[ME].deck.length} lá. Lượt công hay lượt thủ đều rút ${D.DRAW_ATT} lá.`);
 }
 function seatInfo(p) {
   const k = p.table, c = D.CHARS[k], mine = p.i === ME;
@@ -3496,13 +3549,15 @@ function rulesSheet() {
   <h3>Trận tối đa 10 pha</h3>
   <p>Trận đánh tới khi có quái gục (chết hoặc Teleport rút), tối đa 10 pha (Châm thêm trà của Edgar nới lên 12). Không được dùng cùng một thế hai pha liền. Mỗi pha hai bên bật tối đa 1 thẻ chức năng, rồi cùng úp một thế:</p>
   <p><b>Attack</b>: gây đủ DMG. Hai bên cùng Attack thì ai SPD cao hơn đánh trước.<br><b>Guard</b>: chặn 30% đòn và trừ thêm theo DEF, nhưng bị Attack phá thế thì pha sau đòn yếu đi (×0,7); gặp Dodge thì bắt bài, pha sau đòn ×1,5.<br><b>Dodge</b>: SPD không thấp hơn bên Attack thì né trọn và chém trả 50% ATK, nhưng pha sau mệt, −20% SPD; thấp hơn thì né sượt, vẫn nhận 60%.</p>
-  <p><b>Thẻ chức năng luôn úp</b>: bên kia chỉ thấy bạn gắn mấy lá và lúc nào ô lá loé sáng, không biết là lá gì. Vũ khí thì hai bên đều thấy.</p>
+  <p><b>Thẻ chức năng luôn úp</b>: bên kia chỉ thấy bạn gắn mấy lá và lúc nào ô lá loé sáng, không biết là lá gì. Vũ khí thì hai bên đều thấy. Lá úp <b>có tác dụng rồi thì lật lên</b> cho bên kia thấy: lá có tác dụng ngay (Lucky Coin, Adrenaline, Venom…) lật lúc bật, Lucky Coin hiện cả xúc xắc; Feint, Steady lật cuối pha; lá chờ (Guard, Decoy, Bandage, Counter, bẫy…) lật lúc chạy lần đầu.</p>
   <p><b>DMG</b> = ATK + vũ khí + thẻ + cảnh. <b>Roll</b> xúc xắc 20 mặt khi Attack: mặt 1 là Miss (đòn bằng 0), mặt 20 là Crit (+1). Mỗi điểm Fear thêm một mặt Miss.</p>
   <p>Hạ hết HP đối thủ là thắng lượt; hết 10 pha mà cả hai còn đứng thì bên còn nhiều % HP hơn thắng. Thua mất 1 tim, hoà cả hai mất 1 tim.</p>
   <h3>Fear và Trauma</h3>
   <p>Chết trong trận: +1 Fear, giữ cả ván. Fear quái mình thấy, quái đối thủ ẩn tới biên bản cuối ván. Gặp lại kẻ vừa giết mình ngay lượt kế: −1 ATK (Trauma).</p>
   <h3>Hết lượt</h3>
   <p>Thẻ của quái có ra trận trộn về bộ bài; thẻ của quái không ra trận trả về tay. Đổi bên công. Tay tối đa ${D.HAND_MAX} lá.</p>
+  <h3>Đổi bài</h3>
+  <p>Mỗi ván mỗi bên được <b>đổi bài ${D.SWAPS} lần</b>, lúc đang úp bài (lượt công hay lượt thủ): chạm chồng <b>RÚT</b>, bỏ hẳn 1 lá trên tay ra khỏi ván, xem ${D.SWAP_SEE} lá trên cùng chồng rút rồi lấy 1 lá; các lá còn lại về đáy chồng. Dùng khi kẹt lá không ai trong đội dùng được.</p>
   <h3>Cầm máy</h3>
   <p><b>Kéo</b> thẻ lên quái để gắn, kéo thẻ đã gắn ra ngoài để gỡ. <b>Chạm</b> chỉ để đọc chữ. Nút <b>Skill</b> là kỹ năng của người ngồi ghế.</p></div>`);
 }
@@ -4030,7 +4085,7 @@ function chatPop(who, t, mine) {
 function chatEnd() { chatClose(); if (CHAT.btn) CHAT.btn.remove(); if (CHAT.stack) CHAT.stack.remove(); CHAT.btn = CHAT.stack = null; }
 // bài riêng của một bên (tay, chồng bài, lượt kỹ năng, Fear quái mình) gửi kèm khi úp bài
 function privSnap(p) { return { hand: p.hand.slice(), deck: p.deck.slice(), uses: Object.assign({}, p.uses), fear: p.units.map(u => u.fear) }; }
-function applySnap(p, s) { if (!s) return; p.hand = s.hand.slice(); p.deck = s.deck.slice(); p.uses = Object.assign({}, s.uses); s.fear.forEach((f, i) => { p.units[i].fear = f; }); }
+function applySnap(p, s) { if (!s) return; if (p.ctrl === 'remote' && s.uses && s.uses.swap < (p.uses.swap ?? D.SWAPS)) toast(`${NET.oppName || 'Đối thủ'} vừa đổi bài (còn ${s.uses.swap} lần).`, 2200); p.hand = s.hand.slice(); p.deck = s.deck.slice(); p.uses = Object.assign({}, s.uses); s.fear.forEach((f, i) => { p.units[i].fear = f; }); }
 function localShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function gHash(g) { const c = JSON.parse(JSON.stringify(g)); delete c.log; c.sides.forEach(p => { delete p.ctrl; }); const s = JSON.stringify(c); let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h; }
 // máy tự chơi khi thử (?auto=1&net=…): nước đi lấy từ máy nhưng không đụng dòng xúc xắc chung
@@ -4336,7 +4391,7 @@ function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
       seen = od.s; peekMsg = `${bName(T, hi === T.ai ? 1 : 0)} úp <b>${D.STANCE[seen]}</b>.`;
     };
     const render = () => {
-      const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${fnSeen(act[T.ai], T.ai)}` : '', act[T.di] ? `${bName(T, 1)} bật ${fnSeen(act[T.di], T.di)}` : ''].filter(Boolean).join(' · ');
+      const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${fnSeen(act[T.ai], T.ai, bsOf(T, T.ai))}` : '', act[T.di] ? `${bName(T, 1)} bật ${fnSeen(act[T.di], T.di, bsOf(T, T.di))}` : ''].filter(Boolean).join(' · ');
       const canSense = !used && myPeek === 'sense', P = G.sides[hi], canTb = !waiting && D.tableCan(P, me, o, st, 'mid');
       battleView(T, st, { ctl: waiting ? 'none' : 'stance', rows, notes,
         mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}${waiting ? '' : tbHint(P, me, o, st)}
@@ -4374,15 +4429,16 @@ async function playTurn() {
   if (Pa.ctrl === 'human') await drawCine(Pa, D.DRAW_ATT); else await oppDrawCine(Pa, D.DRAW_ATT);
   const drawn = Pa.hand.length - h0;
   if (Pd.ctrl === 'human') await drawCine(Pd, D.DRAW_DEF); else await oppDrawCine(Pd, D.DRAW_DEF); // Clair 12/12: hai bên cùng rút 3
+  if (!TUT) for (const p of [Pa, Pd]) if (p.ctrl === 'ai' && D.aiSwap(p)) toast('Đối thủ vừa đổi bài (còn ' + p.uses.swap + ' lần).', 2000); // 0.38 Đổi bài
   ck('pre-flip'); const flip = D.flipScenes(G); ck('flip');
   const T = { ai, di, flip, drawn };
   // bên công
   let attP = null;
-  if (Pa.ctrl === 'human') { T.att = AUTO && NET.on ? aside(() => netAutoAtt(T, Pa)) : await humanAttack(T); if (NET.on) { T.att = JSON.parse(JSON.stringify(T.att)); netSend(netKey('att'), { plan: T.att, snap: privSnap(Pa) }); netFrozen(T, ai, T.att.equip); } }
+  if (Pa.ctrl === 'human') { T.att = AUTO && NET.on ? aside(() => { D.aiSwap(Pa); return netAutoAtt(T, Pa); }) : await humanAttack(T); if (NET.on) { T.att = JSON.parse(JSON.stringify(T.att)); netSend(netKey('att'), { plan: T.att, snap: privSnap(Pa) }); netFrozen(T, ai, T.att.equip); } }
   else if (Pa.ctrl === 'remote') { attP = netWait(netKey('att'), false); attP.then(d => { attP.d = d; }); } // bên thủ úp bài cùng lúc, không phải chờ
   else T.att = TUT ? tutAttPlan(ai, flip) : D.aiAttackPlan(G, ai, flip);
   // bên thủ
-  if (Pd.ctrl === 'human') { T.def = AUTO && NET.on ? aside(() => D.aiDefendPlan(G, di, flip, null)) : await humanDefend(T); if (NET.on) { T.def = JSON.parse(JSON.stringify(T.def)); netSend(netKey('def'), { plan: T.def, snap: privSnap(Pd) }); netFrozen(T, di, T.def.equip); } }
+  if (Pd.ctrl === 'human') { T.def = AUTO && NET.on ? aside(() => { D.aiSwap(Pd); return D.aiDefendPlan(G, di, flip, null); }) : await humanDefend(T); if (NET.on) { T.def = JSON.parse(JSON.stringify(T.def)); netSend(netKey('def'), { plan: T.def, snap: privSnap(Pd) }); netFrozen(T, di, T.def.equip); } }
   else if (Pd.ctrl === 'remote') { const m = await netWait(netKey('def'), 'úp bài'); T.def = m.plan; applySnap(Pd, m.snap); }
   else {
     let knows = null;
@@ -4657,6 +4713,34 @@ function terrainDeck(sids, o = {}) {
 }
 
 // ---------- người chơi làm bên công ----------
+// ---------- Đổi bài (Clair 13/12): 3 lần mỗi ván ----------
+function swapOpt(p, eq, render) {
+  if (TUT) return null;
+  if (p.uses.swap == null) p.uses.swap = D.SWAPS; // ván lưu từ bản cũ
+  return { n: p.uses.swap, run: () => swapSheet(p, eq, render) };
+}
+function swapSheet(p, eq, after) {
+  const n = p.uses.swap || 0, left = handLeft(p, eq);
+  if (n <= 0) return toast('Ván này bạn đã đổi bài đủ 3 lần.', 2200);
+  if (!p.deck.length) return toast('Chồng rút hết bài, không đổi được.', 2200);
+  if (!left.length) return toast('Không còn lá nào trên tay để bỏ (gỡ thẻ khỏi quái trước).', 2400);
+  $sheet.innerHTML = `<div class="sheet"><div><h2>Đổi bài (còn ${n}/${D.SWAPS} lần)</h2>
+    <p>Chọn 1 lá trên tay để <b>bỏ hẳn khỏi ván</b>. Sau đó bạn xem ${Math.min(D.SWAP_SEE || 3, p.deck.length)} lá trên cùng chồng rút và lấy 1 lá; các lá còn lại về đáy chồng rút.</p>
+    <div class="hand swh">${handHtml(left, {})}</div><button class="btn" data-n>Thôi</button></div></div>`;
+  $sheet.querySelector('[data-n]').onclick = () => { $sheet.innerHTML = ''; };
+  $sheet.querySelector('.sheet').onclick = e => { if (e.target.classList.contains('sheet')) $sheet.innerHTML = ''; };
+  $sheet.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => {
+    const out = b.dataset.hc, top = D.swapTop(p);
+    $sheet.innerHTML = `<div class="sheet"><div><h2>Lấy 1 lá</h2>
+      <p>Bỏ <b>${esc(D.cardName(out))}</b>. ${top.length > 1 ? `Chọn 1 trong ${top.length} lá trên cùng chồng rút. Lá không chọn về đáy chồng.` : 'Chồng rút chỉ còn 1 lá.'}</p>
+      <div class="hand swh">${handHtml(top, {})}</div></div></div>`;
+    $sheet.querySelectorAll('[data-hc]').forEach((c, k) => c.onclick = () => {
+      $sheet.innerHTML = '';
+      if (D.swapDo(p, out, k)) { sfx('drop'); toast(`Đổi ${D.cardName(out)} lấy ${D.cardName(top[k])}. Còn ${p.uses.swap} lần.`, 2400); }
+      after();
+    });
+  });
+}
 function humanAttack(T) {
   const p = G.sides[T.ai], opp = G.sides[T.di];
   const plan = { sid: null, att: null, tgt: null, equip: {}, riina: false };
@@ -4694,7 +4778,7 @@ function humanAttack(T) {
         cls: (si, i) => si === p.i ? (plan.att === i || plan.riina ? 'sel' : '') : (plan.tgt === i ? 'tgt' : ''),
         eq: { [p.i]: eqMe }, rm: true, empty: i => p.units[i].alive && (plan.riina || plan.att == null || plan.att === i),
         onRemove: key => { removeCard(plan.equip, key); render(); },
-        left: handLeft(p, plan.equip), dragHint: true,
+        left: handLeft(p, plan.equip), dragHint: true, swap: swapOpt(p, plan.equip, render),
         terrain: { mode: 'att', ready: s2 },
         kheHint: s2 ? 'Chạm bộ thẻ Terrain bên cạnh để rút cảnh, rồi kéo 1 cảnh vào khe này.' : 'Trang bị và chọn quái đánh trước, rồi mới rút cảnh.',
         onTerrain: () => s2 ? terrainDeck(T.flip, { pick: sid => { plan.sid = sid; finish(); } }) : toast(plan.att == null ? 'Kéo quái của bạn sang quái bên kia trước đã.' : `Kéo ${nm(plan.att)} sang quái bên kia trước đã.`, 2200),
@@ -4754,7 +4838,7 @@ function humanDefend(T) {
           <button class="btn main" data-ok>Vào trận</button>`,
         eq: { [p.i]: eqMe }, rm: true, empty: i => p.units[i].alive,
         onRemove: key => { removeCard(plan.equip, key); render(); },
-        left: handLeft(p, plan.equip), dragHint: true,
+        left: handLeft(p, plan.equip), dragHint: true, swap: swapOpt(p, plan.equip, render),
         terrain: { mode: 'def' }, kheHint: 'Bên công sẽ kéo 1 cảnh vào khe này. Chạm bộ Terrain để xem 3 cảnh.',
         onTerrain: () => terrainDeck(T.flip),
       });
@@ -4884,6 +4968,7 @@ async function battle(T) {
   if (TUT) TUT.st = st;
   const side = i => i === T.ai ? A : B; // mặt trận của bên i
   const opp = i => i === T.ai ? B : A;
+  T.bs = { [T.ai]: A, [T.di]: B };
   const notes = [];
   // Unlock (Clevia trên sân) rồi Gỡ (Clevia ngồi bàn)
   for (const i of [T.ai, T.di]) {
@@ -4938,12 +5023,15 @@ async function battle(T) {
     for (const i of [T.ai, T.di]) if (G.sides[i].ctrl === 'ai' && D.aiTable(G.sides[i], side(i), opp(i), st, 'mid')) await tbUse(i, G.sides[i], side(i), opp(i), st, notes); // 0.24: Encore 2nd, Ra giá của máy
     if (!AUTO) for (const i of [T.ai, T.di]) if (act[i]) {
       battleView(T, st, { mid: `<div class="say"><b>Pha ${ph}</b></div>`, ctl: 'none', notes, rows });
-      if (hidFor(act[i], i)) { await hiddenFx(); continue; } // bên kia bật lá úp: chỉ thấy ô lá loé sáng
+      if (hidFor(act[i], i, side(i))) { await hiddenFx(); continue; } // bên kia bật lá úp: chỉ thấy ô lá loé sáng
+      if (i !== ME && D.HIDDEN[act[i]]) { await hiddenFx(); await flipBanner(T, i, fnCard(act[i])); continue; } // 0.38: lá có tác dụng ngay thì lật luôn
       await playFx(FN_FX[act[i]], [D.CHARS[side(i).char].ten, D.FN[act[i]][0], G.sides[i].ctrl === 'human' ? '#9CCBF2' : '#FF6B7D', G.sides[i].ctrl === 'human']);
     }
-    for (const i of [T.ai, T.di]) if (act[i] && i === ME) { const me = side(i); // kết quả xúc xắc của thẻ chỉ người bật thấy
-      if (act[i] === 'lucky' && me.luckyStat) notes.push(`Lucky Coin: ${D.CHARS[me.char].ten} +15% ${D.STAT_TEN[me.luckyStat]} cả trận.`);
+    for (const i of [T.ai, T.di]) if (act[i] === 'lucky' && side(i).luckyStat) { const me = side(i); // 0.38 (Clair 13/12): hai bên cùng thấy xúc xắc Lucky Coin
+      notes.push(`Lucky Coin (${i === ME ? 'bạn' : 'đối thủ'}): ${D.CHARS[me.char].ten} +15% ${D.STAT_TEN[me.luckyStat]} cả trận.`);
+      if (!AUTO) await luckyDice(me.luckyStat, i === ME);
     }
+    drainFlips(T, notes);
     for (const i of [T.ai, T.di]) if (act[i] === 'caltrops' && side(i).caltropsN) { const n = side(i).caltropsN; // 0.32 (Clair 13/12): hai bên cùng thấy xúc xắc Caltrops
       notes.push(`Caltrops (${i === ME ? 'bạn' : 'đối thủ'}): ${i === ME ? 'đối thủ' : 'quái của bạn'} −200 SPD trong ${n} pha.`);
       await caltropsDice(n, i === ME);
@@ -4973,7 +5061,7 @@ async function battle(T) {
     const dA0 = A.dealt, dB0 = B.dealt, hp0 = [A.hp, B.hp];
     const ev = [];
     D.phase(st, s[T.ai], s[T.di], rlA ? rlA.res : 1, rlB ? rlB.res : 1, ev); ck('ph' + ph + ':' + s[T.ai] + s[T.di]);
-    rows.push({ ph, act: { a: act[T.ai], d: act[T.di] }, s: [s[T.ai], s[T.di]], rl: [rlA, rlB], got: [A.dealt - dA0, B.dealt - dB0], hp0, hp1: [A.hp, B.hp], ev: ev.map(([w, t]) => `${D.CHARS[w.char].ten}: ${t}`) });
+    rows.push({ ph, act: { a: act[T.ai], d: act[T.di] }, s: [s[T.ai], s[T.di]], rl: [rlA, rlB], got: [A.dealt - dA0, B.dealt - dB0], hp0, hp1: [A.hp, B.hp], ev: ev.map(([w, t]) => `${D.CHARS[w.char].ten}: ${t}`), flips: drainFlips(T, notes) });
     if (!AUTO) await phaseShow(T, st, A, B, rows, notes, ph);
     if (A.dead || B.dead || A.escaped || B.escaped) break;
   }
@@ -4986,8 +5074,35 @@ function consumePeek(T, me, P, kind) {
   if (kind === 'linh') P.uses.table--;
 }
 // thẻ úp (Clair 12/12): lá của bên kia thuộc HIDDEN thì chỉ hiện "một lá úp", không lộ tên
-function hidFor(f, owner) { return !!(D.HIDDEN[f] && owner !== ME); }
-function fnSeen(f, owner) { return hidFor(f, owner) ? 'một lá úp' : D.FN[f][0]; }
+function fnCard(f) { return f && f.startsWith('switch') ? 'switch' : f; }
+// Lật bài (Clair 13/12): s là mặt trận của chủ lá; lá đã lật (s.shown) thì bên kia thấy tên
+function hidFor(f, owner, s) { return !!(D.HIDDEN[f] && owner !== ME && !(s && s.shown && s.shown[fnCard(f)])); }
+function fnSeen(f, owner, s) { return hidFor(f, owner, s) ? 'một lá úp' : D.FN[f][0]; }
+function bsOf(T, i) { return T && T.bs ? T.bs[i] : null; }
+// lá vừa lật: ghi một dòng vào nhật ký trận; trả các lá của đối thủ để hiện băng tên
+function drainFlips(T, notes) {
+  const out = [];
+  for (const i of [T.ai, T.di]) { const X = T.bs[i]; if (!X || !X.flips) continue;
+    while (X.flips.length) { const f = X.flips.shift(); const nm = D.FN[f][0];
+      if (i === ME) notes.push(`Lá ${nm} của bạn đã lật, đối thủ thấy rồi.`); else { notes.push(`Lá úp của đối thủ lật lên: ${nm}.`); out.push([i, f]); } } }
+  return out;
+}
+function flipBanner(T, i, f) { return playFx('flip', [D.CHARS[T.bs[i].char].ten + ' · lật bài', D.FN[f][0], '#FF6B7D', false]); }
+// 0.38: Lucky Coin, hai bên cùng thấy xúc xắc
+function luckyDice(stat, mine) {
+  const ABB = { atk: 'ATK', def: 'DEF', spd: 'SPD', hp: 'HP' }, ks = Object.keys(ABB);
+  const html = `<div class="die ${mine ? 'bot' : 'top'} lk" style="${mine ? 'bottom:34%' : 'top:30%'}">${d20Svg('')}</div>
+    <div class="ban-big ${mine ? '' : 'red'}" style="top:${mine ? '30%' : '70%'}"><b>LUCKY COIN</b><small>${mine ? 'Quái của bạn' : 'Quái đối thủ'} +15% ${esc(D.STAT_TEN[stat])} cả trận</small></div>`;
+  return cineRun('dice', html, async (el, root) => {
+    const d = root.querySelector('.die'), t = d.querySelector('.dn');
+    sfx('roll'); let k = 0;
+    const iv = setInterval(() => { t.textContent = ABB[ks[k++ % 4]]; }, 90);
+    await el.wait(1200); clearInterval(iv);
+    t.textContent = ABB[stat]; d.classList.add('land'); sfx('drop');
+    await el.wait(400); root.querySelector('.ban-big').classList.add('on');
+    await el.wait(1500);
+  });
+}
 function bName(T, i) {
   const n = D.CHARS[(i === 0 ? T.uA : T.uD).char].ten;
   if (T.uA.char !== T.uD.char) return n;
@@ -5004,7 +5119,7 @@ function rowText(T, r) {
     if (rl) t += ` <span class="dice ${rl.res === 0 ? 'miss' : rl.res === 2 ? 'crit' : ''}">${rl.face}</span>${rl.res === 0 ? ' Miss' : rl.res === 2 ? ' Crit' : ''}`;
     return t;
   };
-  const acts = [r.act.a ? `${nm(0)} bật ${fnSeen(r.act.a, T.ai)}` : '', r.act.d ? `${nm(1)} bật ${fnSeen(r.act.d, T.di)}` : ''].filter(Boolean).join(' · ');
+  const acts = [r.act.a ? `${nm(0)} bật ${fnSeen(r.act.a, T.ai, bsOf(T, T.ai))}` : '', r.act.d ? `${nm(1)} bật ${fnSeen(r.act.d, T.di, bsOf(T, T.di))}` : ''].filter(Boolean).join(' · ');
   return `<div class="ev"><b>Pha ${r.ph}</b>${acts ? ` <span class="muted">(${acts})</span>` : ''}<br>${part(0)} · ${part(1)}<br>${nm(0)} gây <b>${r.got[0]}</b>, ${nm(1)} gây <b>${r.got[1]}</b>${r.ev.length ? `<br><span class="muted">${r.ev.join('; ')}</span>` : ''}</div>`;
 }
 // ô vũ khí + chức năng: lá đã bật hoặc bị gỡ thì mờ, lá bật được lúc này thì sáng (chạm để bật)
@@ -5013,13 +5128,17 @@ function slotsHtml(orig, s, can, side) {
   const tx = (k, n) => `<span class="slt"><small>${k}</small><i></i>${n}</span>`;
   let h = orig.w ? `<div class="sl w" data-ci="w:${orig.w}"><span class="ico">${cardIco('w:' + orig.w)}</span>${tx('Weapon', esc(D.WEAPONS[orig.w].ten))}</div>` : `<div class="sl w empty"><span class="ico">${svg(WICO.kiem)}</span>${tx('Weapon', '—')}</div>`;
   const fns = orig.fns.slice(); const n = Math.max(2, fns.length);
+  const stillOf = fns.map(f => { const j = left.indexOf(f); if (j >= 0) { left.splice(j, 1); return true; } return false; });
+  // 0.38 lật bài: lá đối thủ đã lật thì hiện mặt (ưu tiên ô đã bật; Teleport, Last Breath tự bật nên vẫn nằm ở ô còn)
+  const shownLeft = Object.assign({}, (side === 'opp' && s.shown) || {}), flipped = fns.map(() => false);
+  for (const pass of [false, true]) fns.forEach((f, k) => { if (f && !flipped[k] && stillOf[k] === pass && shownLeft[f] > 0) { shownLeft[f]--; flipped[k] = true; } });
   for (let k = 0; k < n; k++) {
     const f = fns[k];
     if (!f) { h += `<div class="sl f empty">${tx('Function', '—')}</div>`; continue; }
-    const j = left.indexOf(f), still = j >= 0; if (still) left.splice(j, 1);
+    const still = stillOf[k];
     const on = still && can && can.includes(f);
-    if (side === 'opp' && D.HIDDEN[f]) { h += `<div class="sl f hid ${still ? '' : 'used'}"><span class="ico">?</span>${tx('Function', 'Lá úp')}</div>`; continue; }
-    h += `<div class="sl f ${still ? '' : 'used'} ${on ? 'can' : ''}" ${on ? `data-fn="${f}"` : `data-ci="f:${f}"`}><span class="ico">${cardIco('f:' + f)}</span>${tx(D.PASSIVE[f] && still ? 'Passive' : 'Function', esc(D.FN[f][0]))}</div>`;
+    if (side === 'opp' && D.HIDDEN[f] && !flipped[k]) { h += `<div class="sl f hid ${still ? '' : 'used'}"><span class="ico">?</span>${tx('Function', 'Lá úp')}</div>`; continue; }
+    h += `<div class="sl f ${still && !flipped[k] ? '' : 'used'} ${flipped[k] ? 'lat' : ''} ${on ? 'can' : ''}" ${on ? `data-fn="${f}"` : `data-ci="f:${f}"`}><span class="ico">${cardIco('f:' + f)}</span>${tx(D.PASSIVE[f] && still ? 'Passive' : 'Function', esc(D.FN[f][0]))}</div>`;
   }
   return `<div class="slots ${side || ''}">${h}</div>`;
 }
@@ -5128,7 +5247,7 @@ function humanStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
     };
     if (myPeek === 'linh') { doPeek('linh'); peekMsg = 'Linh cảm: ' + peekMsg; playEye('luke'); }
     const render = () => {
-      const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${fnSeen(act[T.ai], T.ai)}` : '', act[T.di] ? `${bName(T, 1)} bật ${fnSeen(act[T.di], T.di)}` : ''].filter(Boolean).join(' · ');
+      const actTxt = [act[T.ai] ? `${bName(T, 0)} bật ${fnSeen(act[T.ai], T.ai, bsOf(T, T.ai))}` : '', act[T.di] ? `${bName(T, 1)} bật ${fnSeen(act[T.di], T.di, bsOf(T, T.di))}` : ''].filter(Boolean).join(' · ');
       const canSense = !seen && !peekMsg && myPeek === 'sense', P = G.sides[hi], canTb = D.tableCan(P, me, o, st, 'mid');
       battleView(T, st, { ctl: 'stance', rows, notes,
         mid: `<div class="say"><b>Pha ${ph}: chọn thế</b>${actTxt ? `<br><span class="muted">${actTxt}</span>` : ''}${peekMsg ? `<br><span class="ice">${peekMsg}</span>` : ''}${tbHint(P, me, o, st)}</div>
@@ -5155,6 +5274,7 @@ async function phaseShow(T, st, A, B, rows, notes, ph) {
   battleView(T, st, { ctl: 'none', rows, notes, hpShow: r.hp0, mid: `<div class="say"><b>Pha ${ph}</b></div>` });
   await animPhase(T, st, r, r.hp1);
   for (const t of r.ev) { const m = EV_FX.find(([re]) => re.test(t)); if (m) { const [who, what] = t.split(': '); await playFx(m[1], [who, what, '#E8ECF2', false]); } }
+  for (const [i, f] of r.flips || []) await flipBanner(T, i, f); // 0.38: lá úp của đối thủ vừa có tác dụng
   return choose(done => {
     battleView(T, st, { ctl: 'next', rows, notes, onNext: () => { if (TUT) TUT.nexts++; done(); },
       nextLabel: over ? 'Xem kết quả' : 'Pha ' + (ph + 1),
