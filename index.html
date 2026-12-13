@@ -1634,6 +1634,25 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .t8-phe-t{margin:4px auto 8px;max-width:560px;text-align:center;font-size:12.5px;line-height:1.35;color:#C9D2DF}
 .t8-phe-t.muted{color:#7D889C}
 .t8-pt{display:block;margin-top:2px;font-size:10.5px;letter-spacing:.06em;color:#9CCBF2;opacity:.85}
+/* 0.36 (Clair 13/12: điện thoại nhìn không thấy chỉ số): màn trận trên điện thoại. Card tự phóng lấp chỗ trống (growBt);
+   số ATK/SPD/DEF dùng chữ số cao (lining) cho dễ đọc, nhãn ATK/SPD nhỏ lại để số to mà không tràn khung; tag trạng thái và ô trang bị to hơn */
+@media (max-width:899px),(max-aspect-ratio:1/1){
+.bt .ac-bot,.bt .ac.big>.ac-bot{letter-spacing:0}
+.bt .ac-bot>span{gap:.18em;font-size:.88em}
+.bt .ac-bot>span b{font-size:1.62em;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;letter-spacing:.01em}
+.bt .ac-def{width:calc(var(--cw) * .27)}
+.bt .ac-def b{font-size:calc(var(--cw) * .12);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.bt .ac-def small{font-size:calc(var(--cw) * .058)}
+.bt .tag{font-size:11.5px;padding:1px 7px;letter-spacing:.04em}
+.bt .slots{display:grid;grid-template-columns:repeat(2,auto);gap:6px;align-content:center}
+.bt .sl:not(.buff),.bt .slots.opp .sl:not(.buff),.bt .slots.me .sl:not(.buff){width:clamp(34px,calc(var(--cw) * .32),50px);padding:6px}
+.bt-f{gap:8px}
+.bt .sl.buff,.bt.chat .sl.buff{flex:0 1 auto;min-width:118px;max-width:178px;padding:9px 30px 14px;border-image-width:26px 28px 18px}
+.bt .sl.buff small{margin-bottom:8px}
+.bt .sl.buff span{white-space:normal;font-size:11.5px;line-height:1.3}
+.bt .res{min-height:52px}
+.bt .bt-ctl .st,.bt .bt-ctl .st.a,.bt .bt-ctl .st.g,.bt .bt-ctl .st.d{max-height:min(100px,13dvh)}
+}
 </style>
 </head>
 <body>
@@ -2627,7 +2646,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.35';
+const GAME_VERSION = '0.36';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3267,7 +3286,7 @@ function fitBoard() {
   // thiếu nhiều chỗ (card sẽ bé hơn ~3/4) thì bật bố cục gọn trước
   const ac = t.querySelector('.zone.me .ac, .bt-f.bot .ac');
   if (o > 1 && ac && o > ac.offsetHeight * 0.5 && !matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches) { t.classList.add('chat'); o = over(); }
-  if (o <= 0) return;
+  if (o <= 0) return growBt(t, over);
   // tìm cỡ card lớn nhất mà vẫn vừa (chia đôi), co đều mọi hàng quái
   const w0 = zs.map(z => { const c = z.querySelector('.ac'); return c ? c.offsetWidth : 0; });
   const set = k => zs.forEach((z, j) => { if (w0[j]) z.style.setProperty('--cw', Math.max(56, Math.floor(w0[j] * k)) + 'px'); });
@@ -3286,6 +3305,20 @@ function fitBoard() {
     zs.forEach(z => z.style.removeProperty('--cw')); t.classList.add(cls);
     if (over() > 0) fit();
   }
+}
+// 0.36 (Clair 13/12: trên điện thoại card, chỉ số, ô trang bị bé quá mà giữa màn trống): màn trận còn chỗ trống thì phóng card
+// tới khi lấp hết chỗ trống (không cuộn, không tràn ngang), tối đa ~ nửa bề ngang màn
+function growBt(t, over) {
+  if (!t.matches('.bt') || matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches) return;
+  const c = t.querySelector('.bt-f.bot .ac'); if (!c) return;
+  const w0 = c.offsetWidth, MAXW = Math.min(200, window.innerWidth * 0.46);
+  const rows = [...t.querySelectorAll('.bt-f')];
+  const ok = () => over() <= 0 && rows.every(r => r.scrollWidth <= r.clientWidth + 1 && r.getBoundingClientRect().right <= window.innerWidth + 1);
+  const set = w => t.style.setProperty('--cw', Math.floor(w) + 'px');
+  let lo = w0, hi = Math.max(w0, MAXW);
+  set(hi); if (ok()) return;
+  for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; set(m); if (ok()) lo = m; else hi = m; }
+  set(lo);
 }
 addEventListener('resize', fitBoard);
 if (window.visualViewport) visualViewport.addEventListener('resize', fitBoard);
