@@ -1774,11 +1774,11 @@ const LINKS = [
   { id: 'chinhdien', ten: 'Bộ ba chính diện', members: ['luke', 'leon', 'clevia'], mo: 'Mỗi ván một lần, một quái thua lượt không mất tim.' },
   { id: 'songsinh', ten: 'Song sinh', members: ['noah', 'noel'], mo: 'Một đứa chết trong trận thì trận kế đứa kia +25% ATK; đứa đó gục hẳn (hết tim) thì đứa kia +40% ATK tới hết ván.' },
   // 0.35 (Clair 13/12): Joel, Dante, Mary
-  { id: 'bocon', ten: 'Bố con', members: ['joel', 'mary'], mo: 'Mary +15% ATK, DEF, SPD (Mary cầm Búp bê thì +30%). Mary thua lượt mất tim thì trận kế Joel +30% ATK.' },
-  { id: 'baoho', ten: 'Bảo hộ', members: ['luke', 'mary'], mo: 'Có Mary trong đội (sân hay ghế) thì Luke +15% ATK, +10% DEF.' },
+  { id: 'bocon', ten: 'Bố con', members: ['joel', 'mary'], mo: 'Mary +10% ATK, DEF, SPD. Joel mất tim thì trận kế Mary +30% ATK.' },
+  { id: 'baoho', ten: 'Bảo hộ', members: ['luke', 'mary'], mo: 'Luke +15% ATK, +10% DEF. Mary +15% DEF, SPD (Mary cầm Búp bê thì +30%).' },
 ];
 const CHARS = {
-  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', phe2: 'awd', hp: 2740, atk: 720, def: 360, spd: 300, cost: 10, // 0.31: có Viktor, Lysandra thì Clevia ghép AWD dễ, 62% → Cost 10 sig: null,
+  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', phe2: 'awd', hp: 2740, atk: 720, def: 360, spd: 300, cost: 11, // 0.31: có Viktor, Lysandra thì Clevia ghép AWD dễ, 62% → Cost 10 sig: null,
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'den', stat: 'def' },
     san: ['Unlock', 'Luôn bật. Đầu trận gỡ 1 lá chức năng đối thủ đang mang, lá đó vô hiệu trận này.'],
     ban: ['Gỡ', '2 lần mỗi ván. Lúc lật bài, huỷ 1 lá chức năng của đối thủ.'] },
@@ -1786,24 +1786,24 @@ const CHARS = {
     thuan: { tag: 'toi', stat: 'atk' }, nghich: { tag: 'on', stat: 'atk' },
     san: ['Anomaly Sense', 'Luôn bật. Mỗi trận 2 lần, từ pha 1: xem thế đối thủ úp trước khi chọn thế của mình.'],
     ban: ['Linh cảm', '2 lần mỗi ván, lượt thủ: quái bị nhắm xem được thế pha 1 của bên công.'] },
-  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1710, atk: 740, def: 160, spd: 500, cost: 6, sig: null,
+  gerald: { ten: 'Gerald', he: 'Inner', phe: 'hunters', hp: 1710, atk: 740, def: 160, spd: 500, cost: 5, sig: null,
     thuan: { tag: 'den', stat: 'atk', them: 'pha 1 ra đòn trước' }, nghich: { tag: 'toi', stat: 'atk' },
     san: ['The Shadow', 'Luôn bật. Cảnh Đèn sáng: pha 1 ra đòn trước, đòn đầu từ bóng +40%. Cảnh Tối đen: mất bóng.'],
     ban: ['Tách bóng', '2 lần mỗi ván. Nhìn trộm tay bài đối thủ.'] },
-  leon: { ten: 'Leon', he: 'Manifest', phe: 'unframed', hp: 2540, atk: 900, def: 280, spd: 310, cost: 10, sig: 'xich',
+  leon: { ten: 'Leon', he: 'Manifest', phe: 'unframed', hp: 2540, atk: 900, def: 280, spd: 310, cost: 12, sig: 'xich',
     thuan: { tag: 'chat', stat: 'atk' }, nghich: { tag: 'gio', stat: 'atk' },
     san: ['Chain', 'Cần Xích. Đối thủ −100 SPD, kéo được kẻ đang bay, Ô của Riina không đỡ được. Xích Nối: khi thủ, Leon còn từ 2 tim thì vào đỡ thay đồng đội.'],
     ban: ['Sòng phẳng', '1 lần mỗi ván. Lúc lật bài: quái bên mình không cầm vũ khí thì tước vũ khí của quái đối thủ (như thẻ Disarm); quái bên mình đang bị yếu đi gì (Trauma, cảnh nghịch, Xích) thì quái đối thủ cũng bị y hệt trong trận đó.'] },
   riina: { ten: 'Riina', he: 'Manifest', phe: 'hunters', hp: 2650, // 0.29 (Clair 13/12): 2940 → 2650
-    atk: 920, def: 240, spd: 290, cost: 10, sig: 'o',
+    atk: 920, def: 240, spd: 290, cost: 12, sig: 'o',
     thuan: { tag: 'mua', stat: 'def' }, nghich: { tag: 'chat', stat: 'def' },
     san: ['Parasol', 'Cần Ô đen. Ô chặn trọn đòn đầu mỗi trận, chặn hết đòn tầm xa. Mỗi lần trúng đòn, các pha sau +10% ATK (cộng dồn).'],
     ban: ['Tự ý', '1 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% HP.'] },
-  sylvie: { ten: 'Sylvie', he: 'Manifest', phe: 'unframed', hp: 1520, atk: 620, def: 120, spd: 510, cost: 2, sig: 'drone',
+  sylvie: { ten: 'Sylvie', he: 'Manifest', phe: 'unframed', hp: 1520, atk: 620, def: 120, spd: 510, cost: 6, sig: 'drone',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tether', 'Cần Drone. Đòn tầm xa. Cảnh ngoài trời (không có trần) thì bay: kẻ không có tầm xa chỉ gây nửa sát thương (trừ Xích, Ô). Drone tự né đòn đầu.'],
     ban: ['Ra giá', '2 lần mỗi ván. Giữa trận, lúc chọn thế: đổi SPD của quái bên mình với quái đối thủ trong 4 pha.'] },
-  silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 2120, atk: 680, def: 180, spd: 490, cost: 5, sig: 'quat',
+  silas: { ten: 'Silas', he: 'Manifest', phe: 'unframed', hp: 2120, atk: 680, def: 180, spd: 490, cost: 6, sig: 'quat',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Gale', 'Cần Quạt xếp. Cảnh có Gió: thuận thành +40% ATK thay vì +20%, thêm +15% DEF.'],
     ban: ['Nhắc nhở', '2 lần mỗi ván. Đầu một trận, quái bên mình +15% SPD trong trận đó.'] },
@@ -1812,16 +1812,16 @@ const CHARS = {
     san: ['Encore 1st', 'Cần Micro. +20% ATK. Ai bị Vesper giết nhận 2 Fear thay vì 1.'],
     ban: ['Encore 2nd', '2 lần mỗi ván. Giữa trận, lúc chọn thế: pha này được dùng lại thế vừa ra pha trước (như thẻ Feint).'] },
   // Noah, Noid (Clair chốt bộ chiêu 11/12). an: chưa có art card nên bản chơi chưa cho chọn; máy chơi thử vẫn dùng.
-  noah: { ten: 'Noah', he: 'Manifest', phe: 'osd', hp: 2320, atk: 980, def: 140, spd: 370, cost: 8, sig: 'vongten',
+  noah: { ten: 'Noah', he: 'Manifest', phe: 'osd', hp: 2320, atk: 980, def: 140, spd: 370, cost: 7, sig: 'vongten',
     thuan: { tag: 'gio', stat: 'atk' }, nghich: { tag: 'chat', stat: 'atk' },
     san: ['Tích tên', 'Cần Vòng tên. Đòn tầm xa: Ô chặn được, kẻ bay không giảm. Pha nào không Attack thì tích 1 vòng (+15% đòn, tối đa 3). Attack trúng (đối thủ Attack hoặc Guard) thì bắn hết; Attack bị Dodge thì chỉ mất 1 vòng.'],
     ban: ['Mưa tên', '2 lần mỗi ván. Đầu một trận, quái đối thủ mất 10% HP.'] },
-  noel: { ten: 'Noid', he: 'Inner', phe: 'osd', hp: 1860, atk: 640, def: 280, spd: 460, cost: 5, sig: null,
+  noel: { ten: 'Noid', he: 'Inner', phe: 'osd', hp: 1860, atk: 640, def: 280, spd: 460, cost: 4, sig: null,
     thuan: { tag: 'chat', stat: 'def' }, nghich: { tag: 'gio', stat: 'def' },
     san: ['Ké tên', 'Có Noah trong đội (sân hay ghế) thì cầm được Vòng tên và tích tên như Noah, nhưng tối đa 2 vòng. Song sinh kết (1 lần mỗi ván): Noah đứng sân cùng đội mà Noid thua lượt lúc còn tim cuối thì Noah mất 1 tim thay.'],
     ban: ['Liên kết', '1 lần mỗi ván. Khi bị đánh, đưa quái còn lại ra chịu đòn thay.'] },
   // Sora, Selina (OSD), Sol (AWD): Clair chốt 13/12 (games/deadly-card/VIEC-TREO.md)
-  sora: { ten: 'Sora', he: 'Manifest', phe: 'osd', hp: 2400, atk: 820, def: 300, spd: 395, cost: 10, sig: 'cong', // 0.31: 61% → Cost 10
+  sora: { ten: 'Sora', he: 'Manifest', phe: 'osd', hp: 2400, atk: 720, def: 300, spd: 395, cost: 7, sig: 'cong', // 0.31: 61% → Cost 10
     thuan: { tag: 'den', stat: 'atk' }, nghich: { tag: 'mua', stat: 'atk' },
     san: ['Arrest', 'Cần Còng. Đầu trận ném còng khoá 1 lá chức năng đối thủ đang mang: 2 pha đầu lá đó không bật được (kể cả Last Breath, Teleport), từ pha 3 dùng lại được. Còng là đòn tầm xa.'],
     ban: ['Lệnh bắt', '2 lần mỗi ván. Đầu một trận, quái đối thủ −100 SPD trong 3 pha.'] },
@@ -1829,7 +1829,7 @@ const CHARS = {
     thuan: { tag: 'im', stat: 'spd' }, nghich: { tag: 'on', stat: 'spd' },
     san: ['Understudy', 'Luôn bật. Hết pha 3, Selina chép một lần cả ATK, DEF, SPD của quái đối thủ lúc đó (cao hơn hay thấp hơn đều chép), giữ tới hết trận.'],
     ban: ['Học lỏm', '1 lần mỗi ván. Đầu một trận, quái bên mình mượn cảnh thuận của quái đối thủ trong trận đó.'] },
-  sol: { ten: 'Sol', he: 'Inner', phe: 'awd', hp: 2200, atk: 700, def: 260, spd: 430, cost: 9, // Clair 13/12 chọn Dominion khi Dodge; máy hạ HP/ATK, Cost sig: null,
+  sol: { ten: 'Sol', he: 'Inner', phe: 'awd', hp: 2200, atk: 700, def: 260, spd: 430, cost: 10, // Clair 13/12 chọn Dominion khi Dodge; máy hạ HP/ATK, Cost sig: null,
     thuan: { tag: 'gio', stat: 'spd' }, nghich: { tag: 'chat', stat: 'spd' },
     san: ['Dominion', 'Luôn bật. Mỗi trận 1 lần, Sol Dodge mà chậm hơn đối thủ thì dịch chuyển: vẫn né trọn và chém trả; đòn ngay sau đó của Sol +25%. Khách sạn lục giác (không ai Teleport được) tắt Dominion.'],
     ban: ['Joining Request', '1 lần mỗi ván. Lúc lật bài, kéo quái ngồi ghế của đối thủ ra đánh thay quái của họ (cầm bài của quái bị thay); thắng thua vẫn tính vào quái bị thay.'] },
@@ -1838,7 +1838,7 @@ const CHARS = {
     thuan: { tag: 'im', stat: 'atk' }, nghich: { tag: 'mua', stat: 'atk' },
     san: ['Phantom Limb', 'Cần Tay máy. Đòn tầm xa. Đối thủ Dodge mà chậm hơn thì tay máy kẹp lại: trúng đủ, không né sượt. Tay vừa bay đi thì bên trái trống: pha ngay sau mỗi lần Viktor Attack, Viktor không được Guard.'],
     ban: ['Lắp tay', '1 lần mỗi ván. Đầu một trận, quái bên mình +15% ATK và bỏ qua Fear trong trận đó.'] },
-  lysandra: { ten: 'Lysandra', he: 'Manifest', phe: 'awd', hp: 2300, atk: 700, def: 320, spd: 400, cost: 7, sig: 'can',
+  lysandra: { ten: 'Lysandra', he: 'Manifest', phe: 'awd', hp: 2300, atk: 700, def: 320, spd: 400, cost: 8, sig: 'can',
     thuan: { tag: 'on', stat: 'def' }, nghich: { tag: 'gio', stat: 'def' },
     san: ['Counterweight', 'Cần Cây cân. Lysandra Guard mà bị đánh thì một đĩa hứng phần đòn Guard đã chặn; lần Attack trúng kế tiếp, đĩa kia trả lại đúng chừng ấy, cộng thêm vào đòn. Mỗi trận 2 lần.'],
     ban: ['Cán cân', '1 lần mỗi ván. Đầu một trận, đặt hai quái lên cân: quái nào đang còn ít HP hơn bị kéo sập, mất 10% HP (đội mình ít hơn thì mình dính).'] },
@@ -1848,7 +1848,7 @@ const CHARS = {
     san: ['Steeped', 'Cần Gậy chống. Đối thủ Attack trúng lúc Edgar đang Guard thì dính 1 tầng độc (cuối mỗi pha mất 80 HP mỗi tầng; tối đa 3 tầng, tính chung với Venom). Remedy không giải được độc của Edgar. Cuối mỗi pha Edgar hồi lại nửa số máu đối thủ vừa mất vì độc.'],
     ban: ['Châm thêm trà', '1 lần mỗi ván. Đầu một trận: trận đó kéo dài tối đa 12 pha thay vì 10.'] },
   // Joel, Dante, Mary: Clair chốt bộ chiêu 13/12 (thread "Thiết kế Joel, Dante và Mary"), vào game 0.35. Số nháp, Cost chờ máy đo.
-  joel: { ten: 'Joel', he: 'Inner', phe: 'osd', hp: 2000, atk: 760, def: 220, spd: 380, cost: 6, sig: null, // máy đo 13/12: Cost 7 thắng 42%, Cost 6 54%
+  joel: { ten: 'Joel', he: 'Inner', phe: 'osd', hp: 2000, atk: 760, def: 220, spd: 380, cost: 5, sig: null, // máy đo 13/12: Cost 7 thắng 42%, Cost 6 54%
     thuan: { tag: 'den', stat: 'atk' }, nghich: { tag: 'toi', stat: 'atk' },
     san: ['Blueprint', 'Luôn bật. Đòn của Joel bỏ qua một nửa DEF đối thủ; Guard của đối thủ chỉ chặn 15% thay vì 30%. Bỏ qua Titan của Dante.'],
     ban: ['Bản vẽ', '2 lần mỗi ván. Đầu một trận, quái đối thủ −20% DEF trong trận đó.'] },
@@ -1856,12 +1856,13 @@ const CHARS = {
     thuan: { tag: 'chat', stat: 'atk' }, nghich: { tag: 'gio', stat: 'atk' },
     san: ['Titan', 'Luôn bật. Đòn đánh vào Dante (sau khi trừ DEF) dưới 250 thì chỉ trúng 10% (độc không bị chặn). Dante Attack trúng người đang Guard thì Guard chỉ chặn 15%.'],
     ban: ['Nhặt thẻ', '1 lần mỗi ván, tự bật. Lần đầu quái bên mình thắng lượt (đối thủ mất tim), lấy ngẫu nhiên 1 lá chức năng trên tay đối thủ về tay mình.'] },
-  mary: { ten: 'Mary', he: 'Manifest', phe: 'unframed', phe2: 'osd', both: true, hp: 1900, atk: 600, def: 220, spd: 460, cost: 4, sig: 'bupbe', // máy đo 13/12: nháp 1300/450/150 Cost 2 ra sân ~30%, ghép Joel 34%; số này ghép Joel 65%
+  mary: { ten: 'Mary', he: 'Manifest', phe: 'unframed', phe2: 'osd', both: true, hp: 1900, atk: 600, def: 220, spd: 460, cost: 6, sig: 'bupbe', // máy đo 13/12: nháp 1300/450/150 Cost 2 ra sân ~30%, ghép Joel 34%; số này ghép Joel 65%
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'on', stat: 'def' },
-    san: ['Keepsake', 'Cần Búp bê. Buff từ liên kết Bố con tính gấp đôi (+15% thành +30%). Mary ăn buff cả hai phe Unframed và OSD.'],
+    san: ['Keepsake', 'Cần Búp bê. Buff Mary nhận từ liên kết Bảo hộ tính gấp đôi (+15% thành +30%). Mary ăn buff cả hai phe Unframed và OSD.'],
     ban: ['Mách bố', '2 lần mỗi ván. Đầu một trận, quái bên mình +10% ATK; quái đó là Joel thì +25%.'] },
 };
-const BUDGET = 16; // = 8 sao
+let BUDGET = 24; // Clair 13/12: cả đội 3 người (2 ra trận + 1 ghế) chung một ngân sách; = 12 sao
+function setBudget(b) { BUDGET = b; if (root.DC) root.DC.BUDGET = b; } // máy chơi thử đổi ngân sách
 const WEAPONS = {
   kiem: { ten: 'Kiếm', atk: 160, spd: 0, users: ['luke', 'leon', 'silas'], mo: '+160 ATK. Luke, Leon, Silas.' },
   xich: { ten: 'Xích', atk: 100, spd: 0, users: ['leon'], mo: '+100 ATK, bật Chain. Chỉ Leon.' },
@@ -1931,7 +1932,7 @@ const FN = {
   reinforce: ['Reinforce', 'Chỉ quái HP gốc từ 1800 trở xuống bật được. +500 HP tối đa tới hết trận (máu hiện tại cũng +500).'], // cho Sylvie; Clair 13/12: cộng thẳng thay +25%
   weakpoint: ['Weak Point', 'Chỉ quái ATK gốc từ 620 trở xuống bật được. 3 pha: đòn của mình bỏ qua DEF đối thủ.'], // cho Luke
 };
-const N = { protect: 160, remedy: 600, adrenAtk: 0.25, adrenHp: 200, counterFn: 400, quickstep: 200, smokeMiss: 0.4, smokePh: 3, lenh: 100, lenhPh: 3, domBoost: 0.25, cwUses: 2, lapTay: 0.15, canCan: 0.1, domUses: 1, domDodge: 1, bandage: 120, whet: 1, lucky: 0.15, caltrops: 200, dodgeTired: 0.2, bear: 200, bomb: 0.15, bombPh: 4, venom: 80, venomMax: 3, taunt: 2, rot: 40, weakPh: 3, weakAtk: 620, vantage: 0.3, vantagePh: 3, reinforce: 500, reinforceHp: 1800, steepDodge: 0, steepHeal: 0.5, bpDef: 0.5, bpGuard: 0.5, titanUnder: 250, titanHit: 0.1, banVe: 0.2, bocon: 0.15, boconJoel: 0.3, baohoAtk: 0.15, baohoDef: 0.1, machBo: 0.1, machBoJoel: 0.25 }; // thang số to (Clair 12/12): HP, ATK, DEF và số phẳng ×20
+const N = { protect: 160, remedy: 600, adrenAtk: 0.25, adrenHp: 200, counterFn: 400, quickstep: 200, smokeMiss: 0.4, smokePh: 3, lenh: 100, lenhPh: 3, domBoost: 0.25, cwUses: 2, lapTay: 0.15, canCan: 0.1, domUses: 1, domDodge: 1, bandage: 120, whet: 1, lucky: 0.15, caltrops: 200, dodgeTired: 0.2, bear: 200, bomb: 0.15, bombPh: 4, venom: 80, venomMax: 3, taunt: 2, rot: 40, weakPh: 3, weakAtk: 620, vantage: 0.3, vantagePh: 3, reinforce: 500, reinforceHp: 1800, steepDodge: 0, steepHeal: 0.5, bpDef: 0.5, bpGuard: 0.5, titanUnder: 250, titanHit: 0.1, banVe: 0.2, bocon: 0.1, boconKeep: 1, boconMary: 0.3, baohoAtk: 0.15, baohoDef: 0.1, baohoMary: 0.15, soraRanged: 1, soraArrest: 1, arrestPh: 2, baohoKeep: 2, machBo: 0.1, machBoJoel: 0.25 }; // thang số to (Clair 12/12): HP, ATK, DEF và số phẳng ×20
 const PASSIVE = { teleport: 1, lastbreath: 1 };
 const FN_RANK = { lastbreath: 10, teleport: 9, remedy: 8, adrenaline: 7, disarm: 7, smoke: 6, guard: 6, protect: 5, counter: 5, quickstep: 5, caltrops: 5, whetstone: 5, bandage: 5, lucky: 4, decoy: 4, feint: 3, steady: 3, switch: 3, tailwind: 3, weakpoint: 5, vantage: 5, reinforce: 6, beartrap: 6, timebomb: 5, venom: 5, retaliate: 5, net: 4, taunt: 4, rot: 3 };
 // thẻ úp: bật thì bên kia chỉ thấy lá loé sáng, không biết lá gì. Clair 12/12 (0.23): mọi thẻ chức năng đều úp; vũ khí vẫn lộ
@@ -2045,14 +2046,15 @@ function mkSide(u, opp, scene) {
   }
   if (u.char === 'joel') s.blueprint = true;
   if (u.char === 'dante') s.titan = true;
-  if (u.char === 'mary' && fx.links.includes('bocon')) { const b = N.bocon * (sig ? 2 : 1); s.pct.atk += b; s.pct.def += b; s.pct.spd += b; s.buffs.push('Bố con ' + pctTxt(b) + ' ATK, DEF, SPD' + (sig ? ' (Keepsake)' : '')); }
+  if (u.char === 'mary' && fx.links.includes('bocon')) { const b = N.bocon * (sig ? N.boconKeep : 1); s.pct.atk += b; s.pct.def += b; s.pct.spd += b; s.buffs.push('Bố con ' + pctTxt(b) + ' ATK, DEF, SPD' + (sig ? ' (Keepsake)' : '')); }
   if (u.char === 'luke' && fx.links.includes('baoho')) { s.pct.atk += N.baohoAtk; s.pct.def += N.baohoDef; s.buffs.push('Bảo hộ ' + pctTxt(N.baohoAtk) + ' ATK, ' + pctTxt(N.baohoDef) + ' DEF'); }
-  if (u.bocon && u.char === 'joel') { s.pct.atk += N.boconJoel; s.buffs.push('Bố con ' + pctTxt(N.boconJoel) + ' ATK'); }
+  if (u.char === 'mary' && fx.links.includes('baoho')) { const b = N.baohoMary * (sig ? N.baohoKeep : 1); s.pct.def += b; s.pct.spd += b; s.buffs.push('Bảo hộ ' + pctTxt(b) + ' DEF, SPD' + (sig ? ' (Keepsake)' : '')); } // Clair 13/12: Bảo hộ hai chiều
+  if (u.bocon && u.char === 'mary') { s.pct.atk += N.boconMary; s.buffs.push('Bố con ' + pctTxt(N.boconMary) + ' ATK'); } // Clair 13/12: Joel mất tim thì trận kế Mary +30%
   if (u.char === 'vesper' && sig) { s.pct.atk += 0.2; }
   if (u.char === 'leon' && sig) s.chain = true;
   if (u.char === 'riina' && sig) { s.parasol = true; s.parasolBlock = 1; s.riina = true; }
   if (u.char === 'sylvie' && sig) { s.ranged = true; s.drone = true; s.absorb += 1; }
-  if (u.char === 'sora' && sig) { s.ranged = true; s.arrest = true; } // Arrest: còng ném tầm xa
+  if (u.char === 'sora' && sig) { s.ranged = !!N.soraRanged; s.arrest = !!N.soraArrest; } // Arrest: còng ném tầm xa
   if (u.char === 'selina') s.understudy = true;
   if (u.char === 'viktor' && sig) { s.ranged = true; s.limb = true; } // Phantom Limb
   if (u.char === 'lysandra' && sig) { s.cw = N.cwUses; s.cwStore = 0; } // Counterweight
@@ -2189,7 +2191,7 @@ function phase(st, sA, sB, rA, rB, ev) {
     if (X.smoke > 0) X.smoke--; if (X.slow > 0) X.slow--; if (X.lenh > 0) X.lenh--; if (X.taunted > 0) X.taunted--; if (X.weak > 0) X.weak--; if (X.vantage > 0) X.vantage--; X.feintNow = false;
     if (X.flipNext && X.flipNext.length) { for (const f of X.flipNext) flipFn(X, f); X.flipNext = []; }
     X.netted = X.netNext ? 1 : 0; X.netNext = false;
-    if (X.locked && st.phase >= 2) unlockFns(X, ev); // Arrest: hết 2 pha đầu, lá bị khoá dùng lại được
+    if (X.locked && st.phase >= N.arrestPh) unlockFns(X, ev); // Arrest: hết 2 pha đầu, lá bị khoá dùng lại được
     X.tired = X.tiredNext; X.tiredNext = false;
   }
   if (st.spdSwap > 0) st.spdSwap--;
@@ -2495,7 +2497,7 @@ function quickBattle(uA, uB, scene) {
 }
 // Clair 12/12 (0.23): bên còn HP thắng. Cùng gục một pha thì hoà; hết pha mà cả hai còn đứng thì bên còn nhiều % HP hơn thắng.
 // 0.28: gọi lúc quái vào trận (sau khi đã lấy mức Song sinh): +25% chỉ dùng cho trận này, +40% (gục hẳn) giữ tới hết ván
-function twinAfter(u) { if (u.twin === 1) u.twin = 0; u.bocon = 0; } // Bố con: +30% ATK cho Joel chỉ một trận
+function twinAfter(u) { if (u.twin === 1) u.twin = 0; u.bocon = 0; } // Bố con: +30% ATK cho Mary chỉ một trận
 // đứa song sinh gục hẳn (hết tim): đứa còn lại +40% tới hết ván
 function twinGone(p, u) { if (u.char !== 'noah' && u.char !== 'noel') return; const tw = p.units.find(x => x !== u && x.alive && (x.char === 'noah' || x.char === 'noel')); if (tw && hasLink(fullTeam(p), 'songsinh')) tw.twin = 2; }
 function hpPct(X) { return Math.max(0, X.hp) / X.maxHp; }
@@ -2520,7 +2522,11 @@ function clearTable() { for (const k in TABLE) delete TABLE[k]; }
 
 // ---------- ván ----------
 function roster(all) { return Object.keys(CHARS).filter(k => all || !CHARS[k].an); }
-function legalTeams(all) { const ks = roster(all), out = []; for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) if (CHARS[ks[i]].cost + CHARS[ks[j]].cost <= BUDGET) out.push([ks[i], ks[j]]); return out; }
+function squadCost(team, table) { return team.concat(table ? [table] : []).reduce((a, k) => a + CHARS[k].cost, 0); }
+// mọi đội hợp lệ: 2 người ra trận + 1 ghế, cả ba trong ngân sách (Clair 13/12: ghế tính Cost)
+function legalSquads(all) { const ks = roster(all), out = []; for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) for (const t of ks) if (t !== ks[i] && t !== ks[j] && CHARS[ks[i]].cost + CHARS[ks[j]].cost + CHARS[t].cost <= BUDGET) out.push({ team: [ks[i], ks[j]], table: t }); return out; }
+// cặp ra trận còn ghép được ít nhất một người ngồi ghế
+function legalTeams(all) { const ks = roster(all), out = []; for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) { const c = CHARS[ks[i]].cost + CHARS[ks[j]].cost; if (ks.some(t => t !== ks[i] && t !== ks[j] && c + CHARS[t].cost <= BUDGET)) out.push([ks[i], ks[j]]); } return out; }
 // Bộ bài tự xếp (Clair 10/12): đúng 30 lá, vũ khí + chức năng, mỗi loại tối đa 3 lá. team: hai người ra trận (+ ghế nếu có).
 const DECK_SIZE = 40, COPY_MAX = 3; // Clair 12/12: bộ 30 → 40 lá
 // 0.34 (Clair 13/12): truyền thêm table thì bỏ vũ khí chỉ người ngồi ghế cầm được (người ghế không ra trận, vũ khí đó là lá chết trên tay)
@@ -2630,7 +2636,7 @@ function loseLife(G, p, u, killerSide, killerChar, dead) {
   }
   u.lives--;
   if (u.lives <= 0) { u.alive = false; twinGone(p, u); }
-  if (u.char === 'mary' && hasLink(fullTeam(p), 'bocon')) { const j = p.units.find(x => x.char === 'joel' && x.alive); if (j) j.bocon = 1; } // Bố con: Mary mất tim thì trận kế Joel +30% ATK
+  if (u.char === 'joel' && hasLink(fullTeam(p), 'bocon')) { const m = p.units.find(x => x.char === 'mary' && x.alive); if (m) m.bocon = 1; } // Bố con (Clair 13/12): Joel mất tim thì trận kế Mary +30% ATK
   return false;
 }
 // Nhặt thẻ (Dante ngồi ghế, 1 lần): lần đầu bên mình thắng lượt, lấy ngẫu nhiên 1 lá chức năng trên tay đối thủ. Trả lá lấy được hoặc null.
@@ -2649,11 +2655,11 @@ function flipScenes(G) {
 function returnScenes(G, flip, usedId) { G.used.push(usedId); G.box.push(...flip.filter(s => s !== usedId)); shuffle(G.box); }
 
 // ---------- máy: chọn đội, công, thủ ----------
+const AI_SLACK = 4;
 function aiTeam(all) {
-  const ts = legalTeams(all).filter(t => CHARS[t[0]].cost + CHARS[t[1]].cost >= 12);
-  const t = ts[ri(ts.length)];
-  const rest = roster(all).filter(k => !t.includes(k));
-  return { team: t, table: rest[ri(rest.length)] };
+  const ss = legalSquads(all).filter(s => squadCost(s.team, s.table) >= BUDGET - AI_SLACK); // máy dùng gần hết ngân sách
+  const s = ss[ri(ss.length)];
+  return { team: s.team.slice(), table: s.table };
 }
 function pWin(att, def, sid, turn, seeAttFear, seeDefFear) {
   let [w, l] = tableGet(att.char, def.char, sid);
@@ -2742,7 +2748,7 @@ function cleanup(G, ai, attPlan, defPlan, fought) {
 root.DC = { MAX_PHASE, TEA_PHASE, maxPh, DARK_FROM, R, N, seed, getSeed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, TAGS, STAT_TEN, PHE, LINKS, THUAN, NGHICH, FN, FNS, FN_RANK, fnFor, PASSIVE, HIDDEN, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName, pctTxt, DRAW_ATT, DRAW_DEF,
   teamFx, hasLink, banned, SWAPS, SWAP_SEE, swapTop, swapCan, swapDo, deadCard, aiSwap, flipFn, FLIP_NOW, FLIP_END, retaliate, phesOf, buffPhe, arrestLock, unlockFns, joinUnit, aiJoin, fullTeam, unitFor, loseLife, markDeath, newBattle, tagsAt, hasTag, sceneFit, sceneLines, flying, shadowOn, arrowRain, peekKind, battleWinner, leonDebuffs, TB_WHEN, tableCan, tableUse, aiTable, twinAfter, canCanLoser, pickCard,
   mkSide, phase, checkDeath, effAtk, effDef, effSpd, aiStance, matrixFor, solve, rollD20, canActivate, applyFn, aiActivate, stripBest, stripFn,
-  roster, legalTeams, buildDeck, autoDeck, deckProblem, deckCount, usableWeapons, DECK_SIZE, COPY_MAX, draw, takeFromHand, newGame, attackerOf, flipScenes, returnScenes, aiTeam, aiAttackPlan, aiDefendPlan,
+  roster, legalTeams, legalSquads, squadCost, setBudget, buildDeck, autoDeck, deckProblem, deckCount, usableWeapons, DECK_SIZE, COPY_MAX, draw, takeFromHand, newGame, attackerOf, flipScenes, returnScenes, aiTeam, aiAttackPlan, aiDefendPlan,
   attackCands, planCards, cleanup, pWin, chooseWeapon, chooseFns, tableGet, clearTable, quickBattle, defWeapon };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2753,7 +2759,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.41';
+const GAME_VERSION = '0.42';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3594,7 +3600,7 @@ function menu() {
 }
 function rulesSheet() {
   sheet(`<div class="rules"><h2>Luật gọn</h2>
-  <p>Mỗi bên 2 quái chiến đấu (tổng tối đa 8 sao) và 1 người ngồi bàn. Mỗi quái 3 tim. Mất cả hai quái là thua.</p>
+  <p>Mỗi bên 2 quái chiến đấu và 1 người ngồi bàn; cả 3 người tính sao, tổng tối đa ${D.BUDGET / 2} sao. Mỗi quái 3 tim. Mất cả hai quái là thua.</p>
   <h3>Bộ bài</h3>
   <p>Chọn đội xong, bạn tự xếp bộ <b>${D.DECK_SIZE} lá</b> gồm vũ khí và thẻ chức năng, mỗi loại tối đa <b>${D.COPY_MAX} lá</b>. Vũ khí riêng chỉ chọn được khi người dùng nó có trong đội. Nút <b>Tự xếp</b> xếp sẵn một bộ gợi ý. Đầu ván rút 5 lá.</p>
   <h3>Một lượt</h3>
@@ -4157,11 +4163,14 @@ async function pickTeam() {
   if (AUTO) { const t = D.aiTeam(); fighters = t.team; table = t.table; return beginGame(fighters, table); }
   const keys = D.roster();
   const render = () => {
-    const cost = fighters.reduce((a, k) => a + D.CHARS[k].cost, 0);
+    const cost = fighters.reduce((a, k) => a + D.CHARS[k].cost, 0), B = D.BUDGET;
     const step = fighters.length < 2 ? 1 : 2;
-    $app.innerHTML = `<div class="t8 t8-pick">${t8Head('CHỌN ĐỘI', `${cost / 2} / 8 ★`, step)}
+    // Clair 13/12: ghế tính Cost. Chọn người ra trận phải chừa đủ chỗ cho ít nhất một người ngồi ghế.
+    const cheap = (ex, n) => keys.filter(x => !ex.includes(x)).map(x => D.CHARS[x].cost).sort((p, q) => p - q).slice(0, n).reduce((p, q) => p + q, 0);
+    const fits = k => cost + D.CHARS[k].cost + cheap(fighters.concat([k]), 2 - fighters.length) <= B; // còn ghép đủ người (rẻ nhất) cho tới ghế
+    $app.innerHTML = `<div class="t8 t8-pick">${t8Head('CHỌN ĐỘI', `${(cost + (table ? D.CHARS[table].cost : 0)) / 2} / ${B / 2} ★`, step)}
     ${step === 1 && !fighters.length ? `<div class="t8-start8"><small>BỘ KHỞI ĐẦU · chạm là có đội và bộ bài</small><div>${STARTERS.map((b, i) => `<button class="t8-st" data-st="${i}"><span class="t8-st-i">${b.team.concat([b.table]).map(k => `<img src="anh/nv-${k}.webp" alt="">`).join('')}</span><b>${esc(b.ten)}</b><small>${b.team.map(k => esc(D.CHARS[k].ten)).join(' + ')} · ghế ${esc(D.CHARS[b.table].ten)}</small><em>${esc(b.mo)}</em></button>`).join('')}</div><button class="t8-vault" data-vault>BỘ ĐÃ LƯU · DÁN MÃ BỘ BÀI</button></div>` : ''}
-    <p class="t8-tip">${step === 1 ? 'Chọn <b>2 người ra trận</b>, tổng không quá 8 sao.' : 'Chọn <b>1 người ngồi ghế A</b>: không đánh, cho bạn một Skill.'} <span>Giữ lá để đọc.</span></p>
+    <p class="t8-tip">${step === 1 ? `Chọn <b>2 người ra trận</b>. Cả đội 3 người (tính cả ghế) không quá ${B / 2} sao.` : `Chọn <b>1 người ngồi ghế A</b>: không đánh, cho bạn một Skill. Còn ${(B - cost) / 2} sao.`} <span>Giữ lá để đọc.</span></p>
     ${(() => { const phs = Object.keys(D.PHE).filter(ph => D.PHE[ph].stat && keys.some(k => D.phesOf(k).includes(ph)));
       const chip = (ph, lbl, sub) => `<button class="t8-pf ${pheF === ph ? 'on' : ''}" data-pf="${ph || ''}"><b>${esc(lbl)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
       const P = pheF && D.PHE[pheF], inTeam = pheF ? fighters.concat(table ? [table] : []).filter(k => D.phesOf(k).includes(pheF)).length : 0;
@@ -4169,8 +4178,8 @@ async function pickTeam() {
       ${P ? `<p class="t8-phe-t"><b>${esc(P.ten)}</b>: đội có 2 người cùng phe (tính cả ghế A) thì quái thuộc phe được ${esc(pheBuffTxt(pheF))}.${inTeam ? ` Đội bạn đang có ${inTeam}.` : ''}</p>` : '<p class="t8-phe-t muted">Chạm một phe để xem phe đó buff gì và ai thuộc phe.</p>'}`; })()}
     <div class="pick-grid">${keys.filter(k => !pheF || D.phesOf(k).includes(pheF) || fighters.includes(k) || table === k).map(k => {
       const c = D.CHARS[k], isF = fighters.includes(k), isT = table === k;
-      const over = step === 1 && !isF && cost + c.cost > D.BUDGET;
-      const off = (step === 1 && over) || (step === 2 && isF);
+      const over = step === 1 ? !isF && !fits(k) : !isF && cost + c.cost > B;
+      const off = over || (step === 2 && isF);
       const ban = step === 2 && !isF;
       return `<div class="it ${off ? 'off' : ''} ${isF ? 'is-f' : ''} ${isT ? 'is-t' : ''}" data-k="${k}">${artCard(k, { face: ban ? 'ban' : 'san', side: isT ? 'me' : isF ? '' : '', cls: (isF ? 'sel' : '') + (isT ? ' sel2' : '') })}
         ${isF ? '<em class="t8-tag r">CHIẾN ĐẤU</em>' : isT ? '<em class="t8-tag b">GHẾ A</em>' : ''}
@@ -4189,8 +4198,8 @@ async function pickTeam() {
         const k = el.dataset.k;
         if (step === 1) {
           if (fighters.includes(k)) fighters = fighters.filter(x => x !== k);
-          else if (cost + D.CHARS[k].cost <= D.BUDGET) fighters.push(k); else toast('Quá 8 sao');
-        } else { if (fighters.includes(k)) { fighters = fighters.filter(x => x !== k); table = null; } else table = k; }
+          else if (fits(k)) fighters.push(k); else toast(`Quá ${B / 2} sao (phải chừa chỗ cho ghế)`);
+        } else { if (fighters.includes(k)) { fighters = fighters.filter(x => x !== k); table = null; } else if (cost + D.CHARS[k].cost <= B) table = k; else toast(`Quá ${B / 2} sao`); }
         render();
       };
     });
@@ -4245,7 +4254,7 @@ function codeTeamProblem(r) {
   const keys = D.roster(), all = r.fighters.concat([r.table]);
   if (new Set(all).size < 3) return 'Đội trong mã bị trùng người.';
   if (all.some(k => !keys.includes(k))) return 'Đội trong mã có người không chọn được ở bản này.';
-  if (r.fighters.reduce((a, k) => a + D.CHARS[k].cost, 0) > D.BUDGET) return 'Đội trong mã quá 8 sao (bản này đã đổi giá nhân vật).';
+  if (D.squadCost(r.fighters, r.table) > D.BUDGET) return `Đội trong mã quá ${D.BUDGET / 2} sao (tính cả ghế; bản này đã đổi giá nhân vật).`;
   return '';
 }
 const savedDecks = () => { try { const a = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.ma) : []; } catch (e) { return []; } };
@@ -5680,7 +5689,7 @@ async function result(T, r) {
     (window.__tb = window.__tb || []).push('dante' + (G.sides[wi].ctrl === 'remote' ? '@r' : ''));
     const t = wi === ME ? `Dante nhặt lá ${D.cardName(c)} của đối thủ về tay bạn` : 'Dante nhặt 1 lá chức năng trên tay bạn';
     lines.push(`Nhặt thẻ (${sideLabel(wi)} ngồi bàn): ${t}.`); if (!AUTO) await eyeFx('dante', ['Dante · Nhặt thẻ', t, MAU.dante, G.sides[wi].ctrl === 'human']); } } }
-  { const P = Pa.units.includes(ua) && ua.char === 'mary' ? Pa : Pd.units.includes(ud) && ud.char === 'mary' ? Pd : null; const j = P && P.units.find(x => x.char === 'joel' && x.bocon); if (j) lines.push(`Bố con (${sideLabel(P.i)}): Mary mất tim, trận kế Joel +30% ATK.`); }
+  { const P = Pa.units.includes(ua) && ua.char === 'joel' ? Pa : Pd.units.includes(ud) && ud.char === 'joel' ? Pd : null; const m = P && P.units.find(x => x.char === 'mary' && x.bocon); if (m) lines.push(`Bố con (${sideLabel(P.i)}): Joel mất tim, trận kế Mary +30% ATK.`); }
   const nm = (u, X) => X.char !== u.char ? `${D.CHARS[X.char].ten} (thay ${D.CHARS[u.char].ten})` : D.CHARS[u.char].ten;
   const nA = nm(ua, A), nD = nm(ud, B);
   if (A.char !== ua.char || B.char !== ud.char) lines.push(`Joining Request: thắng thua tính vào ${A.char !== ua.char ? D.CHARS[ua.char].ten : D.CHARS[ud.char].ten}.`);
