@@ -1,5 +1,5 @@
-# Cắt 6 thẻ Function mới (Clair gửi 12/12/2026, ChatGPT vẽ theo prompt ở project files deadly-card/the-moi/).
-# Chạy: python3 -I anh/ui/cat-the-moi.py <ảnh gốc 6-the-moi-chatgpt.png> <thư mục ra>
+# Cắt thẻ Function mới từ ảnh ChatGPT (bản đầu 12/12/2026: 6 thẻ; 0.32 thêm tên thẻ ở đối số thứ 3).
+# Chạy: python3 -I anh/ui/cat-the-moi.py <ảnh gốc> <thư mục ra> [ten1,ten2,...] (thứ tự trái sang phải, trên xuống dưới)
 # Lưới 3×2 trên nền đen. Lòng thẻ giữ đục, ngoài khung chỉ giữ vầng sáng (alpha theo độ sáng), rộng 240px như thẻ cũ.
 import sys, os, numpy as np
 from PIL import Image
@@ -14,7 +14,7 @@ def runs(idx):
         p = i
     out.append((s, p)); return out
 XS, YS = runs(np.where(m.any(axis=0))[0]), runs(np.where(m.any(axis=1))[0])
-NAMES = ['feint', 'bandage', 'whetstone', 'disarm', 'lucky', 'caltrops']
+NAMES = sys.argv[3].split(',') if len(sys.argv) > 3 else ['feint', 'bandage', 'whetstone', 'disarm', 'lucky', 'caltrops']
 k = 0
 for y0, y1 in YS:
     for x0, x1 in XS:
