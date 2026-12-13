@@ -1653,6 +1653,17 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .bt .res{min-height:52px}
 .bt .bt-ctl .st,.bt .bt-ctl .st.a,.bt .bt-ctl .st.g,.bt .bt-ctl .st.d{max-height:min(100px,13dvh)}
 }
+/* 0.37 (Clair 13/12: laptop màn to mà chọn đội, Bộ sưu tập vẫn xếp 2 card một hàng dọc): màn rộng thì card xếp ngang nhiều cột; điện thoại giữ nguyên */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+#app:has(.t8-pick),#app:has(.gl-tabs){max-width:min(1560px,96vw)}
+.t8-pick>:not(.pick-grid),#app:has(.gl-tabs)>:not(.gl-grid):not(.gl-list){max-width:760px;margin-left:auto!important;margin-right:auto!important}
+#app:has(.gl-tabs)>p.muted{text-align:center}
+.t8-pick .t8-bar{padding:0 44px}
+.t8-pick .pick-grid{--cw:clamp(168px,12.5vw,200px);grid-template-columns:repeat(auto-fill,var(--cw));justify-content:center;gap:22px 18px}
+.gl-grid.nv{--cw:clamp(170px,12.5vw,210px);grid-template-columns:repeat(auto-fill,var(--cw));justify-content:center;gap:26px 20px}
+.gl-grid.nv .gl-it{width:var(--cw)}
+.gl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px}
+}
 </style>
 </head>
 <body>
@@ -2646,7 +2657,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.36';
+const GAME_VERSION = '0.37';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
