@@ -6280,6 +6280,18 @@
         io: 100, ox: 310, pi: 128, ph: 44, ld: 36, oy: 2, ir: 40, iy: 6, by: -78, bx: [-20, 100, 240, 350], arch: 6, bth: 16, btail: -4, flick: [30, -4],
         edge: ['#000000', '#24120a'] },
 
+      joel: { line: '#5474AE', hi: '#E3ECFF', green: '#9DB4E6', hair: '#3A5486', hairT: '#B4C6EC', hairS: '#869FD2', bg0: '#020306', bg1: '#05080f', occ: '#03050a', tilt: -1, flash: 0.95,
+        io: 100, ox: 245, pi: 128, ph: 56, ld: 38, oy: 0, ir: 44, iy: 6, by: -70, bx: [-20, 80, 200, 310], arch: 30, bth: 14, btail: -10, flick: [22, -4],
+        edge: ['#000000', '#0e1830'] },
+
+      dante: { line: '#9C7A62', hi: '#FFE9D8', green: '#D2AE92', hair: '#6A4E3C', hairT: '#DCC0AA', hairS: '#B8967E', bg0: '#050302', bg1: '#0b0806', occ: '#070504', tilt: 1, flash: 0.95,
+        io: 75, ox: 310, pi: 153, ph: 42, ld: 30, oy: 4, ir: 44, iy: 4, by: -72, bx: [-45, 60, 200, 335], arch: 22, bth: 18, btail: -34, flick: [26, 0],
+        edge: ['#000000', '#221810'] },
+
+      mary: { line: '#D6B6E8', hi: '#FBF2FF', green: '#E6CCF4', hair: '#8E6CA4', hairT: '#EEDAF8', hairS: '#CCA8E0', bg0: '#050306', bg1: '#0b070e', occ: '#080509', tilt: 1, flash: 0.95, fem: 1,
+        io: 100, ox: 320, pi: 128, ph: 112, ld: 72, oy: -4, ir: 70, iy: 8, by: -150, bx: [-20, 100, 230, 340], arch: 4, bth: 6, btail: 0, flick: [30, -14], o0: 0.86, o1: 0.82,
+        edge: ['#000000', '#24182c'] },
+
       lysandra: { line: '#E3C15A', hi: '#FFF4D2', green: '#F0D88E', hair: '#8A7330', hairT: '#EAD49A', hairS: '#CDB066', bg0: '#060502', bg1: '#0d0a04', occ: '#090703', tilt: 1, flash: 0.95, fem: 1,
         io: 100, ox: 316, pi: 128, ph: 56, ld: 40, oy: 0, ir: 44, iy: 6, by: -90, bx: [-20, 100, 240, 352], arch: 10, bth: 9, btail: -2, flick: [40, -10], o0: 0.78, o1: 0.74,
         edge: ['#000000', '#2a2008'] }
@@ -6287,7 +6299,7 @@
     if (typeof KC !== 'undefined') KC.aka = { d: '#FF5A6E', l: '#B0182F', hot: '#FFF3F4', deep: '#140306', name: 'AKA' };
     if (typeof KC !== 'undefined') KC.mic = { d: '#E27BC4', l: '#9B2F7A', hot: '#FFEAF7', deep: '#14040f', name: '???' };
     if (typeof KC !== 'undefined') { KC.noah = { d: '#C8414B', l: '#8E1F28', hot: '#FFE9EA', deep: '#140304', name: 'MYRIAD' }; KC.noel = { d: '#FF4B4B', l: '#B21E1E', hot: '#FFEEEA', deep: '#160303', name: 'TWIN BOND' }; }
-    if (typeof KC !== 'undefined') { KC.sora = { d: '#5CC6C2', l: '#136B68', hot: '#EFFFFE', deep: '#021010', name: 'ARREST' }; KC.sol = { d: '#D89A4A', l: '#7A4A12', hot: '#FFF4E2', deep: '#120a03', name: 'DOMINION' }; KC.selina = { d: '#B7C49E', l: '#4E5640', hot: '#F7FAEF', deep: '#0a0c07', name: 'UNDERSTUDY' }; KC.viktor = { d: '#C8E04A', l: '#5A6A10', hot: '#FAFFE6', deep: '#0a0c03', name: 'PHANTOM LIMB' }; KC.lysandra = { d: '#E3C15A', l: '#7A5E14', hot: '#FFF8E4', deep: '#100c03', name: 'COUNTERWEIGHT' }; KC.edgar = { d: '#C47F5E', l: '#6B3420', hot: '#FFF1E8', deep: '#120704', name: 'STEEPED' }; }
+    if (typeof KC !== 'undefined') { KC.sora = { d: '#5CC6C2', l: '#136B68', hot: '#EFFFFE', deep: '#021010', name: 'ARREST' }; KC.sol = { d: '#D89A4A', l: '#7A4A12', hot: '#FFF4E2', deep: '#120a03', name: 'DOMINION' }; KC.selina = { d: '#B7C49E', l: '#4E5640', hot: '#F7FAEF', deep: '#0a0c07', name: 'UNDERSTUDY' }; KC.viktor = { d: '#C8E04A', l: '#5A6A10', hot: '#FAFFE6', deep: '#0a0c03', name: 'PHANTOM LIMB' }; KC.lysandra = { d: '#E3C15A', l: '#7A5E14', hot: '#FFF8E4', deep: '#100c03', name: 'COUNTERWEIGHT' }; KC.edgar = { d: '#C47F5E', l: '#6B3420', hot: '#FFF1E8', deep: '#120704', name: 'STEEPED' }; KC.joel = { d: '#5474AE', l: '#14223F', hot: '#EEF3FF', deep: '#02040a', name: 'BLUEPRINT' }; KC.dante = { d: '#9C7A62', l: '#3A2A20', hot: '#FFF1E6', deep: '#0c0806', name: 'TITAN' }; KC.mary = { d: '#D6B6E8', l: '#6E4A86', hot: '#FDF6FF', deep: '#0c0710', name: 'KEEPSAKE' }; }
     if (typeof KC !== 'undefined') KC.silas = { d: '#9CC79A', l: '#3D6B3F', hot: '#F0FAEC', deep: '#040b05', name: 'GALE' };
     if (typeof KC !== 'undefined') KC.lens = { d: '#F0956A', l: '#A4471E', hot: '#FFF1E8', deep: '#140603', name: '???' };
 
@@ -6352,7 +6364,7 @@
 
           inner = '<g class="bd" stroke="' + cf.hi + '"><circle stroke-width="1.2"/><circle stroke-width="0.9" stroke-dasharray="2 4"/></g>' +
             '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".7" stroke="' + cf.hi + '" stroke-width="2"/>';
-        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra' || who === 'edgar') {
+        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra' || who === 'edgar' || who === 'joel' || who === 'dante' || who === 'mary') {
 
           var R3 = cf.ir, g3 = '';
           if (who === 'sora') {
@@ -6378,6 +6390,32 @@
             g3 += '<circle r="' + (R3 * 0.9).toFixed(1) + '" stroke-width="1.4"/>' + la7(0) + la7(1) + la7(2);
             inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.78).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="1 4"/>' +
               '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".85" stroke="' + cf.hi + '" stroke-width="1.6"/>';
+          } else if (who === 'joel') {
+            var b9 = R3 * 0.2, gl9 = '';
+            for (var q9 = -4; q9 <= 4; q9++) gl9 += 'M' + (q9 * b9).toFixed(1) + ' ' + (-R3) + 'V' + R3 + 'M' + (-R3) + ' ' + (q9 * b9).toFixed(1) + 'H' + R3;
+            g3 += '<clipPath id="' + id + 'j' + i + '"><circle r="' + (R3 * 0.82).toFixed(1) + '"/></clipPath><g clip-path="url(#' + id + 'j' + i + ')"><path d="' + gl9 + '" stroke-width=".8" opacity=".6"/>' +
+              '<rect class="sg" x="' + (-R3 * 0.1).toFixed(1) + '" y="' + (-R3) + '" width="' + (R3 * 0.2).toFixed(1) + '" height="' + (R3 * 2) + '" fill="' + cf.hi + '" stroke="none" opacity="0"/></g>' +
+              '<circle r="' + (R3 * 0.92).toFixed(1) + '" stroke-width="1.4"/>' +
+              '<rect class="sg" x="' + b9.toFixed(1) + '" y="' + (-2 * b9).toFixed(1) + '" width="' + b9.toFixed(1) + '" height="' + b9.toFixed(1) + '" fill="' + cf.hi + '" stroke="none"/>' +
+              '<g class="sg"><rect x="' + (-b9 * 0.9).toFixed(1) + '" y="' + (-b9 * 0.9).toFixed(1) + '" width="' + (b9 * 1.8).toFixed(1) + '" height="' + (b9 * 1.8).toFixed(1) + '" stroke="' + cf.hi + '" stroke-width="1.7"/>' +
+              '<path d="M0 ' + (-b9 * 1.5).toFixed(1) + 'V' + (-b9 * 0.9).toFixed(1) + 'M0 ' + (b9 * 0.9).toFixed(1) + 'V' + (b9 * 1.5).toFixed(1) + 'M' + (-b9 * 1.5).toFixed(1) + ' 0H' + (-b9 * 0.9).toFixed(1) + 'M' + (b9 * 0.9).toFixed(1) + ' 0H' + (b9 * 1.5).toFixed(1) + '" stroke="' + cf.hi + '" stroke-width="1"/></g>';
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.82).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="1 3"/>' +
+              '<path class="pup" fill="' + cf.bg0 + '" fill-opacity=".85" stroke="' + cf.hi + '" stroke-width="1.6"/>';
+          } else if (who === 'dante') {
+            var hx9 = function (r) { var d = ''; for (var k = 0; k < 6; k++) { var a = Math.PI / 6 + k * Math.PI / 3; d += (k ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); } return d + 'Z'; };
+            g3 += '<circle r="' + (R3 * 0.94).toFixed(1) + '" stroke-width="1.4"/>';
+            for (var q10 = 0; q10 < 6; q10++) g3 += '<g class="sg"><path d="' + hx9(R3 * 0.27) + '" fill="' + cf.green + '" fill-opacity=".3" stroke-width="1.3"/><path d="' + hx9(R3 * 0.15) + '" stroke-width=".7" opacity=".6"/></g>';
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.8).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="2 6"/>' +
+              '<path class="pup" fill="' + cf.bg0 + '" fill-opacity=".85" stroke="' + cf.hi + '" stroke-width="1.6"/>';
+          } else if (who === 'mary') {
+            g3 += '<circle r="' + (R3 * 0.93).toFixed(1) + '" stroke-width="1.3"/>';
+            for (var q11 = 0; q11 < 14; q11++) { var a11 = q11 / 14 * 6.283, c11 = (R3 * 0.09).toFixed(1);
+              g3 += '<path class="sg" transform="translate(' + (Math.cos(a11) * R3 * 0.66).toFixed(1) + ' ' + (Math.sin(a11) * R3 * 0.66).toFixed(1) + ') rotate(' + (a11 * 57.3).toFixed(1) + ')" d="M-' + c11 + ' -' + c11 + 'L' + c11 + ' ' + c11 + 'M' + c11 + ' -' + c11 + 'L-' + c11 + ' ' + c11 + '" stroke="' + cf.hi + '" stroke-width="1.5"/>'; }
+            var rb = R3 * 0.32, hb = '';
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (v) { hb += '<circle cx="' + (v[0] * rb * 0.3).toFixed(1) + '" cy="' + (v[1] * rb * 0.3).toFixed(1) + '" r="' + (rb * 0.13).toFixed(1) + '"/>'; });
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.66).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="4 5"/>' +
+              '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".9" stroke="' + cf.hi + '" stroke-width="1.6"/>' +
+              '<g class="bth" stroke="none"><circle r="' + (rb * 0.72).toFixed(1) + '" fill="none" stroke="' + cf.green + '" stroke-width=".8"/>' + hb + '</g>';
           } else if (who === 'lysandra') {
             var dia6 = function (x) { return '<path d="M' + x.toFixed(1) + ' 0L' + (x - R3 * 0.15).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + 'M' + x.toFixed(1) + ' 0L' + (x + R3 * 0.15).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + '" stroke-width=".9"/><path d="M' + (x - R3 * 0.23).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + (R3 * 0.6).toFixed(1) + ' ' + (x + R3 * 0.23).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + 'Z" stroke-width="1.2" fill="' + cf.green + '" fill-opacity=".3"/>'; };
             g3 += '<path d="M0 ' + (-R3 * 0.7).toFixed(1) + 'V' + (R3 * 0.7).toFixed(1) + '" stroke-width="1" opacity=".7"/><circle r="' + (R3 * 0.9).toFixed(1) + '" stroke-width="1.4"/>' +
@@ -6450,6 +6488,7 @@
           '<path class="nose" fill="none" stroke="' + cf.line + '" stroke-width="1.2" stroke-linecap="round"/>' +
           '<g filter="url(#' + id + 'g)" fill="none" stroke-linecap="round" stroke-linejoin="round">' + eye(0) + eye(1) + '</g>' +
           (who === 'bong' ? m2Glasses(id, cf) : '') +
+          (who === 'joel' ? '<g class="jgl" filter="url(#' + id + 'g)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="jf" stroke="' + cf.line + '" stroke-width="2.6"/><path class="jf2" stroke="' + cf.hi + '" stroke-width="1" opacity=".6"/></g>' : '') +
           (hair ? '<g class="hair" filter="url(#' + id + 'g)" stroke-linecap="round" stroke-linejoin="round"></g>' : '') +
 
           (ch ? '<g class="chains" fill="none" stroke="' + cf.line + '" stroke-width="2.2" filter="url(#' + id + 'g)">' + ch + '</g>' : '') +
@@ -6470,7 +6509,7 @@
           cr: g0.querySelectorAll('.cr circle'), kh: f('.kh'), khf: f('.khf'), rib: g0.querySelectorAll('.rib line'), rim: f('.rim'), slit: f('.slit'), gd: f('.gd'),
           wv: f('.wv'), wv2: f('.wv2'), rp: g0.querySelectorAll('.rp circle'), ap: f('.ap'), mole: f('.mole'), bra: f('.bra'),
           mcc: f('.mcc'), mg: f('.mg'), mt: f('.mt'), mrim: f('.mrim'), msp: f('.msp'), msf: f('.msf'), msg: f('.msg'), lt: f('.lt'), lr: g0.querySelectorAll('.lr circle'), apb: f('.apb'), pin: f('.pin'), fb: f('.fb'), fdot: f('.fdot'),
-          nr: f('.nr'), nrd: f('.nrd'), bd: g0.querySelectorAll('.bd circle'), gw: f('.gw'), gwd: f('.gwd'), sg: g0.querySelectorAll('.sg'), sdot: f('.sdot') };
+          nr: f('.nr'), nrd: f('.nrd'), bd: g0.querySelectorAll('.bd circle'), gw: f('.gw'), gwd: f('.gwd'), sg: g0.querySelectorAll('.sg'), sdot: f('.sdot'), bth: f('.bth') };
       });
       return { sv: sv, who: who, cf: cf, gls: q('.gls'), hair: q('.hair'), band: q('.bandclip'), e1: q('.e1'), e2: q('.e2'), sp: sv.querySelectorAll('.sp'), halo: q('.halo'), wash: q('.wash'),
         nose: q('.nose'), brk: q('.brk'), blade: q('.blade'), myr: q('.myr'), gal: q('.gal0'), gal1: q('.gal1'), thr: sv.querySelectorAll('.thr path'), ch: [].map.call(sv.querySelectorAll('.ch'), function (gg) { return gg.querySelectorAll('ellipse'); }), eyes: eyes };
@@ -6564,7 +6603,7 @@
         Y.iglow.setAttribute('opacity', (lit * (fu < 0.3 ? 0.9 : leon ? 0.4 + 0.08 * Math.sin(t0 * 5) : 0.55 + 0.1 * Math.sin(t0 * 6))).toFixed(3));
 
         Y.hl.setAttribute('cx', (cx - ir * 0.38).toFixed(1)); Y.hl.setAttribute('cy', (cy - ir * 0.42).toFixed(1)); Y.hl.setAttribute('r', (ir * 0.13).toFixed(1));
-        if (fem && who !== 'sora' && who !== 'selina' && who !== 'lysandra') {
+        if (fem && who !== 'sora' && who !== 'selina' && who !== 'lysandra' && who !== 'mary') {
 
           var fa = ir + 12, fad = ['M' + P(0, -fa) + 'A' + fa + ' ' + fa + ' 0 0 1 ' + P(fa * 0.87, -fa * 0.5), 'M' + P(fa * 0.5, fa * 0.87) + 'A' + fa + ' ' + fa + ' 0 0 1 ' + P(-fa * 0.5, fa * 0.87), 'M' + P(-fa * 0.87, fa * 0.5) + 'A' + fa + ' ' + fa + ' 0 0 1 ' + P(-fa * 0.87, -fa * 0.5)];
           [].forEach.call(Y.arcs.querySelectorAll('path'), function (pa, k) { pa.setAttribute('d', fad[k]); });
@@ -6701,7 +6740,7 @@
           Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (0.24 + 0.03 * beat)).toFixed(2));
           Y.pup.setAttribute('stroke', tint > 0.5 ? cf.noah : cf.hi);
           E.nc = E.nc || []; E.nc[e] = [cx, cy];
-        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra' || who === 'edgar') {
+        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra' || who === 'edgar' || who === 'joel' || who === 'dante' || who === 'mary') {
           var gz3 = fu > 0 ? es(fu / 0.4) : 0, kick = fu > 0 && fu < 0.25 ? 0.12 * (1 - fu / 0.25) : 0;
           Y.ib.setAttribute('stroke', cf.green); Y.iglow.setAttribute('stroke', cf.line); Y.ib2.setAttribute('opacity', (0.2 + 0.3 * lit).toFixed(3));
           Y.gwd.setAttribute('cx', cx.toFixed(1)); Y.gwd.setAttribute('cy', cy.toFixed(1)); Y.gwd.setAttribute('opacity', (0.3 + 0.4 * lit).toFixed(3));
@@ -6738,6 +6777,42 @@
             for (var q8 = 0; q8 < Y.sg.length; q8++) { var on8 = fu > 0 && fu < 1.2 ? (fu > 0.12 * q8 ? 1 : 0.3) : 0.55 + 0.15 * Math.sin(t * 1.6 + q8 * 2.1); Y.sg[q8].setAttribute('opacity', on8.toFixed(3)); }
             Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (fu > 0.36 && fu < 1 ? 0.15 : 0.19)).toFixed(2));
             Y.pup.setAttribute('fill', fu > 0.36 && fu < 1.1 ? cf.hi : cf.bg0);
+          } else if (who === 'joel') {
+
+            var b9d = ir * 0.2, cxl = b9d * 1.5, cyl = -b9d * 1.5;
+            Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') scale(' + (1 + kick * 0.5).toFixed(3) + ')');
+            Y.gw.setAttribute('opacity', (0.5 + 0.5 * lit).toFixed(3));
+            var sw = fu > 0 && fu < 0.46 ? es(fu / 0.42) : -1;
+            Y.sg[0].setAttribute('transform', 'translate(' + (sw >= 0 ? lerp(-ir, ir, sw) : 0).toFixed(1) + ' 0)'); Y.sg[0].setAttribute('opacity', sw >= 0 ? (0.85 * Math.sin(Math.PI * Math.min(1, sw * 1.05))).toFixed(3) : 0);
+            var lk9 = fu > 0.4 ? es((fu - 0.4) / 0.16) : 0, cel = fu > 0.4 && fu < 2 ? (fu < 0.56 ? (Math.floor(fu * 40) % 2 ? 1 : 0.5) : lerp(1, 0.7, es((fu - 0.56) / 0.8))) : 0.3 + 0.15 * Math.sin(t * 2.2);
+            Y.sg[1].setAttribute('opacity', cel.toFixed(3));
+            var rk = fu > 0.4 ? lerp(2.6, 1, lk9) : 1.5 + 0.15 * Math.sin(t * 1.3), rx9 = fu > 0.4 ? cxl : cxl + Math.sin(t * 0.7) * b9d * 0.8, ry9 = fu > 0.4 ? cyl : cyl + Math.cos(t * 0.9) * b9d * 0.6;
+            Y.sg[2].setAttribute('transform', 'translate(' + P(rx9, ry9) + ') scale(' + rk.toFixed(3) + ')'); Y.sg[2].setAttribute('opacity', (fu > 0.4 ? 0.5 + 0.5 * lk9 : 0.35).toFixed(3));
+            var pq = ir * (fu > 0.4 && fu < 1.1 ? 0.13 : 0.17);
+            Y.pup.setAttribute('d', 'M' + P(cx - pq, cy - pq * 0.8) + 'H' + (cx + pq).toFixed(1) + 'V' + (cy + pq * 0.8).toFixed(1) + 'H' + (cx - pq).toFixed(1) + 'Z');
+          } else if (who === 'dante') {
+
+            var sn = fu > 0 ? es(Math.min(1, fu / 0.16)) : 0, rel = fu > 1.5 ? es((fu - 1.5) / 0.8) * 0.3 : 0;
+            var sh = fu > 0.16 && fu < 0.6 ? Math.exp(-(fu - 0.16) * 9) * Math.sin((fu - 0.16) * 46) * ir * 0.12 : 0;
+            Y.gw.setAttribute('transform', 'translate(' + P(cx + sh, cy) + ') scale(' + (1 + (fu > 0.16 && fu < 0.3 ? 0.06 : 0)).toFixed(3) + ')');
+            Y.gw.setAttribute('opacity', (0.5 + 0.5 * lit).toFixed(3));
+            for (var q12 = 0; q12 < Y.sg.length; q12++) {
+              var a12 = q12 * 60 + lerp(t * 10 + Math.sin(t * 0.8 + q12) * 6, 0, Math.max(0, sn - rel)), d12 = ir * lerp(0.74 + 0.04 * Math.sin(t * 1.4 + q12 * 1.3), 0.55, Math.max(0, sn - rel)), r12 = a12 * Math.PI / 180;
+              Y.sg[q12].setAttribute('transform', 'translate(' + P(Math.cos(r12) * d12, Math.sin(r12) * d12) + ') rotate(' + (a12 - q12 * 60).toFixed(1) + ')');
+              Y.sg[q12].setAttribute('opacity', (fu > 0.12 && fu < 1.6 ? 1 : 0.55).toFixed(3));
+            }
+            var hp = ir * (fu > 0.16 && fu < 1.1 ? 0.2 : 0.25), hd = '';
+            for (var k12 = 0; k12 < 6; k12++) { var a13 = Math.PI / 6 + k12 * Math.PI / 3; hd += (k12 ? 'L' : 'M') + P(cx + sh + Math.cos(a13) * hp, cy + Math.sin(a13) * hp); }
+            Y.pup.setAttribute('d', hd + 'Z'); Y.pup.setAttribute('fill', fu > 0.16 && fu < 0.5 ? cf.hi : cf.bg0);
+          } else if (who === 'mary') {
+
+            Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') rotate(' + (s * t * 6).toFixed(2) + ') scale(' + (1 + (fu > 0.42 && fu < 0.6 ? 0.05 : 0)).toFixed(3) + ')');
+            Y.gw.setAttribute('opacity', (0.55 + 0.45 * lit).toFixed(3));
+            for (var q13 = 0; q13 < Y.sg.length; q13++) { var on13 = fu > 0.03 * q13 && fu < 1.6 ? (fu - 0.03 * q13 < 0.08 ? 1 : lerp(1, 0.75, es((fu - 0.03 * q13 - 0.08) / 0.5))) : 0.4 + 0.12 * Math.sin(t * 1.5 - q13 * 0.45); Y.sg[q13].setAttribute('opacity', on13.toFixed(3)); }
+            var bt = fu > 0.42 ? (fu < 0.5 ? es((fu - 0.42) / 0.08) : 1 - es((fu - 0.5) / 0.9)) : 0;
+            Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * 0.32 * (1 + 0.12 * (fu > 0.42 && fu < 0.56 ? 1 : 0))).toFixed(2));
+            Y.pup.setAttribute('fill', bt > 0.4 ? cf.hi : cf.bg0); Y.pup.setAttribute('fill-opacity', (0.9 * Math.max(bt, 1 - bt)).toFixed(3));
+            Y.bth.setAttribute('transform', 'translate(' + P(cx, cy) + ')'); Y.bth.setAttribute('fill', bt > 0.4 ? cf.bg0 : cf.hi);
           } else if (who === 'lysandra') {
 
             var ng = fu > 0 ? (fu < 0.18 ? 28 * es(fu / 0.18) : fu < 0.5 ? lerp(28, -28, es((fu - 0.18) / 0.32)) : -28 * Math.exp(-(fu - 0.5) * 4) * Math.cos((fu - 0.5) * 9)) : Math.sin(t * 0.9) * 5;
@@ -6839,6 +6914,19 @@
         var tu = fu > 0 ? es((fu - 0.08) / 0.4) : 0, tfo = fu > 0 && t0 < 2.4 ? Math.min(1, fu / 0.1) * (t0 > 1.9 ? 1 - es((t0 - 1.9) / 0.4) : 1) * ea : 0, c0 = E.nc[1];
         var td = 'M' + P(c0[0], c0[1]) + 'C' + P(c0[0] + 140, c0[1] + 40) + ' ' + P(c0[0] + 260, c0[1] - 150) + ' ' + P(1100, -160);
         for (var tI = 0; tI < 2; tI++) { var tp = E.thr[tI]; tp.setAttribute('d', td); tp.setAttribute('pathLength', 100); tp.setAttribute('stroke-dasharray', '100 100'); tp.setAttribute('stroke-dashoffset', (100 - 100 * tu).toFixed(1)); tp.setAttribute('opacity', ((tI ? 0.95 : 0.55) * tfo * (0.75 + 0.25 * Math.sin(t0 * 9))).toFixed(3)); }
+      }
+
+      if (E.who === 'joel') {
+        var jg = E.jg || (E.jg = E.sv.querySelector('.jgl'));
+        if (!E.jgDone) {
+          M2IO = cf.io; var jd = '', jd2 = '';
+          for (var js = -1; js <= 1; js += 2) { var jm = function (x, y) { return m2P(js, x, y); };
+            jd += 'M' + jm(-22, 50) + 'L' + jm(286, 46) + 'Q' + jm(298, 46) + ' ' + jm(298, 58) + 'L' + jm(296, 190) + 'M' + jm(-22, 50) + 'Q' + jm(-32, 50) + ' ' + jm(-32, 62) + 'L' + jm(-30, 190) +
+              'M' + jm(298, 54) + 'L' + jm(330, 52) + 'M' + jm(-32, 58) + 'Q' + jm(-62, 52) + ' ' + jm(-100, 56);
+            jd2 += 'M' + jm(-12, 55) + 'L' + jm(280, 51); }
+          jg.querySelector('.jf').setAttribute('d', jd); jg.querySelector('.jf2').setAttribute('d', jd2); E.jgDone = true;
+        }
+        jg.setAttribute('opacity', (ea * (0.85 + 0.15 * lit)).toFixed(3));
       }
 
       E.nose.setAttribute('d', 'M' + P(506, 236) + 'Q' + P(498, 270) + ' ' + P(502, 300)); E.nose.setAttribute('opacity', (0.3 * ea).toFixed(3));
@@ -7016,7 +7104,7 @@
     function m2Prewarm() {
       if (typeof Path2D === 'undefined') return;
       if (!document.querySelector('[data-fx*="eye2"]') && !/skill-lab/.test(location.pathname)) return;
-      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas', 'sora', 'sol', 'selina', 'viktor', 'lysandra', 'edgar'].forEach(function (who, i) {
+      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas', 'sora', 'sol', 'selina', 'viktor', 'lysandra', 'edgar', 'joel', 'dante', 'mary'].forEach(function (who, i) {
         setTimeout(function () {
           var T = m2T(who);
           if (M2IMG[who] || !T || !T.sk) return;
@@ -7069,7 +7157,7 @@
     MORE['noah-eye2'] = m2Run('noah', true);
     MORE['noel-eye2'] = m2Run('noel', true);
     MORE['silas-eye2'] = m2Run('silas', true);
-    MORE['sora-eye2'] = m2Run('sora', true); MORE['sol-eye2'] = m2Run('sol', true); MORE['selina-eye2'] = m2Run('selina', true); MORE['viktor-eye2'] = m2Run('viktor', true); MORE['lysandra-eye2'] = m2Run('lysandra', true); MORE['edgar-eye2'] = m2Run('edgar', true);
+    MORE['sora-eye2'] = m2Run('sora', true); MORE['sol-eye2'] = m2Run('sol', true); MORE['selina-eye2'] = m2Run('selina', true); MORE['viktor-eye2'] = m2Run('viktor', true); MORE['lysandra-eye2'] = m2Run('lysandra', true); MORE['edgar-eye2'] = m2Run('edgar', true); MORE['joel-eye2'] = m2Run('joel', true); MORE['dante-eye2'] = m2Run('dante', true); MORE['mary-eye2'] = m2Run('mary', true);
     MORE['leon-eye2-strike'] = function (t0, R) {
       var a = t0 <= 2.85 || (R._m2leonh && R._m2leonh.sv.parentNode) ? MORE['leon-eye2'](t0, R) : true, b = t0 > 2.3 ? MORE['leon-strike'](t0 - 2.3, R) : false;
       return a && b;
