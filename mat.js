@@ -6258,11 +6258,24 @@
 
       silas: { line: '#9CC79A', hi: '#EAF7E6', green: '#BFE9B8', hair: '#5B8A59', hairT: '#B4DCAE', hairS: '#8DBE8A', bg0: '#020503', bg1: '#060c07', occ: '#040805', tilt: -1, flash: 0.95,
         io: 96, ox: 300, pi: 132, ph: 64, ld: 42, oy: -10, ir: 50, iy: 4, by: -90, bx: [-12, 110, 250, 352], arch: 30, bth: 16, btail: -20, flick: [42, -6],
-        edge: ['#000000', '#0c2410'] }
+        edge: ['#000000', '#0c2410'] },
+
+      sora: { line: '#5CC6C2', hi: '#E2FFFD', green: '#9EE6E2', hair: '#2F7C79', hairT: '#8ED8D4', hairS: '#62B8B4', bg0: '#020606', bg1: '#040c0c', occ: '#030909', tilt: 1, flash: 0.95, fem: 1,
+        io: 100, ox: 310, pi: 128, ph: 60, ld: 34, oy: 0, ir: 44, iy: 4, by: -92, bx: [-20, 90, 230, 350], arch: 6, bth: 11, btail: 4, flick: [40, -10], o0: 0.74, o1: 0.7,
+        edge: ['#000000', '#0a2626'] },
+
+      sol: { line: '#D89A4A', hi: '#FFEBC8', green: '#F2C27E', dot: '#FFB347', hair: '#8A5A22', hairT: '#E8B474', hairS: '#D2984E', bg0: '#060402', bg1: '#0d0805', occ: '#090603', tilt: 1, flash: 0.95,
+        io: 100, ox: 310, pi: 128, ph: 54, ld: 40, oy: 2, ir: 40, iy: 6, by: -74, bx: [-20, 100, 240, 350], arch: 8, bth: 16, btail: -4, flick: [30, -4],
+        edge: ['#000000', '#2a1808'] },
+
+      selina: { line: '#B7C49E', hi: '#F3F8E8', green: '#D2DDBA', hair: '#6E7A5C', hairT: '#C8D4B0', hairS: '#A4B28A', bg0: '#040503', bg1: '#090b07', occ: '#060705', tilt: 1, flash: 0.95, fem: 1,
+        io: 100, ox: 320, pi: 128, ph: 100, ld: 64, oy: 0, ir: 60, iy: 6, by: -150, bx: [-20, 100, 230, 350], arch: 10, bth: 8, btail: 0, flick: [30, -8], o0: 0.84, o1: 0.8,
+        edge: ['#000000', '#1c2214'] }
     };
     if (typeof KC !== 'undefined') KC.aka = { d: '#FF5A6E', l: '#B0182F', hot: '#FFF3F4', deep: '#140306', name: 'AKA' };
     if (typeof KC !== 'undefined') KC.mic = { d: '#E27BC4', l: '#9B2F7A', hot: '#FFEAF7', deep: '#14040f', name: '???' };
     if (typeof KC !== 'undefined') { KC.noah = { d: '#C8414B', l: '#8E1F28', hot: '#FFE9EA', deep: '#140304', name: 'MYRIAD' }; KC.noel = { d: '#FF4B4B', l: '#B21E1E', hot: '#FFEEEA', deep: '#160303', name: 'TWIN BOND' }; }
+    if (typeof KC !== 'undefined') { KC.sora = { d: '#5CC6C2', l: '#136B68', hot: '#EFFFFE', deep: '#021010', name: 'ARREST' }; KC.sol = { d: '#D89A4A', l: '#7A4A12', hot: '#FFF4E2', deep: '#120a03', name: 'DOMINION' }; KC.selina = { d: '#B7C49E', l: '#4E5640', hot: '#F7FAEF', deep: '#0a0c07', name: 'UNDERSTUDY' }; }
     if (typeof KC !== 'undefined') KC.silas = { d: '#9CC79A', l: '#3D6B3F', hot: '#F0FAEC', deep: '#040b05', name: 'GALE' };
     if (typeof KC !== 'undefined') KC.lens = { d: '#F0956A', l: '#A4471E', hot: '#FFF1E8', deep: '#140603', name: '???' };
 
@@ -6327,6 +6340,26 @@
 
           inner = '<g class="bd" stroke="' + cf.hi + '"><circle stroke-width="1.2"/><circle stroke-width="0.9" stroke-dasharray="2 4"/></g>' +
             '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".7" stroke="' + cf.hi + '" stroke-width="2"/>';
+        } else if (who === 'sora' || who === 'sol' || who === 'selina') {
+
+          var R3 = cf.ir, g3 = '';
+          if (who === 'sora') {
+            g3 += '<circle r="' + (R3 * 0.9).toFixed(1) + '" stroke-width="1.6"/><circle r="' + (R3 * 0.66).toFixed(1) + '" stroke-width="1.2"/>';
+            for (var q3 = 0; q3 < 26; q3++) { var a3 = q3 / 26 * 6.283; g3 += '<line x1="' + (Math.cos(a3) * R3 * 0.66).toFixed(1) + '" y1="' + (Math.sin(a3) * R3 * 0.66).toFixed(1) + '" x2="' + (Math.cos(a3 + 0.09) * R3 * 0.56).toFixed(1) + '" y2="' + (Math.sin(a3 + 0.09) * R3 * 0.56).toFixed(1) + '" stroke-width="1"/>'; }
+            g3 += '<rect x="' + (-R3 * 0.2).toFixed(1) + '" y="' + (-R3 * 1.0).toFixed(1) + '" width="' + (R3 * 0.4).toFixed(1) + '" height="' + (R3 * 0.18).toFixed(1) + '" rx="1.5" stroke-width="1.2"/>';
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.78).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="2 6"/>' +
+              '<path class="pup" fill="' + cf.bg0 + '" fill-opacity=".8" stroke="' + cf.hi + '" stroke-width="1.8"/>';
+          } else if (who === 'sol') {
+            for (var q4 = 0; q4 < 8; q4++) { var a4 = q4 * Math.PI / 4 - Math.PI / 2, L4 = R3 * (q4 % 2 ? 0.5 : 0.84), w4 = R3 * 0.1, px4 = -Math.sin(a4) * w4, py4 = Math.cos(a4) * w4;
+              g3 += '<path d="M' + (Math.cos(a4) * L4).toFixed(1) + ' ' + (Math.sin(a4) * L4).toFixed(1) + 'L' + px4.toFixed(1) + ' ' + py4.toFixed(1) + 'L' + (-px4).toFixed(1) + ' ' + (-py4).toFixed(1) + 'Z" stroke-width="' + (q4 % 2 ? 0.9 : 1.3) + '"' + (q4 ? '' : ' fill="' + cf.hi + '" fill-opacity=".5"') + '/>'; }
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.74).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="2 5"/>' +
+              '<g class="sdot"><circle r="' + (R3 * 0.12).toFixed(1) + '" fill="' + cf.dot + '" stroke="none"/><circle r="' + (R3 * 0.22).toFixed(1) + '" stroke="' + cf.dot + '" stroke-width="1"/></g>' +
+              '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".8" stroke="' + cf.hi + '" stroke-width="1.8"/>';
+          } else {
+            for (var q5 = 0; q5 < 4; q5++) g3 += '<g class="sg"><circle r="' + (R3 * 0.78).toFixed(1) + '" stroke-width="' + (q5 === 1 ? 1.5 : 0.9) + '"/><circle r="' + (R3 * 0.22).toFixed(1) + '" stroke-width="' + (q5 === 1 ? 1.2 : 0.8) + '"/></g>';
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.92).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="2 6"/>' +
+              '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".8" stroke="' + cf.hi + '" stroke-width="1.8"/>';
+          }
         } else if (who === 'silas') {
 
           var swd = ''; for (var sq = 0; sq < 4; sq++) { var sa0 = sq * Math.PI / 2, sd0 = ''; for (var sj = 0; sj <= 14; sj++) { var su = sj / 14, sr = cf.ir * (0.24 + 0.66 * su), sa = sa0 + su * 2.1; sd0 += (sj ? 'L' : 'M') + (Math.cos(sa) * sr).toFixed(1) + ' ' + (Math.sin(sa) * sr).toFixed(1); } swd += '<path d="' + sd0 + '" stroke-width="' + (sq % 2 ? 1.1 : 1.6) + '" opacity="' + (sq % 2 ? 0.7 : 1) + '"/>'; }
@@ -6408,7 +6441,7 @@
           cr: g0.querySelectorAll('.cr circle'), kh: f('.kh'), khf: f('.khf'), rib: g0.querySelectorAll('.rib line'), rim: f('.rim'), slit: f('.slit'), gd: f('.gd'),
           wv: f('.wv'), wv2: f('.wv2'), rp: g0.querySelectorAll('.rp circle'), ap: f('.ap'), mole: f('.mole'), bra: f('.bra'),
           mcc: f('.mcc'), mg: f('.mg'), mt: f('.mt'), mrim: f('.mrim'), msp: f('.msp'), msf: f('.msf'), msg: f('.msg'), lt: f('.lt'), lr: g0.querySelectorAll('.lr circle'), apb: f('.apb'), pin: f('.pin'), fb: f('.fb'), fdot: f('.fdot'),
-          nr: f('.nr'), nrd: f('.nrd'), bd: g0.querySelectorAll('.bd circle'), gw: f('.gw'), gwd: f('.gwd') };
+          nr: f('.nr'), nrd: f('.nrd'), bd: g0.querySelectorAll('.bd circle'), gw: f('.gw'), gwd: f('.gwd'), sg: g0.querySelectorAll('.sg'), sdot: f('.sdot') };
       });
       return { sv: sv, who: who, cf: cf, gls: q('.gls'), hair: q('.hair'), band: q('.bandclip'), e1: q('.e1'), e2: q('.e2'), sp: sv.querySelectorAll('.sp'), halo: q('.halo'), wash: q('.wash'),
         nose: q('.nose'), brk: q('.brk'), blade: q('.blade'), myr: q('.myr'), gal: q('.gal0'), gal1: q('.gal1'), thr: sv.querySelectorAll('.thr path'), ch: [].map.call(sv.querySelectorAll('.ch'), function (gg) { return gg.querySelectorAll('ellipse'); }), eyes: eyes };
@@ -6434,7 +6467,7 @@
 
         o = cf.o0 * es((t - 0.2) / 0.4);
         if (fs > 0) { o = lerp(cf.o0, who === 'riina' ? 0.9 : 1, es(fs / 0.06)); if (fs > 0.3) o = lerp(who === 'riina' ? 0.9 : 1, cf.o1, es((fs - 0.3) / 0.5)); }
-      } else if (who === 'silas') {
+      } else if (who === 'silas' || who === 'sol') {
 
         o = 0.8 * es((t - 0.2) / 0.4);
         if (fs > 0) { o = lerp(0.8, 1, es(fs / 0.06)); if (fs > 0.45) o = lerp(1, 0.76, es((fs - 0.45) / 0.5)); }
@@ -6502,7 +6535,7 @@
         Y.iglow.setAttribute('opacity', (lit * (fu < 0.3 ? 0.9 : leon ? 0.4 + 0.08 * Math.sin(t0 * 5) : 0.55 + 0.1 * Math.sin(t0 * 6))).toFixed(3));
 
         Y.hl.setAttribute('cx', (cx - ir * 0.38).toFixed(1)); Y.hl.setAttribute('cy', (cy - ir * 0.42).toFixed(1)); Y.hl.setAttribute('r', (ir * 0.13).toFixed(1));
-        if (fem) {
+        if (fem && who !== 'sora' && who !== 'selina') {
 
           var fa = ir + 12, fad = ['M' + P(0, -fa) + 'A' + fa + ' ' + fa + ' 0 0 1 ' + P(fa * 0.87, -fa * 0.5), 'M' + P(fa * 0.5, fa * 0.87) + 'A' + fa + ' ' + fa + ' 0 0 1 ' + P(-fa * 0.5, fa * 0.87), 'M' + P(-fa * 0.87, fa * 0.5) + 'A' + fa + ' ' + fa + ' 0 0 1 ' + P(-fa * 0.87, -fa * 0.5)];
           [].forEach.call(Y.arcs.querySelectorAll('path'), function (pa, k) { pa.setAttribute('d', fad[k]); });
@@ -6639,6 +6672,36 @@
           Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (0.24 + 0.03 * beat)).toFixed(2));
           Y.pup.setAttribute('stroke', tint > 0.5 ? cf.noah : cf.hi);
           E.nc = E.nc || []; E.nc[e] = [cx, cy];
+        } else if (who === 'sora' || who === 'sol' || who === 'selina') {
+          var gz3 = fu > 0 ? es(fu / 0.4) : 0, kick = fu > 0 && fu < 0.25 ? 0.12 * (1 - fu / 0.25) : 0;
+          Y.ib.setAttribute('stroke', cf.green); Y.iglow.setAttribute('stroke', cf.line); Y.ib2.setAttribute('opacity', (0.2 + 0.3 * lit).toFixed(3));
+          Y.gwd.setAttribute('cx', cx.toFixed(1)); Y.gwd.setAttribute('cy', cy.toFixed(1)); Y.gwd.setAttribute('opacity', (0.3 + 0.4 * lit).toFixed(3));
+          Y.gwd.setAttribute('transform', 'rotate(' + (-s * t * 20).toFixed(2) + ' ' + P(cx, cy) + ')');
+          if (who === 'sora') {
+
+            var rs = fu > 0 ? 540 * gz3 : s * Math.sin(t * 0.8) * 14;
+            Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') rotate(' + rs.toFixed(2) + ') scale(' + (1 + kick).toFixed(3) + ')');
+            Y.gw.setAttribute('opacity', (0.45 + 0.55 * lit).toFixed(3));
+            var hr3 = ir * 0.13, hy3 = cy - ir * 0.08;
+            Y.pup.setAttribute('d', 'M' + P(cx - hr3 * 0.55, hy3 + hr3 * 0.6) + 'A' + hr3.toFixed(1) + ' ' + hr3.toFixed(1) + ' 0 1 1 ' + P(cx + hr3 * 0.55, hy3 + hr3 * 0.6) + 'L' + P(cx + ir * 0.12, cy + ir * 0.3) + 'L' + P(cx - ir * 0.12, cy + ir * 0.3) + 'Z');
+            Y.pup.setAttribute('fill', fu > 0.38 && fu < 1.2 ? cf.hi : cf.bg0);
+          } else if (who === 'sol') {
+
+            var tg = -40 + 90, rl = fu > 0 ? lerp(0, 720 + tg, gz3) : s * Math.sin(t * 1.1) * 18;
+            Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') rotate(' + rl.toFixed(2) + ') scale(' + (1 + kick).toFixed(3) + ')');
+            Y.gw.setAttribute('opacity', (0.45 + 0.55 * lit).toFixed(3));
+            var da = -40 * Math.PI / 180, dr = ir * 0.62, pl = fu > 0.4 ? Math.exp(-(fu - 0.4) * 2.5) : 0;
+            Y.sdot.setAttribute('transform', 'translate(' + P(cx + Math.cos(da) * dr, cy + Math.sin(da) * dr) + ') scale(' + (1 + 0.8 * pl).toFixed(3) + ')');
+            Y.sdot.setAttribute('opacity', (0.55 + 0.45 * Math.max(lit, pl)).toFixed(3));
+            Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (fu > 0 ? lerp(0.16, 0.11, es(fu / 0.1)) : 0.16)).toFixed(2));
+          } else {
+
+            var dn = fu > 0 ? (fu < 0.35 ? 1 - es(fu / 0.35) : es((fu - 0.9) / 0.8)) : 1;
+            Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ')'); Y.gw.setAttribute('opacity', (0.5 + 0.5 * lit).toFixed(3));
+            for (var k5 = 0; k5 < Y.sg.length; k5++) { var off = (k5 - 1.5) * ir * 0.24 * dn + Math.sin(t * 0.9 + k5 * 1.7) * ir * 0.04, offy = (k5 % 2 ? -1 : 1) * ir * 0.07 * dn;
+              Y.sg[k5].setAttribute('transform', 'translate(' + P(off, offy) + ')'); Y.sg[k5].setAttribute('opacity', (k5 === 1 ? 1 : 0.35 + 0.4 * (1 - dn)).toFixed(3)); }
+            Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * 0.2).toFixed(2));
+          }
         } else if (who === 'silas') {
 
           var gz = fu > 0 ? es(fu / 0.45) : 0;
@@ -6901,7 +6964,7 @@
     function m2Prewarm() {
       if (typeof Path2D === 'undefined') return;
       if (!document.querySelector('[data-fx*="eye2"]') && !/skill-lab/.test(location.pathname)) return;
-      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas'].forEach(function (who, i) {
+      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas', 'sora', 'sol', 'selina'].forEach(function (who, i) {
         setTimeout(function () {
           var T = m2T(who);
           if (M2IMG[who] || !T || !T.sk) return;
@@ -6954,6 +7017,7 @@
     MORE['noah-eye2'] = m2Run('noah', true);
     MORE['noel-eye2'] = m2Run('noel', true);
     MORE['silas-eye2'] = m2Run('silas', true);
+    MORE['sora-eye2'] = m2Run('sora', true); MORE['sol-eye2'] = m2Run('sol', true); MORE['selina-eye2'] = m2Run('selina', true);
     MORE['leon-eye2-strike'] = function (t0, R) {
       var a = t0 <= 2.85 || (R._m2leonh && R._m2leonh.sv.parentNode) ? MORE['leon-eye2'](t0, R) : true, b = t0 > 2.3 ? MORE['leon-strike'](t0 - 2.3, R) : false;
       return a && b;
