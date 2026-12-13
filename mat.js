@@ -6276,6 +6276,10 @@
         io: 100, ox: 310, pi: 128, ph: 50, ld: 38, oy: 2, ir: 40, iy: 6, by: -70, bx: [-20, 100, 240, 350], arch: 4, bth: 14, btail: -6, flick: [30, -4],
         edge: ['#000000', '#1e2408'] },
 
+      edgar: { line: '#C47F5E', hi: '#FFE9DC', green: '#E8AE8E', hair: '#7A4A34', hairT: '#E6BFA6', hairS: '#C9906E', bg0: '#060302', bg1: '#0d0705', occ: '#080403', tilt: 1, flash: 0.95,
+        io: 100, ox: 310, pi: 128, ph: 44, ld: 36, oy: 2, ir: 40, iy: 6, by: -78, bx: [-20, 100, 240, 350], arch: 6, bth: 16, btail: -4, flick: [30, -4],
+        edge: ['#000000', '#24120a'] },
+
       lysandra: { line: '#E3C15A', hi: '#FFF4D2', green: '#F0D88E', hair: '#8A7330', hairT: '#EAD49A', hairS: '#CDB066', bg0: '#060502', bg1: '#0d0a04', occ: '#090703', tilt: 1, flash: 0.95, fem: 1,
         io: 100, ox: 316, pi: 128, ph: 56, ld: 40, oy: 0, ir: 44, iy: 6, by: -90, bx: [-20, 100, 240, 352], arch: 10, bth: 9, btail: -2, flick: [40, -10], o0: 0.78, o1: 0.74,
         edge: ['#000000', '#2a2008'] }
@@ -6283,7 +6287,7 @@
     if (typeof KC !== 'undefined') KC.aka = { d: '#FF5A6E', l: '#B0182F', hot: '#FFF3F4', deep: '#140306', name: 'AKA' };
     if (typeof KC !== 'undefined') KC.mic = { d: '#E27BC4', l: '#9B2F7A', hot: '#FFEAF7', deep: '#14040f', name: '???' };
     if (typeof KC !== 'undefined') { KC.noah = { d: '#C8414B', l: '#8E1F28', hot: '#FFE9EA', deep: '#140304', name: 'MYRIAD' }; KC.noel = { d: '#FF4B4B', l: '#B21E1E', hot: '#FFEEEA', deep: '#160303', name: 'TWIN BOND' }; }
-    if (typeof KC !== 'undefined') { KC.sora = { d: '#5CC6C2', l: '#136B68', hot: '#EFFFFE', deep: '#021010', name: 'ARREST' }; KC.sol = { d: '#D89A4A', l: '#7A4A12', hot: '#FFF4E2', deep: '#120a03', name: 'DOMINION' }; KC.selina = { d: '#B7C49E', l: '#4E5640', hot: '#F7FAEF', deep: '#0a0c07', name: 'UNDERSTUDY' }; KC.viktor = { d: '#C8E04A', l: '#5A6A10', hot: '#FAFFE6', deep: '#0a0c03', name: 'PHANTOM LIMB' }; KC.lysandra = { d: '#E3C15A', l: '#7A5E14', hot: '#FFF8E4', deep: '#100c03', name: 'COUNTERWEIGHT' }; }
+    if (typeof KC !== 'undefined') { KC.sora = { d: '#5CC6C2', l: '#136B68', hot: '#EFFFFE', deep: '#021010', name: 'ARREST' }; KC.sol = { d: '#D89A4A', l: '#7A4A12', hot: '#FFF4E2', deep: '#120a03', name: 'DOMINION' }; KC.selina = { d: '#B7C49E', l: '#4E5640', hot: '#F7FAEF', deep: '#0a0c07', name: 'UNDERSTUDY' }; KC.viktor = { d: '#C8E04A', l: '#5A6A10', hot: '#FAFFE6', deep: '#0a0c03', name: 'PHANTOM LIMB' }; KC.lysandra = { d: '#E3C15A', l: '#7A5E14', hot: '#FFF8E4', deep: '#100c03', name: 'COUNTERWEIGHT' }; KC.edgar = { d: '#C47F5E', l: '#6B3420', hot: '#FFF1E8', deep: '#120704', name: 'STEEPED' }; }
     if (typeof KC !== 'undefined') KC.silas = { d: '#9CC79A', l: '#3D6B3F', hot: '#F0FAEC', deep: '#040b05', name: 'GALE' };
     if (typeof KC !== 'undefined') KC.lens = { d: '#F0956A', l: '#A4471E', hot: '#FFF1E8', deep: '#140603', name: '???' };
 
@@ -6348,7 +6352,7 @@
 
           inner = '<g class="bd" stroke="' + cf.hi + '"><circle stroke-width="1.2"/><circle stroke-width="0.9" stroke-dasharray="2 4"/></g>' +
             '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".7" stroke="' + cf.hi + '" stroke-width="2"/>';
-        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra') {
+        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra' || who === 'edgar') {
 
           var R3 = cf.ir, g3 = '';
           if (who === 'sora') {
@@ -6369,6 +6373,11 @@
             for (var q7 = 0; q7 < 3; q7++) { var a7 = q7 * 2.094 + 0.5, b7 = a7 + 0.5; g3 += '<path d="M' + (Math.cos(a7) * R3 * 0.4).toFixed(1) + ' ' + (Math.sin(a7) * R3 * 0.4).toFixed(1) + 'L' + (Math.cos(a7) * R3 * 0.56).toFixed(1) + ' ' + (Math.sin(a7) * R3 * 0.56).toFixed(1) + 'L' + (Math.cos(b7) * R3 * 0.66).toFixed(1) + ' ' + (Math.sin(b7) * R3 * 0.66).toFixed(1) + '" stroke-width="1.2"/><circle cx="' + (Math.cos(b7) * R3 * 0.66).toFixed(1) + '" cy="' + (Math.sin(b7) * R3 * 0.66).toFixed(1) + '" r="' + (R3 * 0.05).toFixed(1) + '" fill="' + cf.hi + '" stroke="none"/>'; }
             inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.94).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="2 6"/>' +
               '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".8" stroke="' + cf.hi + '" stroke-width="1.8"/>';
+          } else if (who === 'edgar') {
+            var la7 = function (q) { var a = q * 120 - 90; return '<g class="sg"><g transform="rotate(' + a + ') translate(' + (R3 * 0.47).toFixed(1) + ' 0) rotate(28)"><path d="M' + (-R3 * 0.3).toFixed(1) + ' 0Q0 ' + (-R3 * 0.17).toFixed(1) + ' ' + (R3 * 0.3).toFixed(1) + ' 0Q0 ' + (R3 * 0.17).toFixed(1) + ' ' + (-R3 * 0.3).toFixed(1) + ' 0Z" fill="' + cf.green + '" fill-opacity=".35" stroke-width="1.4"/><path d="M' + (-R3 * 0.3).toFixed(1) + ' 0L' + (R3 * 0.24).toFixed(1) + ' 0" stroke-width=".9"/></g></g>'; };
+            g3 += '<circle r="' + (R3 * 0.9).toFixed(1) + '" stroke-width="1.4"/>' + la7(0) + la7(1) + la7(2);
+            inner = '<g class="gw" stroke="' + cf.green + '">' + g3 + '</g><circle class="gwd" r="' + (R3 * 0.78).toFixed(1) + '" stroke="' + cf.line + '" stroke-width="1" stroke-dasharray="1 4"/>' +
+              '<circle class="pup" fill="' + cf.bg0 + '" fill-opacity=".85" stroke="' + cf.hi + '" stroke-width="1.6"/>';
           } else if (who === 'lysandra') {
             var dia6 = function (x) { return '<path d="M' + x.toFixed(1) + ' 0L' + (x - R3 * 0.15).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + 'M' + x.toFixed(1) + ' 0L' + (x + R3 * 0.15).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + '" stroke-width=".9"/><path d="M' + (x - R3 * 0.23).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + (R3 * 0.6).toFixed(1) + ' ' + (x + R3 * 0.23).toFixed(1) + ' ' + (R3 * 0.38).toFixed(1) + 'Z" stroke-width="1.2" fill="' + cf.green + '" fill-opacity=".3"/>'; };
             g3 += '<path d="M0 ' + (-R3 * 0.7).toFixed(1) + 'V' + (R3 * 0.7).toFixed(1) + '" stroke-width="1" opacity=".7"/><circle r="' + (R3 * 0.9).toFixed(1) + '" stroke-width="1.4"/>' +
@@ -6692,7 +6701,7 @@
           Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (0.24 + 0.03 * beat)).toFixed(2));
           Y.pup.setAttribute('stroke', tint > 0.5 ? cf.noah : cf.hi);
           E.nc = E.nc || []; E.nc[e] = [cx, cy];
-        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra') {
+        } else if (who === 'sora' || who === 'sol' || who === 'selina' || who === 'viktor' || who === 'lysandra' || who === 'edgar') {
           var gz3 = fu > 0 ? es(fu / 0.4) : 0, kick = fu > 0 && fu < 0.25 ? 0.12 * (1 - fu / 0.25) : 0;
           Y.ib.setAttribute('stroke', cf.green); Y.iglow.setAttribute('stroke', cf.line); Y.ib2.setAttribute('opacity', (0.2 + 0.3 * lit).toFixed(3));
           Y.gwd.setAttribute('cx', cx.toFixed(1)); Y.gwd.setAttribute('cy', cy.toFixed(1)); Y.gwd.setAttribute('opacity', (0.3 + 0.4 * lit).toFixed(3));
@@ -6720,6 +6729,14 @@
             Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') rotate(' + (s * nac).toFixed(2) + ') scale(' + (1 + kick).toFixed(3) + ')');
             Y.gw.setAttribute('opacity', (0.45 + 0.55 * lit).toFixed(3));
             Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (fu > 0.36 && fu < 1 ? 0.15 : 0.2)).toFixed(2));
+            Y.pup.setAttribute('fill', fu > 0.36 && fu < 1.1 ? cf.hi : cf.bg0);
+          } else if (who === 'edgar') {
+
+            var xv = fu > 0 ? 120 * es(Math.min(1, fu / 0.5)) : t * 14;
+            Y.gw.setAttribute('transform', 'translate(' + P(cx, cy) + ') rotate(' + (s * xv).toFixed(2) + ') scale(' + (1 + kick * 0.6).toFixed(3) + ')');
+            Y.gw.setAttribute('opacity', (0.5 + 0.5 * lit).toFixed(3));
+            for (var q8 = 0; q8 < Y.sg.length; q8++) { var on8 = fu > 0 && fu < 1.2 ? (fu > 0.12 * q8 ? 1 : 0.3) : 0.55 + 0.15 * Math.sin(t * 1.6 + q8 * 2.1); Y.sg[q8].setAttribute('opacity', on8.toFixed(3)); }
+            Y.pup.setAttribute('cx', cx.toFixed(1)); Y.pup.setAttribute('cy', cy.toFixed(1)); Y.pup.setAttribute('r', (ir * (fu > 0.36 && fu < 1 ? 0.15 : 0.19)).toFixed(2));
             Y.pup.setAttribute('fill', fu > 0.36 && fu < 1.1 ? cf.hi : cf.bg0);
           } else if (who === 'lysandra') {
 
@@ -6999,7 +7016,7 @@
     function m2Prewarm() {
       if (typeof Path2D === 'undefined') return;
       if (!document.querySelector('[data-fx*="eye2"]') && !/skill-lab/.test(location.pathname)) return;
-      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas', 'sora', 'sol', 'selina', 'viktor', 'lysandra'].forEach(function (who, i) {
+      ['leon', 'luke', 'clevia', 'riina', 'aka', 'bong', 'lens', 'mic', 'noah', 'noel', 'silas', 'sora', 'sol', 'selina', 'viktor', 'lysandra', 'edgar'].forEach(function (who, i) {
         setTimeout(function () {
           var T = m2T(who);
           if (M2IMG[who] || !T || !T.sk) return;
@@ -7052,7 +7069,7 @@
     MORE['noah-eye2'] = m2Run('noah', true);
     MORE['noel-eye2'] = m2Run('noel', true);
     MORE['silas-eye2'] = m2Run('silas', true);
-    MORE['sora-eye2'] = m2Run('sora', true); MORE['sol-eye2'] = m2Run('sol', true); MORE['selina-eye2'] = m2Run('selina', true); MORE['viktor-eye2'] = m2Run('viktor', true); MORE['lysandra-eye2'] = m2Run('lysandra', true);
+    MORE['sora-eye2'] = m2Run('sora', true); MORE['sol-eye2'] = m2Run('sol', true); MORE['selina-eye2'] = m2Run('selina', true); MORE['viktor-eye2'] = m2Run('viktor', true); MORE['lysandra-eye2'] = m2Run('lysandra', true); MORE['edgar-eye2'] = m2Run('edgar', true);
     MORE['leon-eye2-strike'] = function (t0, R) {
       var a = t0 <= 2.85 || (R._m2leonh && R._m2leonh.sv.parentNode) ? MORE['leon-eye2'](t0, R) : true, b = t0 > 2.3 ? MORE['leon-strike'](t0 - 2.3, R) : false;
       return a && b;
