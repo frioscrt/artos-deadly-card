@@ -1692,6 +1692,32 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .slots .sl.f.lat.used{opacity:.85}
 .slots .sl.f.lat::after{content:"LẬT";position:absolute;top:-6px;left:50%;transform:translateX(-50%);padding:1px 4px;background:#7A1E2C;border-radius:3px;font:600 8px/1 "Cormorant SC",Georgia,serif;color:#FFE1E5;letter-spacing:.1em}
 .die.lk .dn{font-size:20px}
+/* 0.41 (Clair 13/12): tier list nhân vật, xuất ảnh gửi bạn */
+.tl-tip{font-size:12.5px;color:#8C97AB;margin:0 2px 10px;line-height:1.4}.tl-tip b{color:#D5DCE8;font-weight:600}
+.tl-rows{display:flex;flex-direction:column;gap:4px;border:1px solid #26324A;background:#060912;padding:4px;border-radius:4px}
+.tl-row{display:flex;align-items:stretch;gap:4px;min-height:calc(var(--tw) * 280 / 300 + 10px)}
+.tl-lb{flex:none;width:74px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--rc);color:#0A0D16;font-family:"Cormorant SC","Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;line-height:1.05;padding:4px;border-radius:3px;outline:none;word-break:break-word;overflow-wrap:anywhere;cursor:text;-webkit-user-select:text;user-select:text}
+.tl-lb.m{font-size:17px}.tl-lb.s{font-size:13px}
+.tl-lb:focus{box-shadow:0 0 0 2px #fff inset}
+.tl-z{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:4px;background:#0E1424;border-radius:3px;min-width:0;transition:background .15s,box-shadow .15s}
+.tl-z.hot{background:#1B2640;box-shadow:0 0 0 1px #9CCBF2 inset}
+.tl-pool{margin-top:12px}.tl-pool h3{font-family:"Cormorant SC",Georgia,serif;font-size:14px;letter-spacing:.14em;color:#AEB9CB;margin:0 0 6px;font-weight:700}.tl-pool h3 small{font-family:"Literata",Georgia,serif;font-weight:400;letter-spacing:0;color:#6E7C98;font-size:11.5px}
+.tl-pool .tl-z{min-height:calc(var(--tw) * 280 / 300 + 10px);border:1px dashed #3A4866}
+.tl-p{position:relative;width:var(--tw);aspect-ratio:300/280;flex:none;border:2px solid var(--c,#5A6A88);border-radius:3px;overflow:hidden;background:#0B1120;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.tl-p img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tl-p span{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;line-height:1.2;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:6px 1px 1px;pointer-events:none;white-space:nowrap;overflow:hidden}
+.tl-p.sel{box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--c);transform:translateY(-2px)}
+.tl-p.drag{opacity:.25}
+.tl-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-55%) scale(1.12);box-shadow:0 8px 20px rgba(0,0,0,.7)}
+.tl-slot{display:none;width:var(--tw);aspect-ratio:300/280;flex:none;border:1px dashed #9CCBF2;border-radius:3px;color:#9CCBF2;font-size:20px;align-items:center;justify-content:center;opacity:.7}
+.tl-has-sel .tl-slot{display:flex}
+.tl-form{margin-top:14px}.tl-form .net-lb{width:100%;margin:10px 0 4px}
+.tl-act{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 4px}
+.tl-act .t8-row{justify-content:center}
+.tl-prev img{display:block;width:100%;border:1px solid #26324A;margin:6px 0 8px}
+.tl-prev .muted{font-size:12.5px;margin:0 0 6px}
+#app:has(.tl){--tw:clamp(50px,calc((min(100vw,520px) - 20px - 74px - 26px) / 5),68px)}
+@media (min-width:900px){#app:has(.tl){max-width:760px;--tw:84px}.tl-lb{width:110px}}
 </style>
 </head>
 <body>
@@ -2727,7 +2753,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.40';
+const GAME_VERSION = '0.41';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3609,7 +3635,7 @@ function startScreen() {
     <button class="t8-main ${cont ? 't8-alt' : ''}" data-n>VÁN MỚI<small>đấu với máy</small></button>
     <button class="t8-main t8-friend" data-f>ĐẤU VỚI BẠN<small>phòng online bằng mã 4 chữ</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>HƯỚNG DẪN</button><button class="t8-hex" data-g>BỘ SƯU TẬP</button></div>
-    <button class="t8-hex t8-hex1" data-r>LUẬT CHƠI</button>
+    <div class="t8-row"><button class="t8-hex" data-r>LUẬT CHƠI</button><button class="t8-hex" data-tl>TIER LIST</button></div>
   </div>
   </div><p class="t8-ver">Sòng cá cược · bản chơi thử ${GAME_VERSION}</p></div>`;
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
@@ -3618,6 +3644,7 @@ function startScreen() {
   $app.querySelector('[data-f]').onclick = () => onlineLobby();
   $app.querySelector('[data-g]').onclick = () => gallery('nv');
   $app.querySelector('[data-hd]').onclick = () => tutorial(0);
+  $app.querySelector('[data-tl]').onclick = tierList;
 }
 
 // ---------- hướng dẫn: 2 trang lý thuyết + ván tập có tay chỉ (0.34, Clair 13/12) ----------
@@ -3874,6 +3901,228 @@ function gallery(tab) {
   $app.querySelectorAll('[data-gc]').forEach(el => el.onclick = () => cardInfo(el.dataset.gc));
   $app.querySelectorAll('[data-gs]').forEach(el => el.onclick = () => sceneInfo(el.dataset.gs));
   window.scrollTo(0, 0);
+}
+// ---------- tier list nhân vật (0.41, Clair 13/12: xếp rồi xuất ảnh gửi bạn) ----------
+// Chỉ xếp nhân vật. Hàng mặc định S A B C D, người chơi tự gõ đổi tên. Lưu ở khoá riêng, không đụng ván lưu.
+const TL_KEY = 'artos-deadly-card-tier';
+const TL_DEF = ['S', 'A', 'B', 'C', 'D'];
+const TL_MAU = ['#E0465A', '#E38BA0', '#B9A6E0', '#8EB8E8', '#8C97AB'];
+const TL_LEN = 24;
+function tlLoad() {
+  let t = null; try { t = JSON.parse(localStorage.getItem(TL_KEY) || 'null'); } catch (e) {}
+  const all = D.roster(), seen = new Set();
+  const rows = TL_DEF.map((d, i) => {
+    const r = t && t.rows && t.rows[i] || {};
+    const ks = (r.ks || []).filter(k => all.includes(k) && !seen.has(k) && seen.add(k));
+    return { ten: typeof r.ten === 'string' && r.ten.trim() ? r.ten.slice(0, TL_LEN) : d, ks };
+  });
+  let ten = t && typeof t.ten === 'string' ? t.ten : null;
+  if (ten == null) { try { ten = localStorage.getItem(NAME_KEY) || ''; } catch (e) { ten = ''; } }
+  return { rows, ten: ten.slice(0, 20), ghi: t && typeof t.ghi === 'string' ? t.ghi.slice(0, 80) : '' };
+}
+function tlSave(T) { try { localStorage.setItem(TL_KEY, JSON.stringify(T)); } catch (e) {} }
+function tlPool(T) { const used = new Set(T.rows.flatMap(r => r.ks)); return D.roster().filter(k => !used.has(k)); }
+const tlCls = s => s.length <= 2 ? '' : s.length <= 7 ? 'm' : 's';
+function tierList() {
+  nhac('sanh');
+  const T = tlLoad();
+  let sel = null;
+  const tile = k => `<div class="tl-p" data-k="${k}" style="--c:${MAU[k]}"><img src="anh/nv-${k}.webp" alt="" draggable="false"><span>${esc(D.CHARS[k].ten)}</span></div>`;
+  const zoneHtml = (ks, z) => `<div class="tl-z" data-z="${z}">${ks.map(tile).join('')}<div class="tl-slot">+</div></div>`;
+  $app.innerHTML = `<div class="tl"><div class="bar"><button class="btn sm" data-back>‹ Sảnh</button><span class="t">TIER LIST</span><span></span></div>
+    <p class="tl-tip"><b>Kéo</b> chân dung lên hàng, hoặc <b>chạm</b> một người rồi chạm hàng muốn đặt. Chạm chữ <b>S A B C D</b> để gõ tên hàng khác.</p>
+    <div class="tl-rows">${T.rows.map((r, i) => `<div class="tl-row" style="--rc:${TL_MAU[i]}"><div class="tl-lb ${tlCls(r.ten)}" data-lb="${i}" contenteditable="true" spellcheck="false" autocapitalize="off">${esc(r.ten)}</div>${zoneHtml(r.ks, i)}</div>`).join('')}</div>
+    <div class="tl-pool"><h3>CHƯA XẾP <small data-cnt></small></h3>${zoneHtml(tlPool(T), 'pool')}</div>
+    <div class="tl-form">
+      <label class="net-lb">Tên người xếp<input class="net-in" data-ten maxlength="20" placeholder="Hiện trên ảnh" value="${esc(T.ten)}"></label>
+      <label class="net-lb">Dòng tự ghi<input class="net-in" data-ghi maxlength="80" placeholder="ví dụ: tier list của Cle, đừng cãi" value="${esc(T.ghi)}"></label>
+    </div>
+    <div class="tl-act"><button class="t8-main" data-xuat>XUẤT ẢNH<small>gửi bạn bè, lưu vào máy</small></button>
+      <div class="t8-row"><button class="t8-hex" data-tenhang>TÊN S A B C D</button><button class="t8-hex" data-reset>XẾP LẠI</button></div></div></div>`;
+  const $tl = $app.querySelector('.tl');
+  const cnt = () => { const n = tlPool(T).length; $app.querySelector('[data-cnt]').textContent = n ? `· còn ${n} người` : '· đã xếp hết'; };
+  const zoneOf = el => el && el.closest('.tl-z');
+  const keysOf = z => [...z.querySelectorAll('.tl-p')].map(e => e.dataset.k);
+  const sync = () => { // đọc thứ tự trên màn vào T rồi lưu
+    $app.querySelectorAll('.tl-rows .tl-z').forEach(z => { T.rows[+z.dataset.z].ks = keysOf(z); });
+    tlSave(T); cnt();
+  };
+  const setSel = k => {
+    sel = k;
+    $app.querySelectorAll('.tl-p').forEach(e => e.classList.toggle('sel', e.dataset.k === sel));
+    $tl.classList.toggle('tl-has-sel', !!sel);
+  };
+  const place = (k, z, before) => { // đặt k vào vùng z, trước phần tử before (null = cuối)
+    const el = $app.querySelector(`.tl-p[data-k="${k}"]`);
+    z.insertBefore(el, before && before !== el ? before : z.querySelector('.tl-slot'));
+    sfx('drop'); sync();
+  };
+  // kéo thả bằng pointer (chuột + cảm ứng); di dưới 7px là chạm
+  let P = null;
+  const hot = z => $app.querySelectorAll('.tl-z.hot').forEach(x => x !== z && x.classList.remove('hot')) || (z && z.classList.add('hot'));
+  const beforeAt = (z, x, y, self) => {
+    for (const t of z.querySelectorAll('.tl-p')) {
+      if (t === self) continue;
+      const r = t.getBoundingClientRect();
+      if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) return t;
+    }
+    return null;
+  };
+  $tl.addEventListener('pointerdown', e => {
+    const t = e.target.closest('.tl-p'); if (!t || e.button > 0) return;
+    P = { t, id: e.pointerId, x: e.clientX, y: e.clientY, drag: false };
+    try { t.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  $tl.addEventListener('pointermove', e => {
+    if (!P || e.pointerId !== P.id) return;
+    if (!P.drag) {
+      if (Math.hypot(e.clientX - P.x, e.clientY - P.y) < 7) return;
+      P.drag = true; P.g = P.t.cloneNode(true); P.g.classList.add('tl-ghost'); P.g.classList.remove('sel');
+      const r = P.t.getBoundingClientRect(); P.g.style.width = r.width + 'px';
+      document.body.append(P.g); P.t.classList.add('drag');
+    }
+    e.preventDefault();
+    P.g.style.left = e.clientX + 'px'; P.g.style.top = e.clientY + 'px';
+    hot(zoneOf(document.elementFromPoint(e.clientX, e.clientY)));
+  });
+  const end = (e, ok) => {
+    if (!P || e.pointerId !== P.id) return;
+    const p = P; P = null;
+    if (p.drag) {
+      p.g.remove(); p.t.classList.remove('drag'); hot(null);
+      const z = ok && zoneOf(document.elementFromPoint(e.clientX, e.clientY));
+      if (z) { place(p.t.dataset.k, z, beforeAt(z, e.clientX, e.clientY, p.t)); setSel(null); }
+      return;
+    }
+    if (ok) setSel(sel === p.t.dataset.k ? null : p.t.dataset.k);
+  };
+  $tl.addEventListener('pointerup', e => end(e, true));
+  $tl.addEventListener('pointercancel', e => end(e, false));
+  // chạm hàng (chỗ trống, ô +) khi đang chọn một người: đặt vào cuối hàng
+  $tl.addEventListener('click', e => {
+    if (!sel || e.target.closest('.tl-p')) return;
+    const z = zoneOf(e.target); if (!z) return;
+    place(sel, z, null); setSel(null);
+  });
+  // đổi tên hàng
+  $app.querySelectorAll('[data-lb]').forEach(el => {
+    const i = +el.dataset.lb;
+    el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } };
+    el.addEventListener('pointerup', () => { if (document.activeElement !== el) el.focus(); }); // có máy nuốt cú chạm đầu sau khi kéo: tự gọi focus
+    el.oninput = () => {
+      let s = el.textContent.replace(/\s+/g, ' ');
+      if (s.length > TL_LEN) { s = s.slice(0, TL_LEN); el.textContent = s; }
+      el.className = 'tl-lb ' + tlCls(s.trim());
+      T.rows[i].ten = s.trim() || TL_DEF[i]; tlSave(T);
+    };
+    el.onfocus = () => { setSel(null); const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    el.onblur = () => { if (!el.textContent.trim()) el.textContent = TL_DEF[i]; T.rows[i].ten = el.textContent.trim(); el.className = 'tl-lb ' + tlCls(T.rows[i].ten); tlSave(T); };
+    el.onpaste = e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text') || '').replace(/\s+/g, ' ')); };
+  });
+  $app.querySelector('[data-ten]').oninput = e => { T.ten = e.target.value; tlSave(T); };
+  $app.querySelector('[data-ghi]').oninput = e => { T.ghi = e.target.value; tlSave(T); };
+  $app.querySelector('[data-back]').onclick = startScreen;
+  $app.querySelector('[data-tenhang]').onclick = () => { T.rows.forEach((r, i) => { r.ten = TL_DEF[i]; }); tlSave(T); tierList(); toast('Tên hàng về lại S A B C D'); };
+  $app.querySelector('[data-reset]').onclick = async () => {
+    if (!await confirmSheet('Xếp lại từ đầu?', 'Mọi nhân vật về lại ô Chưa xếp. Tên hàng, tên người xếp và dòng tự ghi giữ nguyên.', 'Xếp lại', 'Thôi')) return;
+    T.rows.forEach(r => { r.ks = []; }); tlSave(T); tierList();
+  };
+  $app.querySelector('[data-xuat]').onclick = async e => {
+    const b = e.currentTarget; b.disabled = true;
+    try { tlPreview(await tlDraw(T)); } catch (er) { console.error(er); toast('Không xuất được ảnh, thử lại nhé'); }
+    b.disabled = false;
+  };
+  cnt(); window.scrollTo(0, 0);
+}
+const tlImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+// chia chữ thành dòng vừa bề rộng w (từ quá dài thì cắt theo ký tự)
+function tlWrap(c, s, w) {
+  const out = []; let line = '';
+  for (const word of s.split(' ')) {
+    let wd = word;
+    while (c.measureText(wd).width > w && wd.length > 1) { // từ dài hơn cả dòng
+      let n = wd.length; while (n > 1 && c.measureText(wd.slice(0, n)).width > w) n--;
+      if (line) { out.push(line); line = ''; }
+      out.push(wd.slice(0, n)); wd = wd.slice(n);
+    }
+    const t = line ? line + ' ' + wd : wd;
+    if (c.measureText(t).width > w && line) { out.push(line); line = wd; } else line = t;
+  }
+  if (line) out.push(line);
+  return out;
+}
+async function tlDraw(T) {
+  const W = 1080, PAD = 40, LW = 170, GAP = 8, TW = 118, TH = Math.round(TW * 280 / 300), IN = 10;
+  const per = Math.floor((W - PAD * 2 - LW - GAP - IN * 2 + GAP) / (TW + GAP));
+  const F = { sc: '"Cormorant SC","Cormorant Garamond",Georgia,serif', ga: '"Cormorant Garamond",Georgia,serif', li: '"Literata",Georgia,serif' };
+  try { await Promise.race([Promise.all(['700 40px "Cormorant SC"', 'italic 500 30px "Cormorant Garamond"', '400 20px "Literata"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  const ks = T.rows.flatMap(r => r.ks);
+  const [logo, ...imgs] = await Promise.all(['anh/ui7/dau-tran.webp'].concat(ks.map(k => `anh/nv-${k}.webp`)).map(tlImg));
+  const IM = {}; ks.forEach((k, i) => { IM[k] = imgs[i]; });
+  const mc = document.createElement('canvas').getContext('2d');
+  const ten = T.ten.trim(), ghi = T.ghi.trim();
+  mc.font = `italic 500 34px ${F.ga}`;
+  const ghiL = ghi ? tlWrap(mc, '“' + ghi + '”', W - PAD * 2 - 40).slice(0, 3) : [];
+  const rowH = T.rows.map(r => Math.max(1, Math.ceil(r.ks.length / per)) * (TH + GAP) - GAP + IN * 2);
+  let H = 36 + 130 + 14 + 52 + (ten ? 40 : 0) + (ghiL.length ? 14 + ghiL.length * 42 : 0) + 30;
+  const top = H; H += rowH.reduce((a, b) => a + b + 6, 0) + 64;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  const bg = c.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.4, H * 0.8);
+  bg.addColorStop(0, '#141a2c'); bg.addColorStop(0.6, '#0a0e1a'); bg.addColorStop(1, '#05070d');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  let y = 36;
+  if (logo) { const lw = 130 * logo.width / logo.height; c.drawImage(logo, (W - lw) / 2, y, lw, 130); }
+  y += 130 + 14 + 40;
+  c.fillStyle = '#E7EDF7'; c.font = `700 44px ${F.sc}`; c.shadowColor = 'rgba(150,190,255,.5)'; c.shadowBlur = 14;
+  c.fillText('TIER LIST NHÂN VẬT', W / 2, y); c.shadowBlur = 0; y += 12;
+  if (ten) { y += 38; c.fillStyle = '#9CCBF2'; c.font = `500 30px ${F.li}`; c.fillText('của ' + ten, W / 2, y); }
+  if (ghiL.length) { y += 14; c.fillStyle = '#F6C9D0'; c.font = `italic 500 34px ${F.ga}`; ghiL.forEach(l => { y += 42; c.fillText(l, W / 2, y); }); }
+  y = top;
+  T.rows.forEach((r, i) => {
+    const h = rowH[i], x0 = PAD;
+    c.fillStyle = TL_MAU[i]; c.fillRect(x0, y, LW, h);
+    // tên hàng: thu chữ tới khi vừa ô
+    let fs = 64, lines;
+    for (; fs >= 18; fs -= 2) { c.font = `700 ${fs}px ${F.sc}`; lines = tlWrap(c, r.ten, LW - 20); if (lines.length * fs * 1.08 <= h - 12 && lines.length <= 4) break; }
+    c.fillStyle = '#0A0D16'; c.textBaseline = 'middle';
+    lines.forEach((l, j) => c.fillText(l, x0 + LW / 2, y + h / 2 + (j - (lines.length - 1) / 2) * fs * 1.08));
+    c.textBaseline = 'alphabetic';
+    const zx = x0 + LW + GAP, zw = W - PAD - zx;
+    c.fillStyle = '#0E1424'; c.fillRect(zx, y, zw, h);
+    r.ks.forEach((k, j) => {
+      const tx = zx + IN + (j % per) * (TW + GAP), ty = y + IN + Math.floor(j / per) * (TH + GAP);
+      c.fillStyle = '#0B1120'; c.fillRect(tx, ty, TW, TH);
+      if (IM[k]) c.drawImage(IM[k], tx, ty, TW, TH);
+      const g = c.createLinearGradient(0, ty + TH - 34, 0, ty + TH); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.88)');
+      c.fillStyle = g; c.fillRect(tx, ty + TH - 34, TW, 34);
+      c.fillStyle = '#fff'; c.font = `600 19px ${F.li}`; c.fillText(D.CHARS[k].ten, tx + TW / 2, ty + TH - 7, TW - 6);
+      c.strokeStyle = MAU[k]; c.lineWidth = 3; c.strokeRect(tx + 1.5, ty + 1.5, TW - 3, TH - 3);
+    });
+    y += h + 6;
+  });
+  c.fillStyle = '#6E7C98'; c.font = `italic 400 20px ${F.li}`;
+  c.fillText('ARTOS DEADLY CARD · Sòng cá cược · bản ' + GAME_VERSION, W / 2, H - 26);
+  return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'));
+}
+function tlPreview(blob) {
+  const url = URL.createObjectURL(blob), name = 'tier-list-deadly-card.png';
+  const file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+  const canShare = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const share = canShare && touch;
+  const close = sheet(`<div class="tl-prev"><h2>Ảnh tier list</h2><img src="${url}" alt="Tier list">
+    ${share ? '<button class="btn main" data-sh>Gửi hoặc lưu ảnh</button>' : ''}
+    <button class="btn ${share ? '' : 'main'}" data-dl>Tải ảnh về máy</button>
+    ${touch ? '<p class="muted">Hoặc nhấn giữ ảnh ở trên để lưu.</p>' : ''}</div>`, el => {
+    const dl = () => { const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); };
+    el.querySelector('[data-dl]').onclick = dl;
+    const sh = el.querySelector('[data-sh]');
+    if (sh) sh.onclick = async () => { try { await navigator.share({ files: [file], title: 'Tier list Deadly Card' }); } catch (e) { if (e && e.name !== 'AbortError') dl(); } };
+    el.querySelector('[data-x]').addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(url), 1000));
+  });
+  return close;
 }
 // ---------- chọn đội + xếp bộ bài (0.8) ----------
 function t8Head(title, right, step) {
