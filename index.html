@@ -1805,19 +1805,19 @@ const PHE = {
   unframed: { ten: 'Unframed', stat: 'def' },
   hunters: { ten: 'The Hunters', stat: 'atk', half: true }, // Clair 14/12: +5% / +10%
   osd: { ten: 'OSD', stat: 'spd', half: true },
-  awd: { ten: 'AWD', stat: 'hp' }, // Clair 13/12: AWD +HP
+  awd: { ten: 'AWD', stat: 'hp', half: true }, // Clair 13/12: AWD +HP; 0.47 (Clair 14/12): tính nửa +5% / +10%
 };
 const LINKS = [
   { id: 'anhem', ten: 'Anh em', members: ['sylvie', 'silas'], mo: 'Quái trong đội né thành công thì chém trả 70% ATK thay vì 50%.' },
   { id: 'kiemdao', ten: 'Bộ ba kiếm đạo', members: ['luke', 'leon', 'silas'], mo: 'Thẻ Kiếm cộng ATK gấp rưỡi.' },
   { id: 'chinhdien', ten: 'Bộ ba chính diện', members: ['luke', 'leon', 'clevia'], mo: 'Mỗi ván một lần, một quái thua lượt không mất tim.' },
-  { id: 'songsinh', ten: 'Song sinh', members: ['noah', 'noel'], mo: 'Một đứa chết trong trận thì trận kế đứa kia +25% ATK; đứa đó gục hẳn (hết tim) thì đứa kia +40% ATK tới hết ván.' },
+  { id: 'songsinh', ten: 'Song sinh', members: ['noah', 'noel'], mo: 'Một đứa chết trong trận thì trận kế đứa kia +10% ATK; đứa đó gục hẳn (hết tim) thì đứa kia +25% ATK tới hết ván.' },
   // 0.35 (Clair 13/12): Joel, Dante, Mary
   { id: 'bocon', ten: 'Bố con', members: ['joel', 'mary'], mo: 'Mary +10% ATK, DEF, SPD. Joel mất tim thì trận kế Mary +30% ATK.' },
   { id: 'baoho', ten: 'Bảo hộ', members: ['luke', 'mary'], mo: 'Luke +15% ATK, +10% DEF. Mary +10% DEF, SPD (Mary cầm Búp bê thì +20%).' },
 ];
 const CHARS = {
-  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', phe2: 'awd', hp: 2740, atk: 720, def: 360, spd: 300, cost: 11, // 0.31: có Viktor, Lysandra thì Clevia ghép AWD dễ, 62% → Cost 10 sig: null,
+  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', phe2: 'awd', hp: 2740, atk: 640, def: 360, spd: 300, cost: 11, // 0.47 (Clair 14/12): ATK 720 → 640, cặp Clevia + AWD 71% → 64%. 0.31: có Viktor, Lysandra thì Clevia ghép AWD dễ, 62% → Cost 10 sig: null,
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'den', stat: 'def' },
     san: ['Unlock', 'Luôn bật. Đầu trận gỡ 1 lá chức năng đối thủ đang mang, lá đó vô hiệu trận này.'],
     ban: ['Gỡ', '2 lần mỗi ván. Lúc lật bài, huỷ 1 lá chức năng của đối thủ.'] },
@@ -2122,7 +2122,7 @@ function mkSide(u, opp, scene) {
   if (scene.id === 'gatau') s.steady = true;
   if (scene.id === 'khachsan') { s.teleport = false; }
   if (u.traumaVs && u.traumaVs === opp.char) { s.pct.atk -= 0.1; s.trauma = true; }
-  if (u.twin) { const tp = u.twin === 2 ? 0.4 : 0.25; s.pct.atk += tp; s.twin = true; s.buffs.push('Song sinh ' + pctTxt(tp) + ' ATK'); } // 0.28 (Clair 13/12): đứa kia chết thì trận kế +25%; gục hẳn thì +40% tới hết ván
+  if (u.twin) { const tp = u.twin === 2 ? 0.25 : 0.1; s.pct.atk += tp; s.twin = true; s.buffs.push('Song sinh ' + pctTxt(tp) + ' ATK'); } // 0.47 (Clair 14/12): đứa kia chết thì trận kế +10% (0.28: +25%); gục hẳn +25% tới hết ván (0.28: +40%)
   return s;
 }
 function fitOf(s, st, stat) { let p = 0; for (const f of sceneFit(s.char, tagsAt(st), s)) if (f.stat === stat) p += f.pct; return p; }
@@ -2872,7 +2872,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.46';
+const GAME_VERSION = '0.47';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
