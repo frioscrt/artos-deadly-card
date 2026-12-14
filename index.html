@@ -1817,7 +1817,7 @@ const LINKS = [
   { id: 'baoho', ten: 'Bảo hộ', members: ['luke', 'mary'], mo: 'Luke +15% ATK, +10% DEF. Mary +10% DEF, SPD (Mary cầm Búp bê thì +20%).' },
 ];
 const CHARS = {
-  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', phe2: 'awd', hp: 2740, atk: 640, def: 360, spd: 300, cost: 11, // 0.47 (Clair 14/12): ATK 720 → 640, cặp Clevia + AWD 71% → 64%. 0.31: có Viktor, Lysandra thì Clevia ghép AWD dễ, 62% → Cost 10 sig: null,
+  clevia: { ten: 'Clevia', he: 'Inner', phe: 'unframed', phe2: 'awd', hp: 2740, atk: 640, def: 360, spd: 300, cost: 10, // 0.48 (Clair 14/12): Cost 11 → 10 cho đỡ hụt sau nerf. 0.47: ATK 720 → 640, cặp Clevia + AWD 71% → 64%. 0.31: có Viktor, Lysandra thì Clevia ghép AWD dễ, 62% → Cost 10 sig: null,
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'den', stat: 'def' },
     san: ['Unlock', 'Luôn bật. Đầu trận gỡ 1 lá chức năng đối thủ đang mang, lá đó vô hiệu trận này.'],
     ban: ['Gỡ', '2 lần mỗi ván. Lúc lật bài, huỷ 1 lá chức năng của đối thủ.'] },
@@ -2872,7 +2872,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.47';
+const GAME_VERSION = '0.48';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
