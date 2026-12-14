@@ -1652,6 +1652,28 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .t8-pf.on{border-color:#9CCBF2;color:#fff;box-shadow:0 0 10px rgba(156,203,242,.45)}.t8-pf.on small{color:#9CCBF2}
 .t8-phe-t{margin:4px auto 8px;max-width:560px;text-align:center;font-size:12.5px;line-height:1.35;color:#C9D2DF}
 .t8-phe-t.muted{color:#7D889C}
+/* 0.46 (Clair 14/12): Đấu xếp hạng (ban pick) */
+.net-mode{display:flex;gap:8px;width:min(92%,350px);margin:12px auto 4px}
+.net-mode button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 6px;border:1px solid #3A4C6E;background:rgba(8,12,22,.85);color:#AEB8CB;font:inherit;border-radius:3px;cursor:pointer}
+.net-mode button b{font-family:"Cormorant SC","Cormorant Garamond",Georgia,serif;font-size:14px;letter-spacing:.12em;color:#DDE4EF}
+.net-mode button small{font-size:11px;line-height:1.3;color:#7E8AA4}
+.net-mode button.on{border-color:#9CCBF2;box-shadow:0 0 10px rgba(156,203,242,.4)}.net-mode button.on b{color:#fff}.net-mode button.on small{color:#B9D6F2}
+.net-tm{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:#B8C2D2;margin:4px auto 0}
+.net-tm input{width:18px;height:18px;accent-color:#9CCBF2}
+.dr-turn{position:sticky;top:min(15vw,60px);z-index:4;background:rgba(5,7,13,.92);padding:5px 6px;border-radius:3px;text-align:center;margin:2px 8px 8px;font-size:14px;color:#D8DEE8;line-height:1.4}
+.dr-turn b{color:#fff}.dr-turn.me{color:#FFD9DE}.dr-turn.me b{color:#FF8FA0}
+.dr-clock{display:inline-block;min-width:34px;margin-left:6px;padding:1px 7px;border:1px solid #4A5878;border-radius:2px;font:700 14px "Cormorant SC",Georgia,serif;color:#fff}
+.dr-clock.low{border-color:#E0465A;color:#FF8FA0;box-shadow:0 0 8px rgba(224,70,90,.5)}
+.dr-sides{display:flex;flex-direction:column;gap:6px;width:min(100%,420px);margin:0 auto 10px}
+.dr-side{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #2A3550;background:rgba(6,9,16,.75);border-radius:3px}
+.dr-side.act{border-color:#C0283F;box-shadow:0 0 10px rgba(224,70,90,.35)}
+.dr-side>span{flex:0 0 74px;font-size:11.5px;color:#AEB8CB;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dr-side>span b{display:block;font-size:12.5px;color:#fff}
+.dr-side .t8-slots{gap:6px;flex:1;justify-content:flex-start}
+.dr-ban{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#FF8FA0;letter-spacing:.08em}
+.dr-ban img,.dr-ban i{width:34px;height:34px;object-fit:cover;filter:grayscale(1) brightness(.6);border:1px solid #7A1F2E;font-style:normal;display:grid;place-items:center;color:#55627E}
+.t8-tag.x{background:linear-gradient(90deg,#2A2A2A,#6B6B6B,#2A2A2A)} .t8-tag.o{background:linear-gradient(90deg,#3A2A08,#B07A1A,#3A2A08)}
+.pick-grid .it.dr-sel .ac{filter:drop-shadow(0 0 8px #FFD36B)}
+.pick-grid .it.gone{opacity:.28;filter:grayscale(.8)}
 .t8-pt{display:block;margin-top:2px;font-size:10.5px;letter-spacing:.06em;color:#9CCBF2;opacity:.85}
 /* 0.36 (Clair 13/12: điện thoại nhìn không thấy chỉ số): màn trận trên điện thoại. Card tự phóng lấp chỗ trống (growBt);
    số ATK/SPD/DEF dùng chữ số cao (lining) cho dễ đọc, nhãn ATK/SPD nhỏ lại để số to mà không tràn khung; tag trạng thái và ô trang bị to hơn */
@@ -1718,6 +1740,20 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .tl-act{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 4px}
 .tl-act .t8-row{justify-content:center}
 .tl-prev img{display:block;width:100%;border:1px solid #26324A;margin:6px 0 8px}
+/* 0.46 (Clair 14/12): chấm đa dụng, độ khó, nhãn lóng cho từng tướng; kho tên hàng lóng */
+.tl-row{position:relative}
+.tl-pk{position:absolute;left:54px;bottom:3px;width:20px;height:20px;border-radius:50%;border:0;padding:0;background:rgba(10,13,22,.55);color:#fff;font-size:11px;line-height:20px;cursor:pointer;z-index:2}
+.tl-p .tl-nh{position:absolute;left:0;right:0;top:0;font-size:8px;line-height:1.15;text-align:center;color:#FFE3E8;background:linear-gradient(rgba(60,10,20,.9),rgba(60,10,20,.55));padding:1px 2px 2px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.tl-p .tl-pp{position:absolute;right:2px;top:12px;display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.tl-pp i{display:block;height:3px;border-radius:2px}.tl-pp .d{background:#9CCBF2}.tl-pp .h{background:#E0465A}
+.tl-selbar{position:sticky;bottom:8px;z-index:6;display:none;align-items:center;gap:8px;margin-top:10px;padding:8px 8px 8px 12px;border:1px solid #3A4C6E;border-radius:10px;background:rgba(10,14,26,.96);box-shadow:0 6px 18px rgba(0,0,0,.6);font-size:13px;color:#AEB9CB}
+.tl-has-sel .tl-selbar{display:flex}.tl-selbar b{color:#fff}.tl-selbar span{flex:1;line-height:1.3}.tl-selbar .btn.sm{margin:0;white-space:nowrap}
+.tl-cham h3{font-family:"Cormorant SC",Georgia,serif;font-size:15px;letter-spacing:.12em;color:#AEB9CB;margin:14px 0 6px}
+.tl-cham h3 small{font-family:"Literata",Georgia,serif;letter-spacing:0;font-size:11.5px;color:#6E7C98;font-weight:400}
+.tl-seg{display:flex;gap:6px}.tl-seg button{flex:1;padding:9px 4px;border-radius:8px;border:1px solid #3A4C6E;background:#0E1424;color:#D5DCE8;font:14px "Literata",Georgia,serif;cursor:pointer}
+.tl-seg button.on{background:var(--sc,#9CCBF2);border-color:var(--sc,#9CCBF2);color:#0A0D16;font-weight:600}
+.tl-chips{display:flex;flex-wrap:wrap;gap:6px}.tl-chips button{padding:7px 10px;border-radius:999px;border:1px solid #4A3848;background:#160E18;color:#F6C9D0;font:13px "Literata",Georgia,serif;cursor:pointer;text-align:left}
+.tl-chips button.on{background:#E38BA0;border-color:#E38BA0;color:#0A0D16;font-weight:600}
 .tl-prev .muted{font-size:12.5px;margin:0 0 6px}
 #app:has(.tl){--tw:clamp(50px,calc((min(100vw,520px) - 20px - 74px - 26px) / 5),68px)}
 @media (min-width:900px){#app:has(.tl){max-width:760px;--tw:84px}.tl-lb{width:110px}}
@@ -2836,7 +2872,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.45';
+const GAME_VERSION = '0.46';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4038,6 +4074,11 @@ const TL_KEY = 'artos-deadly-card-tier';
 const TL_DEF = ['S', 'A', 'B', 'C', 'D'];
 const TL_MAU = ['#E0465A', '#E38BA0', '#B9A6E0', '#8EB8E8', '#8C97AB'];
 const TL_LEN = 24;
+// 0.46 (Clair 14/12): kho tên hàng lóng, nhãn vui gắn lên tướng, đa dụng và độ khó (3 mức)
+const TL_LONG = ['Ông cố nội', 'Tày', 'Tạm ổn', 'Cần bảo kê', 'Đáy xã hội']; // bộ tên lóng cho 5 hàng
+const TL_TENHANG = ['Ông cố nội', 'OP', 'Lỗi game', 'Tày', 'Gánh team', 'Hổ báo', 'Tạm ổn', 'Tạm chấp nhận', 'Hên xui', 'Cần bảo kê', 'Out meta', 'Tạ', 'Báo team', 'Đáy xã hội'];
+const TL_NHAN = ['OP', 'Chưa Tày đâu', 'Không được bảo kê thì phế vl', 'Out meta', 'Hệ cầu nguyện', 'Ăn hành', 'Out trình', 'Tay to mới chơi', 'Gà cũng chơi được', 'Tấu hài', 'Một mình cân team', 'Phải có đồng đội'];
+const TL_DD = ['Một màu', 'Tạm', 'Đa năng'], TL_KH = ['Dễ', 'Vừa', 'Khó'], TL_NHLEN = 32;
 function tlLoad() {
   let t = null; try { t = JSON.parse(localStorage.getItem(TL_KEY) || 'null'); } catch (e) {}
   const all = D.roster(), seen = new Set();
@@ -4048,7 +4089,14 @@ function tlLoad() {
   });
   let ten = t && typeof t.ten === 'string' ? t.ten : null;
   if (ten == null) { try { ten = localStorage.getItem(NAME_KEY) || ''; } catch (e) { ten = ''; } }
-  return { rows, ten: ten.slice(0, 20), ghi: t && typeof t.ghi === 'string' ? t.ghi.slice(0, 80) : '' };
+  const r = {}; // chấm từng tướng: dd đa dụng, kh độ khó (1–3, 0 = chưa chấm), nh nhãn
+  if (t && t.r && typeof t.r === 'object') for (const k of all) {
+    const v = t.r[k]; if (!v) continue;
+    const lv = x => (x === 1 || x === 2 || x === 3) ? x : 0;
+    const o = { dd: lv(v.dd), kh: lv(v.kh), nh: typeof v.nh === 'string' ? v.nh.replace(/\s+/g, ' ').trim().slice(0, TL_NHLEN) : '' };
+    if (o.dd || o.kh || o.nh) r[k] = o;
+  }
+  return { rows, r, ten: ten.slice(0, 20), ghi: t && typeof t.ghi === 'string' ? t.ghi.slice(0, 80) : '' };
 }
 function tlSave(T) { try { localStorage.setItem(TL_KEY, JSON.stringify(T)); } catch (e) {} }
 function tlPool(T) { const used = new Set(T.rows.flatMap(r => r.ks)); return D.roster().filter(k => !used.has(k)); }
@@ -4057,18 +4105,22 @@ function tierList() {
   nhac('sanh');
   const T = tlLoad();
   let sel = null;
-  const tile = k => `<div class="tl-p" data-k="${k}" style="--c:${MAU[k]}"><img src="anh/nv-${k}.webp" alt="" draggable="false"><span>${esc(D.CHARS[k].ten)}</span></div>`;
+  const badge = k => { const v = T.r[k]; if (!v) return ''; const pip = (n, c) => n ? `<i class="${c}" style="width:${n * 5}px"></i>` : '';
+    return (v.nh ? `<em class="tl-nh">${esc(v.nh)}</em>` : '') + (v.dd || v.kh ? `<b class="tl-pp">${pip(v.dd, 'd')}${pip(v.kh, 'h')}</b>` : ''); };
+  const tile = k => `<div class="tl-p" data-k="${k}" style="--c:${MAU[k]}"><img src="anh/nv-${k}.webp" alt="" draggable="false">${badge(k)}<span>${esc(D.CHARS[k].ten)}</span></div>`;
   const zoneHtml = (ks, z) => `<div class="tl-z" data-z="${z}">${ks.map(tile).join('')}<div class="tl-slot">+</div></div>`;
   $app.innerHTML = `<div class="tl"><div class="bar"><button class="btn sm" data-back>‹ Sảnh</button><span class="t">TIER LIST</span><span></span></div>
-    <p class="tl-tip"><b>Kéo</b> chân dung lên hàng, hoặc <b>chạm</b> một người rồi chạm hàng muốn đặt. Chạm chữ <b>S A B C D</b> để gõ tên hàng khác.</p>
-    <div class="tl-rows">${T.rows.map((r, i) => `<div class="tl-row" style="--rc:${TL_MAU[i]}"><div class="tl-lb ${tlCls(r.ten)}" data-lb="${i}" contenteditable="true" spellcheck="false" autocapitalize="off">${esc(r.ten)}</div>${zoneHtml(r.ks, i)}</div>`).join('')}</div>
+    <p class="tl-tip"><b>Kéo</b> chân dung lên hàng, hoặc <b>chạm</b> một người rồi chạm hàng muốn đặt. Chạm chữ <b>S A B C D</b> để gõ tên hàng, nút <b>▾</b> để chọn tên lóng. Chạm một người rồi bấm <b>Chấm</b> để ghi đa dụng, độ khó và gắn nhãn.</p>
+    <div class="tl-rows">${T.rows.map((r, i) => `<div class="tl-row" style="--rc:${TL_MAU[i]}"><div class="tl-lb ${tlCls(r.ten)}" data-lb="${i}" contenteditable="true" spellcheck="false" autocapitalize="off">${esc(r.ten)}</div><button class="tl-pk" data-pk="${i}" aria-label="Chọn tên lóng">▾</button>${zoneHtml(r.ks, i)}</div>`).join('')}</div>
     <div class="tl-pool"><h3>CHƯA XẾP <small data-cnt></small></h3>${zoneHtml(tlPool(T), 'pool')}</div>
+    <div class="tl-selbar"><span data-selt></span><button class="btn sm main" data-cham>Chấm</button></div>
     <div class="tl-form">
       <label class="net-lb">Tên người xếp<input class="net-in" data-ten maxlength="20" placeholder="Hiện trên ảnh" value="${esc(T.ten)}"></label>
       <label class="net-lb">Dòng tự ghi<input class="net-in" data-ghi maxlength="80" placeholder="ví dụ: tier list của Cle, đừng cãi" value="${esc(T.ghi)}"></label>
     </div>
     <div class="tl-act"><button class="t8-main" data-xuat>XUẤT ẢNH<small>gửi bạn bè, lưu vào máy</small></button>
-      <div class="t8-row"><button class="t8-hex" data-tenhang>TÊN S A B C D</button><button class="t8-hex" data-reset>XẾP LẠI</button></div></div></div>`;
+      <div class="t8-row"><button class="t8-hex" data-tenlong>TÊN LÓNG</button><button class="t8-hex" data-tenhang>TÊN S A B C D</button></div>
+      <div class="t8-row"><button class="t8-hex" data-reset>XẾP LẠI</button></div></div></div>`;
   const $tl = $app.querySelector('.tl');
   const cnt = () => { const n = tlPool(T).length; $app.querySelector('[data-cnt]').textContent = n ? `· còn ${n} người` : '· đã xếp hết'; };
   const zoneOf = el => el && el.closest('.tl-z');
@@ -4081,7 +4133,10 @@ function tierList() {
     sel = k;
     $app.querySelectorAll('.tl-p').forEach(e => e.classList.toggle('sel', e.dataset.k === sel));
     $tl.classList.toggle('tl-has-sel', !!sel);
+    if (sel) $app.querySelector('[data-selt]').innerHTML = `Đang chọn <b>${esc(D.CHARS[sel].ten)}</b>. Chạm hàng để đặt.`;
   };
+  const repaint = k => { const el = $app.querySelector(`.tl-p[data-k="${k}"]`); if (!el) return; el.querySelectorAll('.tl-nh,.tl-pp').forEach(x => x.remove()); el.querySelector('img').insertAdjacentHTML('afterend', badge(k)); };
+  const cham = k => tlCham(T, k, () => { tlSave(T); repaint(k); });
   const place = (k, z, before) => { // đặt k vào vùng z, trước phần tử before (null = cuối)
     const el = $app.querySelector(`.tl-p[data-k="${k}"]`);
     z.insertBefore(el, before && before !== el ? before : z.querySelector('.tl-slot'));
@@ -4152,9 +4207,13 @@ function tierList() {
   $app.querySelector('[data-ten]').oninput = e => { T.ten = e.target.value; tlSave(T); };
   $app.querySelector('[data-ghi]').oninput = e => { T.ghi = e.target.value; tlSave(T); };
   $app.querySelector('[data-back]').onclick = startScreen;
+  $app.querySelector('[data-cham]').onclick = () => { if (sel) cham(sel); };
+  $app.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const i = +b.dataset.pk; setSel(null);
+    tlPickSheet('Tên lóng cho hàng ' + (i + 1), 'Chọn một tên, hoặc đóng lại rồi chạm vào ô tên để tự gõ.', TL_TENHANG, T.rows[i].ten, s => { T.rows[i].ten = s; tlSave(T); const el = $app.querySelector(`[data-lb="${i}"]`); el.textContent = s; el.className = 'tl-lb ' + tlCls(s); }); });
+  $app.querySelector('[data-tenlong]').onclick = () => { T.rows.forEach((r, i) => { r.ten = TL_LONG[i]; }); tlSave(T); tierList(); toast('Tên hàng: ' + TL_LONG.join(', ')); };
   $app.querySelector('[data-tenhang]').onclick = () => { T.rows.forEach((r, i) => { r.ten = TL_DEF[i]; }); tlSave(T); tierList(); toast('Tên hàng về lại S A B C D'); };
   $app.querySelector('[data-reset]').onclick = async () => {
-    if (!await confirmSheet('Xếp lại từ đầu?', 'Mọi nhân vật về lại ô Chưa xếp. Tên hàng, tên người xếp và dòng tự ghi giữ nguyên.', 'Xếp lại', 'Thôi')) return;
+    if (!await confirmSheet('Xếp lại từ đầu?', 'Mọi nhân vật về lại ô Chưa xếp. Tên hàng, điểm chấm, nhãn, tên người xếp và dòng tự ghi giữ nguyên.', 'Xếp lại', 'Thôi')) return;
     T.rows.forEach(r => { r.ks = []; }); tlSave(T); tierList();
   };
   $app.querySelector('[data-xuat]').onclick = async e => {
@@ -4163,6 +4222,34 @@ function tierList() {
     b.disabled = false;
   };
   cnt(); window.scrollTo(0, 0);
+}
+// tấm chấm một tướng: đa dụng, độ khó (chạm lại mức đang chọn là bỏ), nhãn lóng (chọn sẵn hoặc tự gõ)
+function tlCham(T, k, done) {
+  const v = Object.assign({ dd: 0, kh: 0, nh: '' }, T.r[k]);
+  const seg = (key, names, col) => `<div class="tl-seg" style="--sc:${col}">${names.map((n, i) => `<button data-${key}="${i + 1}" class="${v[key] === i + 1 ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  sheet(`<div class="tl-cham"><h2>${esc(D.CHARS[k].ten)}<small>chấm theo ý bạn, in lên ảnh xuất</small></h2>
+    <h3>ĐỘ ĐA DỤNG</h3>${seg('dd', TL_DD, '#9CCBF2')}
+    <h3>ĐỘ KHÓ CHƠI</h3>${seg('kh', TL_KH, '#E0465A')}
+    <h3>NHÃN <small>chọn một câu, hoặc tự gõ</small></h3>
+    <div class="tl-chips">${TL_NHAN.map(n => `<button data-nh="${esc(n)}" class="${v.nh === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
+    <input class="net-in" data-nhin maxlength="${TL_NHLEN}" placeholder="Nhãn tự gõ" value="${esc(v.nh)}">
+    <button class="btn" data-xoa style="margin-top:12px">Xoá hết điểm và nhãn</button></div>`, (el, close) => {
+    const save = () => { if (v.dd || v.kh || v.nh) T.r[k] = { dd: v.dd, kh: v.kh, nh: v.nh }; else delete T.r[k]; done(); };
+    const mark = () => {
+      el.querySelectorAll('[data-dd]').forEach(b => b.classList.toggle('on', +b.dataset.dd === v.dd));
+      el.querySelectorAll('[data-kh]').forEach(b => b.classList.toggle('on', +b.dataset.kh === v.kh));
+      el.querySelectorAll('[data-nh]').forEach(b => b.classList.toggle('on', b.dataset.nh === v.nh));
+    };
+    ['dd', 'kh'].forEach(key => el.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => { const n = +b.dataset[key]; v[key] = v[key] === n ? 0 : n; mark(); save(); }));
+    const inp = el.querySelector('[data-nhin]');
+    el.querySelectorAll('[data-nh]').forEach(b => b.onclick = () => { v.nh = v.nh === b.dataset.nh ? '' : b.dataset.nh; inp.value = v.nh; mark(); save(); });
+    inp.oninput = () => { v.nh = inp.value.replace(/\s+/g, ' ').trim().slice(0, TL_NHLEN); mark(); save(); };
+    el.querySelector('[data-xoa]').onclick = () => { v.dd = v.kh = 0; v.nh = ''; inp.value = ''; mark(); save(); close(); };
+  });
+}
+function tlPickSheet(title, text, list, cur, pick) {
+  sheet(`<h2>${esc(title)}</h2><p class="muted">${esc(text)}</p><div class="tl-chips">${list.map(n => `<button data-v="${esc(n)}" class="${cur === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>`,
+    (el, close) => el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { pick(b.dataset.v); close(); }));
 }
 const tlImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 // chia chữ thành dòng vừa bề rộng w (từ quá dài thì cắt theo ký tự)
@@ -4193,9 +4280,16 @@ async function tlDraw(T) {
   const ten = T.ten.trim(), ghi = T.ghi.trim();
   mc.font = `italic 500 34px ${F.ga}`;
   const ghiL = ghi ? tlWrap(mc, '“' + ghi + '”', W - PAD * 2 - 40).slice(0, 3) : [];
-  const rowH = T.rows.map(r => Math.max(1, Math.ceil(r.ks.length / per)) * (TH + GAP) - GAP + IN * 2);
+  // 0.46: phần chấm dưới chân dung (chấm đa dụng / độ khó, rồi nhãn tối đa 3 dòng); không ai được chấm thì không chừa chỗ
+  const RV = k => T.r[k] || {}, NHF = `italic 500 15px ${F.li}`;
+  const anyPip = ks.some(k => RV(k).dd || RV(k).kh), anyNh = ks.some(k => RV(k).nh);
+  mc.font = NHF;
+  const nhL = {}; ks.forEach(k => { if (RV(k).nh) { const l = tlWrap(mc, RV(k).nh, TW - 8); nhL[k] = l.length > 3 ? l.slice(0, 2).concat(l.slice(2).join(' ')) : l; } });
+  const nhMax = Math.max(0, ...Object.values(nhL).map(l => Math.min(3, l.length)));
+  const EX = (anyPip ? 24 : 0) + (anyNh ? nhMax * 17 + 6 : 0) + (anyPip || anyNh ? 4 : 0), CH = TH + EX;
+  const rowH = T.rows.map(r => Math.max(1, Math.ceil(r.ks.length / per)) * (CH + GAP) - GAP + IN * 2);
   let H = 36 + 130 + 14 + 52 + (ten ? 40 : 0) + (ghiL.length ? 14 + ghiL.length * 42 : 0) + 30;
-  const top = H; H += rowH.reduce((a, b) => a + b + 6, 0) + 64;
+  const top = H; H += rowH.reduce((a, b) => a + b + 6, 0) + 64 + (anyPip ? 34 : 0);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   const bg = c.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.4, H * 0.8);
@@ -4222,16 +4316,34 @@ async function tlDraw(T) {
     const zx = x0 + LW + GAP, zw = W - PAD - zx;
     c.fillStyle = '#0E1424'; c.fillRect(zx, y, zw, h);
     r.ks.forEach((k, j) => {
-      const tx = zx + IN + (j % per) * (TW + GAP), ty = y + IN + Math.floor(j / per) * (TH + GAP);
+      const tx = zx + IN + (j % per) * (TW + GAP), ty = y + IN + Math.floor(j / per) * (CH + GAP);
       c.fillStyle = '#0B1120'; c.fillRect(tx, ty, TW, TH);
       if (IM[k]) c.drawImage(IM[k], tx, ty, TW, TH);
       const g = c.createLinearGradient(0, ty + TH - 34, 0, ty + TH); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.88)');
       c.fillStyle = g; c.fillRect(tx, ty + TH - 34, TW, 34);
       c.fillStyle = '#fff'; c.font = `600 19px ${F.li}`; c.fillText(D.CHARS[k].ten, tx + TW / 2, ty + TH - 7, TW - 6);
-      c.strokeStyle = MAU[k]; c.lineWidth = 3; c.strokeRect(tx + 1.5, ty + 1.5, TW - 3, TH - 3);
+      if (EX) {
+        const v = RV(k); let yy = ty + TH;
+        c.fillStyle = '#0B1120'; c.fillRect(tx, yy, TW, EX);
+        if (anyPip) {
+          const pips = (x, n, col, cap) => { c.fillStyle = '#8C97AB'; c.font = `600 11px ${F.li}`; c.textAlign = 'left'; c.fillText(cap, x, yy + 17); const px = x + c.measureText(cap).width + 7;
+            for (let p = 0; p < 3; p++) { c.beginPath(); c.arc(px + p * 9, yy + 13, 3.5, 0, Math.PI * 2); c.fillStyle = p < n ? col : '#26324A'; c.fill(); } };
+          if (v.dd || v.kh) { pips(tx + 5, v.dd || 0, '#9CCBF2', 'ĐD'); pips(tx + TW / 2 - 2, v.kh || 0, '#E0465A', 'KHÓ'); }
+          c.textAlign = 'center'; yy += 24;
+        }
+        if (nhL[k]) { c.fillStyle = '#F6C9D0'; c.font = NHF; nhL[k].slice(0, 3).forEach((l, n) => c.fillText(l, tx + TW / 2, yy + 15 + n * 17, TW - 6)); }
+      }
+      c.strokeStyle = MAU[k]; c.lineWidth = 3; c.strokeRect(tx + 1.5, ty + 1.5, TW - 3, CH - 3);
     });
     y += h + 6;
   });
+  if (anyPip) { // chú thích chấm
+    const ly = H - 70; c.font = `500 19px ${F.li}`;
+    const t1 = 'ĐD: độ đa dụng', t2 = 'KHÓ: độ khó chơi', w1 = c.measureText(t1).width, w2 = c.measureText(t2).width, tw = 18 + w1 + 40 + 18 + w2;
+    let lx = (W - tw) / 2; c.textAlign = 'left';
+    [[t1, '#9CCBF2', w1], [t2, '#E0465A', w2]].forEach(([t, col, w]) => { c.beginPath(); c.arc(lx + 6, ly - 6, 6, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.fillStyle = '#AEB9CB'; c.fillText(t, lx + 18, ly); lx += 18 + w + 40; });
+    c.textAlign = 'center';
+  }
   c.fillStyle = '#6E7C98'; c.font = `italic 400 20px ${F.li}`;
   c.fillText('ARTOS DEADLY CARD · Sòng cá cược · bản ' + GAME_VERSION, W / 2, H - 26);
   return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'));
@@ -4255,8 +4367,8 @@ function tlPreview(blob) {
   return close;
 }
 // ---------- chọn đội + xếp bộ bài (0.8) ----------
-function t8Head(title, right, step) {
-  const st = ['STRIKER', 'SUPPORT', 'BỘ BÀI'];
+function t8Head(title, right, step, tabs) {
+  const st = tabs || ['STRIKER', 'SUPPORT', 'BỘ BÀI'];
   return `<div class="t8-hd"><img src="anh/ui7/dau-tran.webp" alt=""></div>
   <div class="t8-bar"><span>${title}</span><b>${right}</b></div>
   <div class="t8-steps">${st.map((s, i) => `<span class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}"><i>${i + 1}</i>${s}</span>`).join('')}</div>`;
@@ -4391,7 +4503,7 @@ function copyText(t) {
   return Promise.resolve(fb());
 }
 // tấm "Bộ đã lưu / mã bộ". cur = { fighters, table, deck } khi đang ở màn xếp bộ (có thể lưu, lấy mã); open(r) mở bộ đã chọn
-function deckVault(cur, open) {
+function deckVault(cur, open, keepTeam) { // keepTeam (Đấu xếp hạng): đội do lượt chọn quyết, mã chỉ lấy phần bộ bài
   const full = cur && cur.deck.length === D.DECK_SIZE;
   const ma = cur ? deckCode(cur.fighters, cur.table, cur.deck) : '';
   const teamTxt = (f, t) => `${f.map(k => esc(D.CHARS[k] ? D.CHARS[k].ten : k)).join(' + ')} · Support ${esc(D.CHARS[t] ? D.CHARS[t].ten : t)}`;
@@ -4399,7 +4511,7 @@ function deckVault(cur, open) {
     return `<div class="dv-it"><div class="dv-tx"><b>${esc(x.ten)}</b><small>${r.err ? esc(r.err) : teamTxt(r.fighters, r.table)}</small><code>${esc(x.ma)}</code></div>
       <div class="dv-bt"><button class="btn sm" data-ld="${i}" ${r.err ? 'disabled' : ''}>Mở</button><button class="btn sm" data-cp="${i}">Chép mã</button><button class="btn sm dv-del" data-dl="${i}">Xoá</button></div></div>`; }).join('')
     : '<p class="dv-none">Chưa lưu bộ nào. Xếp xong một bộ ${D.DECK_SIZE} lá rồi bấm <b>Lưu bộ này</b>.</p>'; };
-  sheet(`<h2>Bộ bài của bạn</h2>
+  sheet(`<h2>Bộ bài của bạn</h2>${keepTeam ? `<p class="dv-hint">Đấu xếp hạng: đội đã chốt theo lượt chọn. Mở mã hay bộ đã lưu chỉ lấy phần ${D.DECK_SIZE} lá; lá vũ khí đội này không cầm được sẽ bị bỏ.</p>` : ''}
     ${cur ? `<div class="dv-cur"><small>MÃ BỘ ĐANG XẾP</small>${full ? `<code class="dv-ma">${esc(ma)}</code><p class="dv-hint">Mã gồm cả đội và ${D.DECK_SIZE} lá. Gửi cho bạn bè, hoặc dán lại ở máy khác là ra đúng bộ này.</p>
       <div class="dv-row"><button class="btn sm" data-cpcur>Chép mã</button></div>
       <div class="dv-row"><input class="net-in" data-ten maxlength="24" placeholder="Đặt tên bộ (vd: Kiếm đạo nhanh)"><button class="btn sm main" data-sv>Lưu bộ này</button></div>`
@@ -4407,7 +4519,7 @@ function deckVault(cur, open) {
     <div class="dv-cur"><small>DÁN MÃ</small><div class="dv-row"><input class="net-in" data-in placeholder="DD…" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn sm main" data-open>Mở bộ</button></div></div>
     <div class="dv-cur"><small>BỘ ĐÃ LƯU TRÊN MÁY NÀY</small><div data-list>${listHtml()}</div>
       <p class="dv-hint">Bộ lưu nằm trong trình duyệt này. Đổi máy, dùng tab ẩn danh hay xoá dữ liệu trình duyệt là mất, nên chép mã ra chỗ khác cho chắc.</p></div>`, (el, close) => {
-    const go = r => { if (r.err) return toast(r.err, 2400); const bad = codeTeamProblem(r); if (bad) return toast(bad, 2600); close(); open(r); };
+    const go = r => { if (r.err) return toast(r.err, 2400); if (keepTeam) { close(); open(r); return; } const bad = codeTeamProblem(r); if (bad) return toast(bad, 2600); close(); open(r); };
     const bindList = () => {
       el.querySelector('[data-list]').innerHTML = listHtml();
       el.querySelectorAll('[data-ld]').forEach(b => b.onclick = () => go(readCode(savedDecks()[+b.dataset.ld].ma)));
@@ -4437,15 +4549,16 @@ function deckBuild(fighters, table, fresh, preset) {
   if (fresh || !Array.isArray(deck)) deck = D.autoDeck(team3, table); // bộ khởi đầu: luôn dùng bộ tự xếp
   if (preset) deck = preset.slice(); // 0.39: mở từ mã / bộ đã lưu
   { const n = {}; deck = deck.filter(c => all.includes(c) && (c[0] !== 'w' || uw.includes(c.slice(2))) && (n[c] = (n[c] || 0) + 1) <= D.copyMax(c)); }
-  if (deck.length && deck.length < D.DECK_SIZE && deck.length >= 30) { const n0 = deck.length; deck = D.padDeck(team3, deck, table); toast(`Bộ cũ ${n0} lá: đã tự bù ${deck.length - n0} lá cho đủ ${D.DECK_SIZE}. Xem lại rồi vào ván nhé.`, 3200); } // 14/12: bộ 40 → 48 // 0.32: 3 Flare + 3 Blackout cũ thành tối đa 3 Switch
+  if (deck.length && deck.length < D.DECK_SIZE && (deck.length >= 30 || (preset && NET.on && NET.mode === 'rank'))) { const n0 = deck.length; deck = D.padDeck(team3, deck, table); toast(`Bộ cũ ${n0} lá: đã tự bù ${deck.length - n0} lá cho đủ ${D.DECK_SIZE}. Xem lại rồi vào ván nhé.`, 3200); } // 14/12: bộ 40 → 48 // 0.32: 3 Flare + 3 Blackout cũ thành tối đa 3 Switch
   let tab = 'all';
+  const locked = NET.on && NET.mode === 'rank'; // Đấu xếp hạng: không đổi đội sau lượt chọn
   const cnt = c => deck.filter(x => x === c).length;
   const render = () => {
     const nW = deck.filter(c => c[0] === 'w').length, nF = deck.length - nW, full = deck.length === D.DECK_SIZE;
     const list = all.filter(c => tab === 'all' || (tab === 'w') === (c[0] === 'w'))
       .sort((a, b) => (a[0] === 'w' && !uw.includes(a.slice(2))) - (b[0] === 'w' && !uw.includes(b.slice(2))));
     const y = window.scrollY;
-    $app.innerHTML = `<div class="t8 t8-deck">${t8Head('XẾP BỘ BÀI', `<span class="${full ? '' : 'red'}">${deck.length}</span> / ${D.DECK_SIZE}`, 3)}
+    $app.innerHTML = `<div class="t8 t8-deck">${t8Head('XẾP BỘ BÀI', `<span class="${full ? '' : 'red'}">${deck.length}</span> / ${D.DECK_SIZE}`, 3, locked ? DRAFT_TABS : null)}
     <p class="t8-tip">Đúng <b>${D.DECK_SIZE} lá</b>, mỗi loại tối đa <b>${D.COPY_MAX} lá</b> (Tag Out tối đa 2). Chạm <b>+ −</b> để thêm bớt, chạm thẻ để đọc. <span>Vũ khí ${nW} · Chức năng ${nF}</span></p>
     <div class="t8-tabs">${[['all', 'TẤT CẢ'], ['w', 'VŨ KHÍ'], ['f', 'CHỨC NĂNG']].map(([k, t]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
     <div class="db-grid">${list.map(c => {
@@ -4459,7 +4572,7 @@ function deckBuild(fighters, table, fresh, preset) {
     }).join('')}</div>
     <div style="height:130px"></div>
     <div class="foot t8-foot"><div>
-      <div class="row"><button class="t8-hex sm" data-auto>TỰ XẾP</button><button class="t8-hex sm" data-clr>XOÁ HẾT</button><button class="t8-hex sm" data-vault>LƯU · MÃ</button><button class="t8-hex sm" data-back>ĐỔI ĐỘI</button></div>
+      <div class="row"><button class="t8-hex sm" data-auto>TỰ XẾP</button><button class="t8-hex sm" data-clr>XOÁ HẾT</button><button class="t8-hex sm" data-vault>LƯU · MÃ</button>${locked ? '' : '<button class="t8-hex sm" data-back>ĐỔI ĐỘI</button>'}</div>
       <div class="row"><button class="t8-main sm" data-go ${full ? '' : 'disabled'}>${full ? 'VÀO VÁN' : `CÒN THIẾU ${D.DECK_SIZE - deck.length} LÁ`}</button></div>
     </div></div></div>`;
     window.scrollTo(0, y);
@@ -4469,8 +4582,8 @@ function deckBuild(fighters, table, fresh, preset) {
     $app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const i = deck.indexOf(b.dataset.m); if (i >= 0) { deck.splice(i, 1); render(); } });
     $app.querySelector('[data-auto]').onclick = () => { deck = D.autoDeck(team3, table); render(); toast('Đã xếp bộ gợi ý'); };
     $app.querySelector('[data-clr]').onclick = () => { deck = []; render(); };
-    $app.querySelector('[data-vault]').onclick = () => deckVault({ fighters, table, deck }, r => deckBuild(r.fighters, r.table, false, r.deck));
-    $app.querySelector('[data-back]').onclick = pickTeam;
+    $app.querySelector('[data-vault]').onclick = () => deckVault({ fighters, table, deck }, r => locked ? deckBuild(fighters, table, false, r.deck) : deckBuild(r.fighters, r.table, false, r.deck), locked);
+    { const bk = $app.querySelector('[data-back]'); if (bk) bk.onclick = pickTeam; }
     $app.querySelector('[data-go]').onclick = () => {
       const bad = D.deckProblem(team3, deck); if (bad) return toast(bad);
       try { localStorage.setItem(DECK_KEY, JSON.stringify(deck)); } catch (e) {}
@@ -4499,8 +4612,9 @@ function beginGame(fighters, table, deck) {
 // ---------- đấu với bạn: phòng bằng mã, hai máy nối thẳng (Clair chọn 10/12) ----------
 // Hai máy chạy cùng một ván với chung hạt xúc xắc; chỉ gửi cho nhau quyết định của người chơi (úp bài, bật thẻ, chọn thế…).
 // Hết mỗi lượt, máy chủ phòng gửi cả ván cho máy khách đè lên để hai bên không bao giờ lệch lâu.
-const NET = { on: false, me: 0, g: 0, conn: null, peer: null, q: new Map(), wq: new Map(), oppName: 'Đối thủ', myName: '', oppReady: null, desync: 0, dead: false };
+const NET = { on: false, me: 0, g: 0, conn: null, peer: null, q: new Map(), wq: new Map(), oppName: 'Đối thủ', myName: '', oppReady: null, desync: 0, dead: false, mode: 'thuong', timer: true };
 const NAME_KEY = 'artos-deadly-card-ten';
+const MODE_KEY = 'artos-deadly-card-che-do';
 const ROOM_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_PRE = 'artos-dc-';
 function ck(l) { if (NET.on) (window.__ck = window.__ck || []).push((G ? G.turn : '-') + ':' + l + ':' + D.getSeed()); }
@@ -4798,15 +4912,18 @@ function joinRoom(code) {
 }
 async function netHello(role) {
   NET.on = true; NET.me = role === 'host' ? 0 : 1;
-  netSend('hello', { name: NET.myName, v: GAME_VERSION });
+  netSend('hello', NET.me === 0 ? { name: NET.myName, v: GAME_VERSION, mode: NET.mode, timer: NET.timer } : { name: NET.myName, v: GAME_VERSION });
   const h = await netWait('hello', false);
+  if (NET.me === 1) { NET.mode = h.mode === 'rank' ? 'rank' : 'thuong'; NET.timer = h.timer !== false; }
   NET.oppName = (h.name || 'Đối thủ').slice(0, 16);
   if (h.v !== GAME_VERSION) toast(`Hai máy khác bản (${GAME_VERSION} và ${h.v}). Tải lại trang cả hai máy cho cùng bản.`, 5000);
   try { sfx('clash'); } catch (e) {} toast('Đã nối với ' + NET.oppName);
   window.__netOk = true;
   chatInit();
-  pickTeam();
+  if (NET.mode === 'rank' && NET.me === 1) toast('Phòng Đấu xếp hạng: cấm rồi chọn tướng lần lượt, không trùng tướng.', 3400);
+  netTeamStart();
 }
+function netTeamStart() { if (NET.mode === 'rank') draftScreen(); else pickTeam(); }
 function onlineLobby(preCode) {
   nhac('sanh');
   let name = ''; try { name = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
@@ -4814,6 +4931,8 @@ function onlineLobby(preCode) {
   <div class="t8-bar"><span>ĐẤU VỚI BẠN</span><b>1 vs 1</b></div>
   <p class="t8-tip">Một người <b>tạo phòng</b> rồi gửi mã 4 chữ cho bạn bè. Người kia nhập mã để <b>vào phòng</b>. Hai máy nối qua mạng (wifi hay 4G đều được), mỗi người chỉ thấy bài của mình.</p>
   <label class="net-lb">Tên của bạn<input class="net-in" data-name maxlength="16" placeholder="Tên bạn bè sẽ thấy" value="${esc(name)}"></label>
+  <div class="net-mode">${[['thuong', 'ĐẤU THƯỜNG', 'Mỗi bên tự chọn đội, trùng tướng được'], ['rank', 'ĐẤU XẾP HẠNG', 'Cấm rồi chọn tướng lần lượt, không trùng']].map(([k, t, m]) => `<button data-mode="${k}"><b>${t}</b><small>${m}</small></button>`).join('')}</div>
+  <label class="net-tm" data-tmw><input type="checkbox" data-timer> Hẹn giờ 30 giây mỗi lượt chọn</label>
   <div class="net-box"><button class="t8-main" data-host>TẠO PHÒNG<small>nhận mã gửi cho bạn bè</small></button></div>
   <div class="net-or"><span>hoặc</span></div>
   <div class="net-box"><input class="net-in net-code" data-code maxlength="4" placeholder="MÃ" value="${esc(preCode || '')}" autocapitalize="characters" autocomplete="off"><button class="t8-hex" data-join>VÀO PHÒNG</button></div>
@@ -4822,15 +4941,21 @@ function onlineLobby(preCode) {
   const $msg = $app.querySelector('[data-msg]');
   const getName = () => { const n = $app.querySelector('[data-name]').value.trim().slice(0, 16) || 'Người chơi'; NET.myName = n; try { localStorage.setItem(NAME_KEY, n); } catch (e) {} return n; };
   const busy = on => $app.querySelectorAll('button,input').forEach(b => { if (!b.matches('[data-back]')) b.disabled = on; });
+  let mode = 'thuong', timer = true; try { mode = localStorage.getItem(MODE_KEY) === 'rank' ? 'rank' : 'thuong'; timer = localStorage.getItem(MODE_KEY + '-gio') !== '0'; } catch (e) {}
+  const tmIn = $app.querySelector('[data-timer]'); tmIn.checked = timer;
+  const showMode = () => { $app.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode)); $app.querySelector('[data-tmw]').style.display = mode === 'rank' ? '' : 'none'; };
+  $app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; showMode(); });
+  showMode();
   const codeIn = $app.querySelector('[data-code]');
   codeIn.oninput = () => { codeIn.value = codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
   $app.querySelector('[data-back]').onclick = () => { if (NET.peer) NET.peer.destroy(); if (NET.link) NET.link.close(); location.href = location.pathname; };
   $app.querySelector('[data-host]').onclick = async () => {
     getName(); busy(true); $msg.textContent = 'Đang mở phòng…';
+    NET.mode = mode; NET.timer = tmIn.checked; try { localStorage.setItem(MODE_KEY, mode); localStorage.setItem(MODE_KEY + '-gio', NET.timer ? '1' : '0'); } catch (e) {}
     try {
       await hostRoom(code => {
         const link = location.origin + location.pathname + '?phong=' + code;
-        $msg.innerHTML = `<span class="net-big">${code}</span>Gửi mã này cho bạn bè. Đang chờ người kia vào phòng…<br><span class="muted" style="font-size:12px">Để nguyên màn này, đừng khoá máy cho tới khi người kia vào.</span><br><button class="t8-hex sm" data-share>GỬI LINK</button>`;
+        $msg.innerHTML = `<span class="net-big">${code}</span>${mode === 'rank' ? `<b>Đấu xếp hạng</b>${NET.timer ? ' · 30 giây mỗi lượt' : ' · không hẹn giờ'}<br>` : ''}Gửi mã này cho bạn bè. Đang chờ người kia vào phòng…<br><span class="muted" style="font-size:12px">Để nguyên màn này, đừng khoá máy cho tới khi người kia vào.</span><br><button class="t8-hex sm" data-share>GỬI LINK</button>`;
         $msg.querySelector('[data-share]').onclick = async () => {
           const text = 'Vào đấu ARTOS DEADLY CARD với tớ, mã phòng ' + code + ': ' + link;
           try { if (navigator.share) await navigator.share({ title: 'ARTOS DEADLY CARD', text }); else { await navigator.clipboard.writeText(text); toast('Đã chép link vào bộ nhớ tạm'); } } catch (e) {}
@@ -4847,6 +4972,132 @@ function onlineLobby(preCode) {
   };
   $app.querySelector('[data-join]').onclick = join;
   if (preCode && name) join();
+}
+// ---------- 0.46 (Clair 14/12): Đấu xếp hạng = ban pick ----------
+// Chủ phòng (bên 0) cấm trước, khách cấm sau; rồi chọn 1-2-2-1. Tướng đã cấm hay đã có người lấy thì khoá với cả hai.
+// Bên đang tới lượt giữ đồng hồ và gửi quyết định (kể cả lúc hết giờ máy tự chọn), bên kia chỉ chờ.
+// Chọn xong mỗi bên tự xếp kín ai là Support (10 giây), vào bàn mới lật.
+const DRAFT_STEPS = [['ban', 0], ['ban', 1], ['pick', 0], ['pick', 1], ['pick', 1], ['pick', 0], ['pick', 0], ['pick', 1]];
+const DRAFT_TABS = ['CẤM · CHỌN', 'SUPPORT', 'BỘ BÀI'];
+const DRAFT_SEC = 30, DRAFT_SUP_SEC = 10;
+function draftScreen() {
+  const keys = D.roster(), B = D.BUDGET, me = NET.me;
+  window.scrollTo(0, 0);
+  const st = { bans: [null, null], picks: [[], []], step: 0 };
+  const taken = () => st.bans.concat(st.picks[0], st.picks[1]).filter(Boolean);
+  const free = () => keys.filter(k => !taken().includes(k));
+  const costOf = side => st.picks[side].reduce((a, k) => a + D.CHARS[k].cost, 0);
+  // tướng nào bên này lấy được mà vẫn đủ tiền ghép đủ 3 người với số tướng còn lại (rẻ nhất)
+  const fitsFor = side => {
+    const pool = free(), need = 3 - st.picks[side].length, c0 = costOf(side);
+    const ok = pool.filter(k => { const rest = pool.filter(x => x !== k).map(x => D.CHARS[x].cost).sort((p, q) => p - q).slice(0, need - 1).reduce((p, q) => p + q, 0); return c0 + D.CHARS[k].cost + rest <= B; });
+    if (ok.length) return ok;
+    const min = Math.min(...pool.map(k => D.CHARS[k].cost)); return pool.filter(k => D.CHARS[k].cost === min); // hết Cost: cho lấy tướng rẻ nhất dù lố sao
+  };
+  const randOf = a => a[Math.floor(Math.random() * a.length)];
+  let sel = null, clock = null, left = DRAFT_SEC;
+  const stopClock = () => { if (clock) clearInterval(clock); clock = null; };
+  const apply = (kind, side, k) => { if (kind === 'ban') st.bans[side] = k || null; else if (k) st.picks[side].push(k); };
+  const nameOf = side => side === me ? 'Bạn' : esc(NET.oppName);
+  const sideRow = side => {
+    const p = st.picks[side], ban = st.bans[side], cur = DRAFT_STEPS[st.step];
+    return `<div class="dr-side ${cur && cur[1] === side ? 'act' : ''}"><span><b>${nameOf(side)}</b>${costOf(side) / 2} / ${B / 2} ★</span>
+      <div class="t8-slots">${[0, 1, 2].map(i => t8Slot(p[i], '?', side === me ? 'r' : 'b')).join('')}</div>
+      <div class="dr-ban">${ban ? `<img src="anh/nv-${ban}.webp" alt="">` : '<i>–</i>'}CẤM</div></div>`;
+  };
+  const render = () => {
+    const cur = DRAFT_STEPS[st.step], mine = cur[1] === me, kind = cur[0];
+    const ok = mine && kind === 'pick' ? fitsFor(me) : null, pool = free();
+    const clk = NET.timer ? `<span class="dr-clock ${left <= 5 ? 'low' : ''}" data-clk>${left}</span>` : '';
+    const y = window.scrollY;
+    $app.innerHTML = `<div class="t8 t8-pick">${t8Head('ĐẤU XẾP HẠNG', `${st.step + 1} / ${DRAFT_STEPS.length}`, 1, DRAFT_TABS)}
+    <p class="dr-turn ${mine ? 'me' : ''}">${mine ? `Lượt của bạn: <b>${kind === 'ban' ? 'CẤM 1 tướng' : 'CHỌN 1 tướng'}</b>` : `Đang chờ <b>${esc(NET.oppName)}</b> ${kind === 'ban' ? 'cấm' : 'chọn'}…`}${clk}</p>
+    <div class="dr-sides">${sideRow(me)}${sideRow(1 - me)}</div>
+    <p class="t8-tip">${kind === 'ban' ? 'Tướng bị cấm thì cả hai bên không ai lấy được.' : `Chưa nói vai: chọn xong cả 3 người mới xếp ai làm Support. Cả đội không quá ${B / 2} sao.`} <span>Chạm để chọn, giữ lá để đọc.${NET.timer ? ' Hết giờ thì máy chọn giúp.' : ''}</span></p>
+    <div class="pick-grid">${keys.map(k => {
+      const c = D.CHARS[k], ban = st.bans.indexOf(k), who = st.picks[0].includes(k) ? 0 : st.picks[1].includes(k) ? 1 : -1;
+      const gone = ban >= 0 || who >= 0, off = !gone && mine && kind === 'pick' && !ok.includes(k);
+      const tag = ban >= 0 ? '<em class="t8-tag x">ĐÃ CẤM</em>' : who === me ? '<em class="t8-tag r">CỦA BẠN</em>' : who >= 0 ? '<em class="t8-tag o">ĐỐI THỦ</em>' : '';
+      return `<div class="it ${gone ? 'gone' : ''} ${off ? 'off' : ''} ${sel === k ? 'dr-sel' : ''}" data-k="${k}">${artCard(k, { face: 'san', cls: sel === k ? 'sel' : '' })}${tag}
+        <div class="ab"><b>${esc(c.san[0])}</b> ${esc(c.san[1])}<br><span class="muted">Support: ${esc(c.ban[0])}</span></div></div>`;
+    }).join('')}</div>
+    <div style="height:110px"></div>
+    <div class="foot t8-foot"><div><div class="row"><button class="t8-main sm" data-go ${mine && sel ? '' : 'disabled'}>${mine ? (sel ? (kind === 'ban' ? 'CẤM ' : 'CHỌN ') + esc(D.CHARS[sel].ten).toUpperCase() : 'CHẠM MỘT TƯỚNG') : 'CHỜ ĐỐI THỦ'}</button></div></div></div></div>`;
+    window.scrollTo(0, y);
+    $app.querySelectorAll('[data-k]').forEach(el => {
+      longPress(el, () => infoChar(el.dataset.k));
+      el.onclick = () => {
+        if (el._lp || !mine) return;
+        const k = el.dataset.k;
+        if (!pool.includes(k)) return toast('Tướng này đã bị cấm hoặc có người lấy rồi.');
+        if (ok && !ok.includes(k)) return toast(`Lấy tướng này thì không đủ sao ghép đủ 3 người (tối đa ${B / 2} sao).`);
+        sel = k; render();
+      };
+    });
+    const g = $app.querySelector('[data-go]'); if (g) g.onclick = () => { if (mine && sel) commit(sel); };
+  };
+  let committed = -1;
+  const commit = k => {
+    if (committed === st.step) return; committed = st.step;
+    stopClock();
+    const [kind, side] = DRAFT_STEPS[st.step];
+    netSend(NET.g + '.dr.' + st.step, { k: k || null });
+    if (kind === 'ban' && !k) toast('Hết giờ: bạn bỏ lượt cấm.');
+    apply(kind, side, k); sel = null; st.step++; next();
+  };
+  const timeUp = () => {
+    const [kind] = DRAFT_STEPS[st.step];
+    if (kind === 'ban') return commit(sel || null); // hết giờ lượt cấm: bỏ qua (đã chạm sẵn tướng nào thì cấm tướng đó)
+    const ok = fitsFor(me); commit(sel && ok.includes(sel) ? sel : randOf(ok));
+  };
+  const next = async () => {
+    if (st.step >= DRAFT_STEPS.length) return draftSupport(st.picks[me].slice());
+    const [kind, side] = DRAFT_STEPS[st.step];
+    left = DRAFT_SEC;
+    if (AUTO) {
+      if (side === me) { await new Promise(r => setTimeout(r, 60)); return commit(kind === 'ban' ? randOf(free()) : randOf(fitsFor(me))); }
+    } else render();
+    if (side === me) {
+      if (NET.timer && !AUTO) clock = setInterval(() => { left--; const c = $app.querySelector('[data-clk]'); if (c) { c.textContent = Math.max(0, left); c.classList.toggle('low', left <= 5); } if (left <= 0) timeUp(); }, 1000);
+      return;
+    }
+    // lượt đối thủ: chỉ đếm cho xem, quyết định do máy bên kia gửi
+    if (NET.timer && !AUTO) clock = setInterval(() => { left = Math.max(0, left - 1); const c = $app.querySelector('[data-clk]'); if (c) { c.textContent = left; c.classList.toggle('low', left <= 5); } }, 1000);
+    const s0 = st.step, d = await netWait(NET.g + '.dr.' + s0, false);
+    if (st.step !== s0) return;
+    stopClock();
+    let k = d && d.k;
+    if (k && (!keys.includes(k) || taken().includes(k))) k = null; // tin lạ: coi như bỏ lượt
+    apply(kind, side, k);
+    if (!AUTO) { if (kind === 'ban') toast(k ? `${NET.oppName} cấm ${D.CHARS[k].ten}.` : `${NET.oppName} bỏ lượt cấm.`, 1800); else if (k) toast(`${NET.oppName} chọn ${D.CHARS[k].ten}.`, 1600); }
+    st.step++; next();
+  };
+  next();
+}
+// chọn xong 3 người: tự xếp kín ai là Support (10 giây; chủ phòng tắt hẹn giờ thì không giới hạn)
+function draftSupport(three) {
+  if (AUTO) { const t = three[Math.floor(Math.random() * 3)]; return beginGame(three.filter(k => k !== t), t); }
+  let table = null, left = DRAFT_SUP_SEC, clock = null, done = false;
+  window.scrollTo(0, 0);
+  const finish = () => {
+    if (done) return; done = true; if (clock) clearInterval(clock);
+    if (!table) { table = three[Math.floor(Math.random() * 3)]; toast(`Hết giờ: máy xếp ${D.CHARS[table].ten} làm Support.`, 2400); }
+    window.scrollTo(0, 0); deckBuild(three.filter(k => k !== table), table, true);
+  };
+  const render = () => {
+    $app.innerHTML = `<div class="t8 t8-pick">${t8Head('XẾP VAI', NET.timer ? `<span data-clk class="${left <= 3 ? 'red' : ''}">${left}</span> giây` : '', 2, DRAFT_TABS)}
+    <p class="t8-tip">Chạm <b>1 người làm Support</b> (không đánh, cho bạn một Skill). Hai người còn lại là Striker. <span>Đối thủ chỉ thấy vai lúc vào bàn.</span></p>
+    <div class="pick-grid">${three.map(k => { const c = D.CHARS[k], isT = table === k;
+      return `<div class="it ${isT ? 'is-t' : 'is-f'}" data-k="${k}">${artCard(k, { face: isT ? 'ban' : 'san', side: isT ? 'me' : '', cls: isT ? 'sel2' : 'sel' })}<em class="t8-tag ${isT ? 'b' : 'r'}">${isT ? 'SUPPORT' : table ? 'STRIKER' : '?'}</em>
+        <div class="ab"><b>${esc(isT ? c.ban[0] : c.san[0])}</b> ${esc(isT ? c.ban[1] : c.san[1])}</div></div>`; }).join('')}</div>
+    <div style="height:150px"></div>
+    <div class="foot t8-foot"><div>${table ? `<div class="t8-slots">${three.filter(k => k !== table).map(k => t8Slot(k, '', 'r')).join('')}<i class="t8-sep"></i>${t8Slot(table, '', 'b')}</div>${teamFxHtml(three.filter(k => k !== table).concat([table]))}` : ''}
+      <div class="row"><button class="t8-main sm" data-go ${table ? '' : 'disabled'}>${table ? 'XẾP BỘ BÀI' : 'CHẠM MỘT NGƯỜI LÀM SUPPORT'}</button></div></div></div></div>`;
+    $app.querySelectorAll('[data-k]').forEach(el => { longPress(el, () => infoChar(el.dataset.k)); el.onclick = () => { if (el._lp || done) return; table = el.dataset.k; render(); }; });
+    $app.querySelector('[data-go]').onclick = () => { if (table) finish(); };
+  };
+  render();
+  if (NET.timer) clock = setInterval(() => { left--; const c = $app.querySelector('[data-clk]'); if (c) { c.textContent = Math.max(0, left); c.classList.toggle('red', left <= 3); } if (left <= 0) finish(); }, 1000);
 }
 // chọn đội + xếp bộ xong: báo bạn, chờ bạn xong, máy chủ phòng gieo hạt xúc xắc
 async function netBegin(fighters, table, deck) {
@@ -5890,7 +6141,7 @@ function endScreen() {
     ${G.sides.map(p => `<div class="muted" style="font-size:13px;margin:10px 0 6px">${p.i === ME ? 'Đội bạn' : esc(p.name)} · Support: <b>${D.CHARS[p.table].ten}</b></div><div class="units" style="--cw:min(30vw,130px)">${p.units.map(u => `<div class="un ${u.alive ? '' : 'dead'}">${artCard(u.char, { unit: u, mine: true, side: p.i === ME ? 'me' : 'opp' })}<div class="hearts">${heartsHtml(u.lives)}<small>Fear ${u.fear}</small></div></div>`).join('')}</div>`).join('')}
     <h2>Nhật ký</h2><div class="log">${G.log.map(l => `<p>${esc(l.text)}</p>`).join('')}</div>
     <button class="btn main" data-n>${NET.on ? 'Đấu ván nữa với ' + esc(NET.oppName) : 'Ván mới'}</button>`;
-  $app.querySelector('[data-n]').onclick = () => { if (NET.on) { NET.g++; pickTeam(); return; } localStorage.removeItem(SAVE_KEY); pickTeam(); };
+  $app.querySelector('[data-n]').onclick = () => { if (NET.on) { NET.g++; netTeamStart(); return; } localStorage.removeItem(SAVE_KEY); pickTeam(); };
   window.__done = G.over;
 }
 
@@ -5899,6 +6150,7 @@ window.addEventListener('unhandledrejection', e => { window.__err = (window.__er
 amBtnInit();
 if (AUTO && Q.get('net')) { // thử: ?auto=1&net=bc&code=ABCD&role=host|guest
   NET.myName = Q.get('role') === 'host' ? 'Chủ phòng' : 'Khách';
+  if (Q.get('mode') === 'rank') NET.mode = 'rank'; // thử Đấu xếp hạng: &mode=rank ở trang chủ phòng
   if (Q.get('role') === 'host') hostRoom(c => { window.__code = c; }).then(() => netHello('host'));
   else joinRoom(Q.get('code')).then(() => netHello('guest'));
 } else if (AUTO) { pickTeam(); } else if (Q.get('phong')) onlineLobby(Q.get('phong').toUpperCase().slice(0, 4)); else startScreen();
