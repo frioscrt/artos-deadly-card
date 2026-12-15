@@ -3803,7 +3803,7 @@ function startScreen() {
     <div class="t8-row"><button class="t8-hex" data-hd>HƯỚNG DẪN</button><button class="t8-hex" data-g>BỘ SƯU TẬP</button></div>
     <div class="t8-row"><button class="t8-hex" data-r>LUẬT CHƠI</button><button class="t8-hex" data-tl>TIER LIST</button></div>
   </div>
-  </div><p class="t8-ver">Sòng cá cược · bản chơi thử ${GAME_VERSION}</p></div>`;
+  </div><p class="t8-ver">Sòng cá cược · bản chơi thử ${GAME_VERSION}<br>© Clair · All rights reserved</p></div>`;
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); }; // lần đầu: lý thuyết + ván tập rồi mới chọn đội
   $app.querySelector('[data-r]').onclick = rulesSheet;
@@ -4345,7 +4345,8 @@ async function tlDraw(T) {
     c.textAlign = 'center';
   }
   c.fillStyle = '#6E7C98'; c.font = `italic 400 20px ${F.li}`;
-  c.fillText('ARTOS DEADLY CARD · Sòng cá cược · bản ' + GAME_VERSION, W / 2, H - 26);
+  c.fillText('ARTOS DEADLY CARD · Sòng cá cược · bản ' + GAME_VERSION, W / 2, H - 46);
+  c.fillText('© Clair · All rights reserved', W / 2, H - 20);
   return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/png'));
 }
 function tlPreview(blob) {
