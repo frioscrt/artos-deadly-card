@@ -2876,7 +2876,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.50';
+const GAME_VERSION = '0.50.1';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4063,6 +4063,7 @@ function gallery(tab) {
   if (!body.includes('data-g')) body += '<p class="muted" style="text-align:center;margin:20px 0">Không có lá nào khớp bộ lọc.</p>';
   $app.innerHTML = `<div class="bar"><button class="btn sm" data-back>‹ Sảnh</button><span class="t">BỘ SƯU TẬP</span><span></span></div>
     <a class="t8-hex gl-3d" href="web-gioi-thieu/?game">XEM NHÂN VẬT 3D</a>
+    <a class="t8-hex gl-3d" href="vu-khi/?game">XEM KHO VŨ KHÍ 3D</a>
     <div class="gl-tabs">${Object.keys(tabs).map(t => `<button class="${t === tab ? 'on' : ''}" data-tab="${t}">${tabs[t]}</button>`).join('')}</div>
     ${filt}<p class="muted" style="font-size:12.5px;margin:6px 2px 10px">Chạm vào từng card để đọc kỹ.</p>${body}`;
   $app.querySelector('[data-back]').onclick = startScreen;
