@@ -1757,6 +1757,8 @@ body:has(.tbl)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 .tl-prev .muted{font-size:12.5px;margin:0 0 6px}
 #app:has(.tl){--tw:clamp(50px,calc((min(100vw,520px) - 20px - 74px - 26px) / 5),68px)}
 @media (min-width:900px){#app:has(.tl){max-width:760px;--tw:84px}.tl-lb{width:110px}}
+/* 0.49 (Clair 24/12: lá trong Bộ sưu tập trên điện thoại mất tên và chỉ số): --cw:100% đúng cho bề ngang lá, nhưng vào font-size thì phần trăm ăn theo cỡ chữ của trang nên chữ còn 2px. Trong lá thì tính theo bề ngang thật của lá. */
+.gl-grid.nv .ac>*{--cw:100cqw}
 </style>
 </head>
 <body>
@@ -2872,7 +2874,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.48';
+const GAME_VERSION = '0.49';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
