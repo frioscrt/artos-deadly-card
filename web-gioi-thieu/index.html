@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARTOS: Deadly Card</title>
+<meta name="claude:search" content="Trang giới thiệu game đấu bài ARTOS: Deadly Card. Cuộn để xem luật chơi, 19 nhân vật kèm năng lực và cách dùng trong trận, liên kết, 35 lá chức năng, 13 đấu trường. Mặt trăng máu 3D mở mắt, lá bài và vũ khí 3D bay quanh màn hình, biểu đồ chỉ số dạng lưới, cảnh đổi theo nhịp nhạc, cuối trang có nút vào chơi. Tên khác: portfolio nhân vật ARTOS, landing page game thẻ bài.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&text=0123456789&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--ink:#E4E9F2;--sil:#B9C6D8;--red:#E0465A;--soft:#a3aec1;--c:#B9C6D8}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:#05070d;scrollbar-color:#3a4866 #05070d}
+body{background:#05070d;color:var(--ink);font:500 19px/1.42 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent}
+#cv{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+#chu{position:fixed;inset:0;height:100vh;height:100svh;pointer-events:none}
+h1,.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2,h3,.hex,.phe,#ds button{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:600}
+h2{line-height:1;letter-spacing:.02em;color:#f2f5fa;text-wrap:balance}
+p{text-wrap:pretty}.het p{text-wrap:balance}
+.doan{position:absolute;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .14s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .14s}
+.doan.on{opacity:1;visibility:visible;transform:none;transition-delay:.06s,.06s,.06s;transition-duration:.35s,.5s,0s}
+.luat{left:50%;bottom:max(7svh,72px);width:min(860px,88vw);margin-left:calc(min(860px,88vw)/-2);text-align:center}
+.luat p{max-width:640px;margin-inline:auto}
+.luat h2{font-size:clamp(34px,4.6vw,60px);text-shadow:0 0 24px rgba(224,70,90,.6),0 2px 8px #000}
+.luat p{margin-top:12px;font-size:clamp(18px,1.6vw,22px);text-shadow:0 0 10px #000,0 0 4px #000}
+.luat small{display:block;margin-top:8px;font-size:16px;color:var(--sil);text-shadow:0 0 8px #000}.canh::before,.la::before,.het::before{content:"";position:absolute;inset:-70px -50vw -90px;z-index:-1;background:linear-gradient(transparent,rgba(5,7,13,.86) 48%)}.luat b{color:#9CCBF2}.luat b.do{color:#ff8090}
+.nv{left:53%;top:50%;width:min(530px,43vw);translate:0 -50%}
+.nv.trai{left:auto;right:53%}.nv::before{content:"";position:absolute;inset:-60px -70px;z-index:-1;background:radial-gradient(closest-side,rgba(5,7,13,.86) 55%,transparent)}
+.nv h2{font-size:clamp(44px,5vw,78px);color:#fff;text-shadow:0 0 34px var(--c)}
+.phe{font-size:17px;letter-spacing:.06em;color:var(--sil)}
+.nl{font-size:clamp(25px,2.4vw,34px);font-style:italic;color:var(--c);line-height:1.15;margin-top:2px}
+.to{font-size:clamp(20px,1.6vw,23px);margin-top:12px;color:#fff}
+.dung{display:flex;gap:16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.dung h3{font-size:18px;color:var(--c);line-height:1.2}
+figure{flex:none;width:76px;text-align:center;font-size:15px;line-height:1.15;color:var(--sil)}
+figure img{width:64px;height:64px;display:block;margin:0 auto 3px;border-radius:50%;box-shadow:0 0 0 1px var(--c),0 0 16px -2px var(--c)}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:10px}.dau>div{flex:0 1 auto;min-width:min-content}
+.luoi{width:min(290px,54%);min-width:0;flex:0 1 auto;margin:-6px 0;height:auto;overflow:visible;font:700 22px "Cormorant Garamond",Georgia,serif;fill:#fff}.luoi .k{font:600 18px "Cormorant SC",serif;fill:var(--sil)}
+.luoi .o polygon,.luoi .o path{fill:none;stroke:var(--c);stroke-opacity:.38;stroke-width:1}.luoi .o .n{fill:rgba(5,7,13,.62);stroke:#dfe7f4;stroke-opacity:.85;stroke-width:1.6}.luoi .o rect{fill:#0a0f1c;stroke:#dfe7f4;stroke-width:1.4}
+.luoi .v{transform:scale(0) rotate(-90deg);transition:transform .1s}.on .luoi .v{transform:none;transition:transform .9s .2s cubic-bezier(.2,1.35,.4,1)}.luoi .v polygon{fill:var(--c);fill-opacity:.42;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}.luoi .v .q{fill:none;stroke:var(--c);stroke-width:9;stroke-opacity:.35}.luoi circle{fill:#fff}
+.het{left:50%;bottom:max(5svh,32px);width:min(820px,88vw);margin-left:calc(min(820px,88vw)/-2);text-wrap:balance;text-align:center;font-size:20px;text-shadow:0 0 10px #000}
+.het.on{pointer-events:auto}
+.het small{display:block;margin-top:18px;font-size:15px;color:var(--soft)}
+.hex{--h:14px;position:relative;isolation:isolate;display:inline-grid;place-items:center;min-height:44px;padding:0 26px;border:0;background:linear-gradient(180deg,#e8eef8,#6d7c97 50%,#c9d4e6);color:#f2f5fa;font-size:18px;letter-spacing:.05em;text-decoration:none;cursor:pointer;clip-path:polygon(var(--h) 0,calc(100% - var(--h)) 0,100% 50%,calc(100% - var(--h)) 100%,var(--h) 100%,0 50%);transition:filter .2s}
+.hex::before{content:"";position:absolute;inset:1.5px;z-index:-1;clip-path:inherit;background:linear-gradient(180deg,#131b2d,#0a0f1c)}
+.hex:hover{filter:brightness(1.35)}
+.hex.to{--h:22px;min-height:64px;padding:0 64px;margin-top:20px;font-size:30px;color:#fff;background:linear-gradient(180deg,#ffd0d6,#c93a50 50%,#ff9aa8)}
+.hex.to::before{background:radial-gradient(90% 130% at 50% 100%,#b3203a,#4a0c1a 75%)}
+:focus-visible{outline:2px solid #9CCBF2;outline-offset:3px}.hex:focus-visible{outline:0;filter:brightness(1.7)}
+#nut{position:fixed;z-index:3;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#ve{position:fixed;z-index:3;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}.game #nut{left:170px}
+#tep{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+#tien{position:fixed;z-index:3;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#7A1626,#ff5a6e);transform:scaleX(0);transform-origin:0 0}
+#bd{position:absolute;left:0;right:0;bottom:0;padding:60px 20px max(3svh,26px)!important;background:linear-gradient(transparent,rgba(5,7,13,.85) 70%);text-align:center;font-size:21px;font-style:italic;opacity:0;transition:opacity .4s;text-shadow:0 0 10px #000,0 0 4px #000;padding:0 20px}
+#bd.on{opacity:1}
+#cho{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#05070d;transition:opacity .7s,visibility 0s .7s;font-size:21px;font-style:italic;color:var(--sil)}
+#cho img{width:200px;height:auto;display:block;animation:th 1.6s ease-in-out infinite alternate}@keyframes th{from{opacity:.35}}
+.xong #cho,.phang #cho{opacity:0;visibility:hidden}
+dialog{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100svh - 24px);padding:22px;border:1px solid #5a6a86;background:#090e1a;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(3,4,9,.8)}
+dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}dialog h2{font-size:32px}
+#ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px}
+#ds button{background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer;padding:0}
+#ds i{display:block;aspect-ratio:5/7;background:url(anh/vong.webp) 0 0/500% 400%;margin-bottom:4px;transition:box-shadow .2s}
+#ds button:hover i{box-shadow:0 0 0 1px var(--c),0 0 18px -2px var(--c)}
+.nho .nv,.nho .nv.trai{left:20px;right:20px;width:auto;top:auto;bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));translate:none}
+.nho .nv::before{content:"";position:absolute;inset:-46px -20px -26px;z-index:-1;background:linear-gradient(transparent,rgba(5,7,13,.88) 70px)}
+.nho{--r:186px}.nho .nv h2{font-size:min(var(--h,46px),calc((100vw - 50px - var(--r))/var(--l)/.545))}.nho .nl{font-size:23px}.nho .phe{font-size:15px}
+.nho .to{font-size:18px;line-height:1.3;margin-top:6px}
+.nho .dung{gap:12px;margin-top:9px;padding-top:9px;font-size:17px;line-height:1.28}.nho .dung h3{font-size:16px}
+.nho figure{width:54px;font-size:14px}.nho figure img{width:46px;height:46px}
+.nho .luoi{flex:none;width:var(--r);margin:-4px 0}@media (max-width:380px){.nho{--r:170px}}
+.nho .hex:not(.to){padding:0 18px;font-size:16px}@media (max-width:380px){.nho .hex:not(.to){padding:0 14px;font-size:15px}}
+@media (max-height:730px) and (max-aspect-ratio:9/10){.nho{--h:38px;--r:170px}.nho .nl{font-size:20px}.nho .phe{font-size:14px}.nho .to{font-size:16.5px;margin-top:4px}.nho .dung{font-size:15.5px;line-height:1.22;margin-top:7px;padding-top:7px}.nho .dung h3{font-size:15px}.nho figure img{width:36px;height:36px}.nho .nv::before{inset:-30px -20px -26px;background:linear-gradient(transparent,rgba(5,7,13,.9) 44px)}}
+@media (min-width:700px) and (max-aspect-ratio:9/10){.nho{--h:76px;--r:300px}.nho .nv,.nho .nv.trai{left:56px;right:56px;bottom:52px}.nho .nv::before{inset:-60px -56px -52px}.nho .nl{font-size:33px}.nho .phe{font-size:19px}.nho .to{font-size:24px;margin-top:4px}.nho .dung{font-size:21px;margin-top:14px;padding-top:14px}.nho .dung h3{font-size:20px}.nho figure{width:84px;font-size:16px}.nho figure img{width:64px;height:64px}.nho .hex:not(.to){font-size:18px;padding:0 26px}}
+@media (max-height:480px) and (min-aspect-ratio:9/10){#nut{flex-direction:column;align-items:flex-end}#nut .hex{min-height:40px;padding:0 15px;font-size:14px}.nv{width:min(43vw,calc(47vw - env(safe-area-inset-left) - 14px))!important}.to{font-size:16px!important}.dung{font-size:15px;line-height:1.24;gap:10px}.dung h3{font-size:15px}figure{width:58px;font-size:14px}.luoi{flex:none;width:172px!important;margin:-12px 0}.nl{font-size:19px!important}.phe{font-size:14px}.nv h2{font-size:min(34px,calc((43vw - 190px)/var(--l)/.545))!important}.het p{font-size:16px}.hex.to{min-height:46px;font-size:22px;margin-top:10px}.het small{margin-top:6px}.luat{bottom:22px}.luat h2{font-size:28px}.luat p{font-size:16px;margin-top:6px}}
+@media (max-height:640px) and (min-aspect-ratio:9/10){body{font-size:16px;line-height:1.3}.nv h2{font-size:44px}.nl{font-size:22px}.to{font-size:17px;margin-top:6px}.dung{margin-top:8px;padding-top:8px}.luoi{width:218px;margin:-14px 0 -4px}figure img{width:44px;height:44px}}
+.phang #cv,.phang #cao,.phang #bd,.phang .doan::before{display:none!important}.phang #chu{position:static;height:auto;pointer-events:auto;padding:90px 16px}.phang .luoi .v{transform:none}.phang h1{position:static;width:auto;height:auto;clip-path:none;text-align:center;font-size:44px;line-height:1.1;margin-bottom:56px}.phang .doan{position:static;opacity:1;visibility:visible;transform:none;translate:none;width:min(560px,100%);margin:0 auto 70px}.phang .doan>img{width:260px;display:block;margin-bottom:16px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<main id="chu"><h1>ARTOS: Deadly Card</h1><p id="bd">Lướt xuống. Bật nhạc thì phê hơn.</p></main>
+<div id="cao"></div>
+<a class="hex" id="ve" href="../?bst" hidden>‹ Bộ sưu tập</a>
+<div id="nut"><button class="hex" id="mds">Nhân vật</button><button class="hex" id="nhac" aria-pressed="false">Bật nhạc</button><label class="hex" id="doi" hidden><span>Đổi nhạc</span><input id="tep" type="file" accept="audio/*,video/mp4,.mp3" aria-label="Chọn nhạc của bạn"></label></div>
+<div id="tien"></div>
+<dialog id="bang" aria-labelledby="bt"><header><h2 id="bt">19 nhân vật</h2><button class="hex" id="dong">Đóng</button></header><div id="ds"></div></dialog>
+<div id="cho" role="status"><div><img src="anh/dau-tran.webp" alt="ARTOS Deadly Card" width="272" height="87"><span class="an">Đang tải</span></div></div>
+<script src="vendor/three-r128.min.js"></script>
+<script src="chu-3d.js"></script>
+<script src="du-lieu.js"></script>
+<script src="do-vat.js"></script>
+<script src="am.js"></script>
+<script>
+{const n=document.getElementById('nhac'),d=document.getElementById('doi');n.onclick=()=>{const c=Am.bat();n.textContent=c?'Tắt nhạc':'Bật nhạc';n.setAttribute('aria-pressed',c);d.hidden=!c};
+document.getElementById('tep').onchange=async e=>{const f=e.target.files[0],s=d.firstChild;if(!f)return;s.textContent='Đang mở…';try{await Am.mo(f);s.textContent='Đổi nhạc'}catch{s.textContent='Tệp không đọc được'}}}
+</script>
+<script src="canh.js"></script>
+<script>
+// mở từ Bộ sưu tập trong game (?game): có nút quay về, nút cuối trang vào thẳng game
+if(new URLSearchParams(location.search).has('game')){document.documentElement.classList.add('game');document.getElementById('ve').hidden=false;const a=document.querySelector('.het a');if(a){a.href='../';a.removeAttribute('target')}}
+</script>
+</body>
+</html>
