@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <title>ARTOS DEADLY CARD</title>
+<link rel="icon" type="image/png" sizes="16x16" href="anh/icon/tab-16.png"><link rel="icon" type="image/png" sizes="32x32" href="anh/icon/tab-32.png"><link rel="icon" type="image/png" sizes="48x48" href="anh/icon/tab-48.png"><link rel="icon" type="image/png" sizes="192x192" href="anh/icon/man-hinh-192.png">
+<link rel="apple-touch-icon" href="anh/icon/man-hinh-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -1312,7 +1314,7 @@ const CHARS = {
     ban: ['Nhặt thẻ', '1 lần mỗi ván, tự bật. Lần đầu quái bên mình thắng lượt (đối thủ mất tim), lấy ngẫu nhiên 1 lá chức năng trên tay đối thủ về tay mình.'] },
   mary: { ten: 'Mary', he: 'Manifest', phe: 'unframed', phe2: 'osd', both: true, hp: 1900, atk: 600, def: 220, spd: 460, cost: 6, sig: 'bupbe', // máy đo 13/12: nháp 1300/450/150 Cost 2 ra sân ~30%, ghép Joel 34%; số này ghép Joel 65%
     thuan: { tag: 'toi', stat: 'def' }, nghich: { tag: 'on', stat: 'def' },
-    san: ['Keepsake', 'Cần Búp bê. Buff Mary nhận từ liên kết Bảo hộ tính gấp đôi (+15% thành +30%). Mary ăn buff cả hai phe Unframed và OSD.'],
+    san: ['Keepsake', 'Cần Búp bê. Buff Mary nhận từ liên kết Bảo hộ tính gấp đôi (+10% thành +20%). Mary ăn buff cả hai phe Unframed và OSD.'],
     ban: ['Mách bố', '2 lần mỗi ván. Đầu một trận, quái bên mình +10% ATK; quái đó là Joel thì +25%.'] },
 };
 let BUDGET = 24; // Clair 13/12: cả đội 3 người (2 ra trận + 1 ghế) chung một ngân sách; = 12 sao
@@ -2418,7 +2420,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.52';
+const GAME_VERSION = '0.52.1';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3281,10 +3283,10 @@ function rulesSheet() {
   <p>Trận đánh tới khi có quái gục (chết hoặc Teleport rút), tối đa 10 pha (Châm thêm trà của Edgar nới lên 12). Không được dùng cùng một thế hai pha liền. Mỗi pha hai bên bật tối đa 1 thẻ chức năng, rồi cùng úp một thế:</p>
   <p><b>Attack</b>: gây đủ DMG. Hai bên cùng Attack thì ai SPD cao hơn đánh trước.<br><b>Guard</b>: chặn 30% đòn và trừ thêm theo DEF, nhưng bị Attack phá thế thì pha sau đòn yếu đi (×0,7); gặp Dodge thì bắt bài, pha sau đòn ×1,5.<br><b>Dodge</b>: SPD không thấp hơn bên Attack thì né trọn và chém trả 50% ATK, nhưng pha sau mệt, −20% SPD; thấp hơn thì né sượt, vẫn nhận 60%.</p>
   <p><b>Thẻ chức năng luôn úp</b>: bên kia chỉ thấy bạn gắn mấy lá và lúc nào ô lá loé sáng, không biết là lá gì. Vũ khí thì hai bên đều thấy. Lá úp <b>có tác dụng rồi thì lật lên</b> cho bên kia thấy: lá có tác dụng ngay (Lucky Coin, Adrenaline, Venom…) lật lúc bật, Lucky Coin hiện cả xúc xắc; Feint, Steady lật cuối pha; lá chờ (Guard, Decoy, Bandage, Counter, bẫy…) lật lúc chạy lần đầu.</p>
-  <p><b>DMG</b> = ATK + vũ khí + thẻ + cảnh. <b>Roll</b> xúc xắc 20 mặt khi Attack: mặt 1 là Miss (đòn bằng 0), mặt 20 là Crit (+1). Mỗi điểm Fear thêm một mặt Miss.</p>
+  <p><b>DMG</b> = ATK + vũ khí + thẻ + cảnh. <b>Roll</b> xúc xắc 20 mặt khi Attack: mặt 1 là Miss (đòn bằng 0), mặt 20 là Crit (đòn ×1,5). Mỗi điểm Fear thêm một mặt Miss.</p>
   <p>Hạ hết HP đối thủ là thắng lượt; hết 10 pha mà cả hai còn đứng thì bên còn nhiều % HP hơn thắng. Thua mất 1 tim, hoà cả hai mất 1 tim (trận có lá All-in thì là 2 tim).</p>
   <h3>Fear và Trauma</h3>
-  <p>Chết trong trận: +1 Fear, giữ cả ván. Fear quái mình thấy, quái đối thủ ẩn tới biên bản cuối ván. Gặp lại kẻ vừa giết mình ngay lượt kế: −1 ATK (Trauma).</p>
+  <p>Chết trong trận: +1 Fear, giữ cả ván. Fear quái mình thấy, quái đối thủ ẩn tới biên bản cuối ván. Gặp lại kẻ vừa giết mình ngay lượt kế: −10% ATK (Trauma).</p>
   <h3>Hết lượt</h3>
   <p>Thẻ của quái có ra trận trộn về bộ bài; thẻ của quái không ra trận trả về tay. Đổi bên công. Tay tối đa ${D.HAND_MAX} lá.</p>
   <h3>Đổi bài</h3>
