@@ -1,5 +1,4 @@
-// Parasol (Riina), bản mới 27/12/2026: giữa tán là hoa hồng kính đen, vành ngoài là lông quạ, bảy nan lưỡi cong, mũi giáo, cán mỏ quạ, dải lụa trắng sữa.
-// Hình lấy từ phim Riina đấu Sylvie (phim/riina-dau-sylvie/canh/o.js, kiểu "lai"). Bản ô cũ ở vu-khi-3d/phim/o-cu.js.
+// Parasol (Riina): giữa tán là hoa hồng kính đen, vành ngoài là lông quạ, bảy nan lưỡi cong, mũi giáo, cán mỏ quạ, dải lụa trắng sữa.
 import * as T from 'three';
 import { daoGam } from './phu.js';
 import { V, PI, TAU, kep, pha, doan, em, vao, ra, nay, bam, gop, vl, VANG, luoi, Dan, theoHuong } from '../khuon.js';
