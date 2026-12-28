@@ -2,7 +2,7 @@
 <html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1d0813">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
@@ -13,7 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 :root{--bg:#0B1012;--veil:#151D20;--veil2:#1C262A;--ink:#D5D0C3;--soft:#87918D;--line:#2F3B3E;--red:#C2454F;--wine:#8E2F3A;--navy:#2D4A6B;--ice:#8FD3E0;--ok:#7FB7A4;--cw:min(31vw,138px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* touch-action: chạm nhanh hai lần không phóng to (iPhone, web app); lá kéo được vẫn giữ touch-action:none riêng */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.45}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh;background:radial-gradient(120% 70% at 50% 45%,#16232a 0%,#0B1012 70%) fixed}
 button{font:inherit;color:inherit}
@@ -2444,7 +2445,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.53';
+const GAME_VERSION = '0.53.1';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2609,6 +2610,8 @@ function amUnlock() {
   if (bgmWant) { const w = bgmWant; bgmWant = null; nhac(Object.keys(NHAC).find(k => NHAC[k] === w)); }
 }
 document.addEventListener('pointerdown', amUnlock, { once: false, capture: true });
+// iPhone có lúc bỏ qua thẻ viewport: chặn thêm phóng to bằng hai ngón và chạm đúp
+for (const t of ['gesturestart', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
 // hiệu ứng bấm: mọi nút, card, ô bấm được đều lún xuống, loé sáng và kêu tách
 document.addEventListener('pointerdown', e => {
   const el = e.target.closest('button:not(:disabled),[data-hc],[data-u],[data-sc],[data-ci],[data-fn],[data-gk],[data-gc],[data-gs],[data-seat],[data-deck],.ske,.skb');
