@@ -2538,7 +2538,7 @@ gl_FragColor=vec4(c*(1.1+b),1.);}`;
 const THE3D = (() => {
   const KEY = 'artos-deadly-card-the3d', EM = matchMedia('(prefers-reduced-motion:reduce)');
   // mép trên của tóc trên tranh (lam-la-3d.js in ra), để kéo ai cũng nhô khỏi khung bằng nhau
-  const DINH = { clevia: .037, luke: .029, gerald: .007, leon: .036, riina: .018, sylvie: .081, silas: .02, vesper: .051, noah: .05, noel: .06, sora: .054, sol: .085, selina: .056, viktor: .103, lysandra: .083, edgar: .073, joel: .079, dante: .123, mary: .135, nipharie: .017 };
+  const DINH = { clevia: .022, luke: .024, gerald: .008, leon: .023, riina: .009, sylvie: .034, silas: .01, vesper: .028, noah: .044, noel: .056, sora: .05, sol: .068, selina: .052, viktor: .095, lysandra: .082, edgar: .058, joel: .061, dante: .108, mary: .097, nipharie: .017 };
   const GIUA = ['noah', 'nipharie'], KHONG_MAT = ['noah', 'noel'], NHO = .05, PHONG = 1.07, DAY = 5; // DAY: số lát xếp thành bề dày
   const NL = { clevia: 'Unlock', luke: 'Anomaly Sense', leon: 'Chain', riina: 'Parasol', silas: 'Gale', gerald: 'The Shadow', sylvie: 'Tether', vesper: 'Encore', noah: 'Myriad', noel: 'Twin Bond', sora: 'Arrest', sol: 'Dominion', selina: 'Understudy', viktor: 'Phantom Limb', lysandra: 'Counterweight', edgar: 'Steeped', joel: 'Blueprint', mary: 'Keepsake', dante: 'Titan', nipharie: 'Switchblade' };
   // mặc định bật, trừ máy yếu thấy rõ hoặc người đã xin giảm chuyển động
@@ -2720,7 +2720,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.58.2';
+const GAME_VERSION = '0.59';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3285,11 +3285,11 @@ function oppDrawCine(p, n) {
 // ---------- dải mắt ----------
 // 0.51 (Clair 24/12: dải mắt nét SVG "hơi thô"): tranh màu cận mặt trong bóng tối, bừng tròng mắt, vệt sáng quét ngang.
 // Toạ độ trên tranh gốc 1536: a = tròng mắt sáng, b = mắt kia, i = [trái, trên, bề ngang] của lớp tròng sáng.
-const MAT = { clevia: { a: [1076, 630], b: [547, 801], i: [960, 543, 232] }, luke: { a: [944, 654], b: [551, 768], i: [813, 556, 261] }, leon: { a: [605, 592], b: [1029, 746], i: [474, 494, 261] }, silas: { a: [536, 725], b: [972, 617], i: [444, 656, 183] },
-  sylvie: { a: [525, 771], b: [1009, 617], i: [429, 699, 192] }, riina: { a: [654, 703], b: [1137, 507], i: [523, 605, 261] }, gerald: { a: [558, 709], b: [940, 658], i: [464, 638, 189] }, vesper: { a: [1005, 723], b: [474, 919], i: [874, 625, 261] },
-  sora: { a: [590, 675], b: [997, 768], i: [502, 609, 176] }, noah: { a: [1046, 715], b: [494, 756], i: [915, 617, 261] }, noel: { a: [985, 715], b: [478, 752], i: [854, 617, 261] }, selina: { a: [554, 653], b: [1001, 731], i: [451, 576, 205] },
-  joel: { a: [502, 601], b: [940, 703], i: [403, 526, 198] }, mary: { a: [1042, 780], b: [429, 690], i: [911, 682, 261] }, sol: { a: [581, 636], b: [931, 731], i: [494, 571, 176] }, viktor: { a: [536, 610], b: [940, 686], i: [444, 542, 183] },
-  lysandra: { a: [929, 591], b: [556, 776], i: [830, 517, 198] }, edgar: { a: [591, 676], b: [927, 748], i: [496, 606, 189] }, dante: { a: [1001, 549], b: [654, 449], i: [913, 483, 176] },
+const MAT = { clevia: { a: [1076, 630], b: [546, 801], i: [960, 543, 232] }, luke: { a: [946, 654], b: [551, 767], i: [815, 556, 261] }, leon: { a: [604, 592], b: [1029, 745], i: [473, 494, 261] }, silas: { a: [535, 723], b: [971, 616], i: [443, 654, 183] },
+  sylvie: { a: [526, 769], b: [1010, 612], i: [430, 697, 192] }, riina: { a: [654, 702], b: [1139, 506], i: [523, 604, 261] }, gerald: { a: [559, 710], b: [940, 662], i: [465, 639, 189] }, vesper: { a: [993, 742], b: [478, 930], i: [862, 644, 261] },
+  sora: { a: [592, 676], b: [999, 768], i: [504, 610, 176] }, noah: { a: [1046, 713], b: [493, 754], i: [915, 615, 261] }, noel: { a: [984, 716], b: [480, 752], i: [853, 618, 261] }, selina: { a: [553, 653], b: [1001, 731], i: [450, 576, 205] },
+  joel: { a: [500, 601], b: [938, 701], i: [401, 526, 198] }, mary: { a: [1040, 779], b: [428, 689], i: [909, 681, 261] }, sol: { a: [580, 637], b: [933, 733], i: [493, 572, 176] }, viktor: { a: [535, 610], b: [946, 685], i: [443, 542, 183] },
+  lysandra: { a: [929, 591], b: [546, 772], i: [830, 517, 198] }, edgar: { a: [592, 676], b: [928, 748], i: [497, 606, 189] }, dante: { a: [999, 550], b: [653, 449], i: [911, 484, 176] },
   nipharie: { a: [547, 765], b: [968, 730], i: [416, 667, 261] } };
 const EM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let daiEl = null, daiSo = 0;
