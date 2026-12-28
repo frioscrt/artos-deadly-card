@@ -1047,9 +1047,19 @@ body:has(.sanh){padding:0}
 .sanh>.tn-tr{position:fixed;z-index:-1;left:50%;top:36svh;width:min(86vw,44svh)}
 .t8-logo{width:min(62vw,300px,34svh);filter:drop-shadow(0 0 14px #000)}
 .t8-fan{display:flex;justify-content:center;align-items:center;margin:1svh 0}
-.t8-fan img{width:var(--cw);aspect-ratio:720/1008;object-fit:cover;border-radius:5.5%/4%;box-shadow:0 14px 34px rgba(0,0,0,.8);margin:0 calc(var(--cw) * -.13)}
-.t8-fan img:nth-child(1){transform:perspective(900px) rotateY(14deg) rotate(-6deg) translateY(8%)}.t8-fan img:nth-child(3){transform:perspective(900px) rotateY(-14deg) rotate(6deg) translateY(8%)}
-.t8-fan img:nth-child(2){z-index:1;scale:1.2;box-shadow:0 16px 44px #000,0 0 40px rgba(224,40,70,.4)}
+.t8-fan>img{width:var(--cw);aspect-ratio:720/1008;object-fit:cover;border-radius:5.5%/4%;box-shadow:0 14px 34px rgba(0,0,0,.8);margin:0 calc(var(--cw) * -.13)}
+.t8-fan>img:nth-child(1){transform:perspective(900px) rotateY(14deg) rotate(-6deg) translateY(8%)}.t8-fan>img:nth-child(3){transform:perspective(900px) rotateY(-14deg) rotate(6deg) translateY(8%)}
+.t8-fan>img:nth-child(2){z-index:1;scale:1.2;box-shadow:0 16px 44px #000,0 0 40px rgba(224,40,70,.4)}
+.t8-fan>.l3{width:var(--cw);flex:none;margin:0 calc(var(--cw) * -.13)}.t8-fan>.l3:nth-child(1){rotate:-6deg;translate:0 8%}.t8-fan>.l3:nth-child(3){rotate:6deg;translate:0 8%}.t8-fan>.l3:nth-child(2){z-index:1;scale:1.2}
+.ac.l3c{overflow:visible;background:none;box-shadow:none!important}.ac.l3c::after{display:none}
+.tn-c:has(>.l3){transform:rotate(2.4deg)}.tn-f.bot .tn-c:has(>.l3){transform:rotate(-2.4deg)}
+.tn-c>.l3{transition:filter .9s}.tn-c.guc>.l3{filter:grayscale(1) brightness(.34)}.tn-c.dau>.l3{animation:dauL .42s}.tn-c.dau2>.l3{animation:dauL .3s 2}
+.l3.hs-a{border-radius:0;box-shadow:none;overflow:visible}
+/* viền chọn, nhắm, kéo thả: nằm trên mặt lá để nghiêng cùng lá */
+.un.sel .l3-r,.pick-grid .ac.sel .l3-r,.zone.opp .un.dz .l3-r{box-shadow:0 0 0 2px #FF5A6E,0 0 30px rgba(255,70,95,.75)}.un.tgt .l3-r{box-shadow:0 0 0 2px #fff,0 0 30px rgba(255,255,255,.45)}
+.un.dz .l3-r,.pick-grid .ac.sel2 .l3-r{box-shadow:0 0 0 2px #9CCBF2,0 0 26px rgba(156,203,242,.6)}.un.dz.hov .l3-r{box-shadow:0 0 0 3px #fff,0 0 44px #9CCBF2}
+.t8-3d{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:3;min-width:52px;min-height:44px;padding:0;border:0;background:none;color:#E4E9F2;font:600 14px/1.1 var(--so);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 0 6px #000}
+.t8-3d i{width:38px;height:21px;border-radius:11px;background:#3a2c35;position:relative;transition:background .2s}.t8-3d i::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:translate .2s}.t8-3d[aria-checked=true] i{background:#c22b43}.t8-3d[aria-checked=true] i::after{translate:17px 0}
 .t8-menu{position:relative;z-index:2;width:min(100%,360px)}.sanh .t8-hex,.sanh .t8-main.t8-alt,.sanh .t8-main.t8-friend{background:rgba(48,20,32,.94)}.t8-row{display:flex;gap:8px}.t8-row .t8-hex{margin:0 0 8px}
 .t8-ver{margin:4px 0 0;font:600 13px/1.25 var(--so);color:#A89CA8;text-align:center}
 /* ---- đầu trang: chọn đội, xếp bài, đấu với bạn, bộ sưu tập ---- */
@@ -2513,12 +2523,127 @@ gl_FragColor=vec4(c*(1.1+b),1.);}`;
 
 </script>
 <script>
+// Thẻ nhân vật 3D (0.57). Lá có bề dày thật, nền lùi sâu, nhân vật nổi và nhô khỏi mép trên, hiệu ứng năng lực bay trước lá, lật được ra mặt lưng.
+// Chỉ dùng CSS 3D (không WebGL) nên đặt được nhiều lá một màn. Tranh từng lớp: anh/lam-la-3d.js. Tắt thì trang dùng lá phẳng như cũ.
+//   THE3D.html(id, chữ trên lá, màu, { to, v2, quay, ry })  chuỗi HTML của lá. to = tranh nét to kèm mắt sáng; v2 = kiểu Card V2 (tên, năng lực in trên lá); quay = kéo xoay tròn, chạm lật; ry = góc nghiêng sẵn
+//   Lá nào vào trang thì tự chạy (MutationObserver), không phải gọi gì thêm. THE3D.bat = đang bật hay tắt. THE3D.khiCham = hàm gọi khi máy giật nên tự tắt. THE3D.giat(phần tử, chiều) = lá bật ngửa khi trúng đòn
+'use strict';
+const THE3D = (() => {
+  const KEY = 'artos-deadly-card-the3d', EM = matchMedia('(prefers-reduced-motion:reduce)');
+  // mép trên của tóc trên tranh (lam-la-3d.js in ra), để kéo ai cũng nhô khỏi khung bằng nhau
+  const DINH = { clevia: .037, luke: .029, gerald: .007, leon: .036, riina: .018, sylvie: .081, silas: .02, vesper: .051, noah: .05, noel: .06, sora: .054, sol: .085, selina: .056, viktor: .103, lysandra: .083, edgar: .073, joel: .079, dante: .123, mary: .135, nipharie: .017 };
+  const GIUA = ['noah', 'nipharie'], KHONG_MAT = ['noah', 'noel'], NHO = .05, PHONG = 1.07, DAY = 5; // DAY: số lát xếp thành bề dày
+  const NL = { clevia: 'Unlock', luke: 'Anomaly Sense', leon: 'Chain', riina: 'Parasol', silas: 'Gale', gerald: 'The Shadow', sylvie: 'Tether', vesper: 'Encore', noah: 'Myriad', noel: 'Twin Bond', sora: 'Arrest', sol: 'Dominion', selina: 'Understudy', viktor: 'Phantom Limb', lysandra: 'Counterweight', edgar: 'Steeped', joel: 'Blueprint', mary: 'Keepsake', dante: 'Titan', nipharie: 'Switchblade' };
+  // mặc định bật, trừ máy yếu thấy rõ hoặc người đã xin giảm chuyển động
+  let goc = 'anh/la3d/', lung = 'web-gioi-thieu/anh/', giu = false, bat = !EM.matches && !(navigator.deviceMemory < 4) && !(navigator.hardwareConcurrency < 4), cham = null, ds = [], chay = 0, cu = 0, dem = 0, tong = 0;
+  try { const v = localStorage.getItem(KEY); if (v) bat = v !== '0'; giu = v === '2'; } catch (e) {}
+  const kep = (x, a, b) => Math.max(a, Math.min(b, x)), CSS = `
+.l3{position:relative;display:block;container-type:inline-size;width:100%;aspect-ratio:5/7;perspective:calc(var(--w,200px)*4.2);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.l3 *{pointer-events:none}.l3 .l3-k img{position:absolute;display:block;width:100%;height:100%;-webkit-user-drag:none;max-width:none;object-fit:fill;margin:0;border-radius:0;box-shadow:none;transform:none;scale:none;filter:none;animation:none}
+.l3-k,.l3-k>*{position:absolute;inset:0}.l3-k{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.l3-bong{position:absolute;inset:4% 3% -5%;border-radius:8%;background:radial-gradient(closest-side,rgba(0,0,0,.85) 55%,transparent);will-change:transform}
+.l3-d{border-radius:5.5%/4%;background:color-mix(in srgb,var(--c) 60%,#17131a)}
+.l3-m,.l3-t,.l3-c,.l3-l{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.l3-m>*{position:absolute;inset:0}
+.l3-n{border-radius:5.5%/4%;overflow:hidden;background:#07040a}.l3 .l3-n img{inset:-7%;width:114%;height:114%;will-change:transform}
+.l3-n::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 9cqw 2cqw rgba(0,0,0,.75)}
+.l3-o{clip-path:inset(-14% 0 0 0 round 0 0 5.5cqw 5.5cqw)}
+.l3-o>i{position:absolute;inset:0;will-change:transform}
+.l3-g>i{will-change:transform}
+.l3 .l3-k .l3-mat{opacity:0;animation:l3Mat 7s ease-in-out infinite}@keyframes l3Mat{0%,58%,100%{opacity:0}66%,86%{opacity:1}}
+.l3-r{border-radius:5.5%/4%;box-shadow:inset 0 0 0 max(1.5px,1cqw) color-mix(in srgb,var(--c) 62%,#1a1016),inset 0 0 0 max(1.5px,1.3cqw) rgba(0,0,0,.45)}
+.l3-r::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:max(1.5px,1cqw);background:linear-gradient(105deg,transparent 30%,#fff 50%,transparent 70%) var(--gx,50%) 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75}
+/* đầu nhô khỏi khung: viền trên khuất sau tóc */
+.l3-s{border-radius:5.5%/4%;overflow:hidden}.l3-s::before{content:"";position:absolute;inset:0 -100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 49%,rgba(255,255,255,.03) 54%,transparent 60%);transform:translateX(var(--sx,0))}
+.l3-t{clip-path:inset(0 -9%)}.l3[data-l3=riina] .l3-t,.l3[data-l3=selina] .l3-t{clip-path:inset(0 round 5.5cqw)}
+.l3 .l3-t img{left:-8%;top:-15%;width:116%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.l3-y{border-radius:5.5%/4%;background:linear-gradient(transparent 58%,rgba(5,3,8,.8) 78%,rgba(5,3,8,.95))}
+.l3-c .ac-d{background:none;text-shadow:0 0 5px #000,0 0 5px #000,0 0 14px #000}
+.l3-c{border-radius:5.5%/4%}
+.l3.v2 .l3-t img{top:0}.l3.v2 .l3-y{background:linear-gradient(transparent 80%,rgba(11,16,18,.9) 97%)}
+.l3-ten,.l3-nl{position:absolute;font-family:"Literata",Georgia,serif;font-weight:400;line-height:1.2;white-space:nowrap}
+.l3-ten{left:6.4cqw;top:5cqw;font-size:6.6cqw;font-style:italic;letter-spacing:.04em;color:#F1ECE4;text-shadow:0 0 2.4cqw color-mix(in srgb,var(--c) 70%,transparent),0 0 1cqw #000}
+.l3-nl{right:6.4cqw;bottom:5.6cqw;font-size:max(9px,3.2cqw);letter-spacing:.28em;margin-right:-.28em;text-transform:uppercase;color:var(--c);text-shadow:0 0 1cqw #000,0 0 1.6cqw #000}
+.l3.ngu .l3-k,.l3.ngu .l3-bong{visibility:hidden}
+.l3-l{border-radius:5.5%/4%;overflow:hidden;background:#F3EFE7;transform:rotateY(180deg)}`;
+  function css() { if (document.getElementById('l3css')) return; const s = document.createElement('style'); s.id = 'l3css'; s.textContent = CSS; document.head.append(s); }
+  function html(k, chu = '', mau = '#8aa', o = {}) {
+    css(); const f = l => `${goc}${o.to || o.v2 ? '' : 'nho/'}${k}-${l}.webp`, to = o.to || o.v2, im = (l, c = '') => `<img ${c} src="${f(l)}" alt="" draggable="false" decoding="sync">`;
+    if (o.v2) chu = `<span class="l3-ten">${o.ten}</span><span class="l3-nl">${NL[k]}</span>${chu}`;
+    return `<div class="l3 ${o.v2 ? 'v2' : ''} ${o.cls || ''}" data-l3="${k}" ${o.quay ? 'data-quay' : ''} data-ry="${o.ry || 0}" style="--c:${mau}"><i class="l3-bong"></i><div class="l3-k">${o.quay ? `<div class="l3-l"><img src="${lung}${k}-lung.webp" alt=""></div>` : ''}${'<i class="l3-d"></i>'.repeat(to ? DAY : 2)}
+      <div class="l3-m"><div class="l3-n">${im('nen')}</div><div class="l3-r"></div>${GIUA.includes(k) ? `<div class="l3-g"><i style="position:absolute;inset:0">${im('giua')}</i></div>` : ''}<div class="l3-o"><i>${im('nguoi')}${to && !KHONG_MAT.includes(k) ? im('mat', 'class="l3-mat"') : ''}</i></div><div class="l3-y"></div><div class="l3-s"></div></div>
+      <div class="l3-t">${im('truoc')}</div><div class="l3-c">${chu}</div></div></div>`;
+  }
+  function gan(g) {
+    const them = [...g.querySelectorAll('.l3')]; if (g.matches && g.matches('.l3')) them.push(g);
+    them.forEach(e => {
+      if (e._l3) return; const o = { quay: e.hasAttribute('data-quay'), ry: +e.dataset.ry || 0 }, i = [...e.dataset.l3].reduce((a, c) => a * 3 + c.charCodeAt(0), 0) % 97; // nhịp đung đưa theo từng người, vẽ lại màn không bị khựng
+      const q = s => e.querySelector(s), k = e.dataset.l3;
+      const L = e._l3 = { e, k, i, o, K: q('.l3-k'), m: q('.l3-m'), nen: q('.l3-n img'), giua: q('.l3-g>i'), ng: q('.l3-o>i'), r: q('.l3-r'), s: q('.l3-s'), t: q('.l3-t'), c: q('.l3-c'), l: q('.l3-l'), b: q('.l3-bong'), d: [...e.querySelectorAll('.l3-d')], rx: 0, ry: 0, vy: 0, dx: 0, dy: 0, mat: 0, w: 0, hien: true, lan: 0 };
+      { const [x, y] = nhip(L, performance.now() / 1000); L.rx = x; L.ry = y; }
+      L.len = kep((.75 - (.75 - DINH[k]) * PHONG + NHO), 0, .09); // kéo lên bao nhiêu cho đầu nhô khỏi khung
+      const vi = v => { const r = e.getBoundingClientRect(); L.dx = kep((v.clientX - r.left) / r.width * 2 - 1, -1, 1); L.dy = kep((v.clientY - r.top) / r.height * 2 - 1, -1, 1); };
+      if (o.quay) {
+        e.style.touchAction = 'pan-y'; e.style.cursor = 'grab'; let x0 = 0, y0 = 0;
+        e.addEventListener('pointerdown', v => { L.nam = true; L.di = 0; x0 = v.clientX; y0 = v.clientY; L.vy = 0; e.setPointerCapture(v.pointerId); });
+        e.addEventListener('pointermove', v => { if (!L.nam) return; const d = v.clientX - x0; L.mat += d / L.w * 150; L.vy = d / L.w * 150; L.di += Math.abs(d) + Math.abs(v.clientY - y0); L.dy = kep(L.dy + (v.clientY - y0) / L.w * 2, -1, 1); x0 = v.clientX; y0 = v.clientY; });
+        const tha = () => { if (!L.nam) return; L.nam = false; L.dy = 0; L.mat = L.di < 6 ? Math.round(L.mat / 180) * 180 + 180 : Math.round((L.mat + L.vy * 6) / 180) * 180; };
+        e.addEventListener('pointerup', tha); e.addEventListener('pointercancel', tha);
+      } else {
+        e.addEventListener('pointermove', v => { vi(v); L.cham = true; }, { passive: true }); e.addEventListener('pointerdown', v => { vi(v); L.cham = true; }, { passive: true });
+        for (const n of ['pointerleave', 'pointerup', 'pointercancel']) e.addEventListener(n, () => { L.cham = false; });
+      }
+      mat.observe(e); co.observe(e); ds.push(L);
+    });
+    if (!chay) { cu = 0; chay = requestAnimationFrame(vong); }
+  }
+  const mat = new IntersectionObserver(v => v.forEach(x => { x.target._l3.hien = x.isIntersecting; x.target.classList.toggle('ngu', !x.isIntersecting); }), { rootMargin: '20%' });
+  const co = new ResizeObserver(v => v.forEach(x => { const L = x.target._l3, w = L.w = x.contentRect.width; if (!w) return; const day = w * .032; x.target.style.setProperty('--w', w + 'px');
+    L.d.forEach((e, i) => { e.style.transform = `translateZ(${(-day * (i + .5) / L.d.length).toFixed(2)}px)`; });
+    if (L.l) L.l.style.transform = `translateZ(${(-day - .2).toFixed(2)}px) rotateY(180deg)`;
+    L.t.style.transform = `translateZ(${(w * .06).toFixed(1)}px)`; L.c.style.transform = `translateZ(${(w * .075).toFixed(1)}px)`; }));
+  function nhip(L, t) {
+    const em = EM.matches ? 0 : 1, p = L.i * 1.9; let ty = L.mat + L.o.ry, tx = 0;
+    if (L.o.quay) { tx = -L.dy * 14 + (L.nam ? 0 : em * 3 * Math.cos(t * .62)); if (!L.nam) ty += em * 11 * Math.sin(t * .8 + p); }
+    else if (L.cham) { ty = L.mat + L.dx * 19; tx = -L.dy * 13; } else { ty += em * 9 * Math.sin(t * .8 + p); tx = em * 3.5 * Math.cos(t * .62 + p); }
+    return [tx, ty];
+  }
+  function ve(L, t, dt) {
+    const w = L.w, m = 1 - Math.exp(-dt * (L.nam ? 26 : 7)), [tx, ty] = nhip(L, t);
+    L.ry += (ty - L.ry) * m; L.rx += (tx - L.rx) * m;
+    const sy = Math.sin(L.ry * Math.PI / 180), sx = Math.sin(L.rx * Math.PI / 180), dich = z => `translate(${(sy * z * w).toFixed(2)}px,${(-sx * z * w).toFixed(2)}px)`;
+    L.K.style.transform = `rotateX(${L.rx.toFixed(2)}deg) rotateY(${L.ry.toFixed(2)}deg)`;
+    const truoc = Math.cos(L.ry * Math.PI / 180) > 0; if (truoc !== L.truoc) { L.truoc = truoc; for (const x of [L.m, L.t, L.c]) x.style.visibility = truoc ? '' : 'hidden'; } // iPhone: không chỉ dựa vào backface-visibility
+    if (truoc) {
+      L.nen.style.transform = dich(-.2); L.ng.style.transform = `translateY(${(-L.len * 100).toFixed(2)}%) ${dich(.085)} scale(${PHONG})`; if (L.giua) L.giua.style.transform = `${dich(.03)} scale(1.04)`;
+      L.r.style.setProperty('--gx', (50 + sy * 150).toFixed(1) + '%'); L.s.style.setProperty('--sx', (-sy * 42).toFixed(1) + '%');
+    }
+    L.b.style.transform = `translate(${(-sy * w * .16).toFixed(1)}px,${(w * .03 + sx * w * .1).toFixed(1)}px) scaleX(${(.35 + .65 * Math.abs(Math.cos(L.ry * Math.PI / 180))).toFixed(3)})`;
+  }
+  function vong(ts) {
+    ds = ds.filter(L => L.e.isConnected || (mat.unobserve(L.e), co.unobserve(L.e), false)); if (!ds.length) { chay = 0; return; }
+    const that = cu ? ts - cu : 16, dt = Math.min(.05, that / 1000); cu = ts;
+    for (const L of ds) if (L.hien && L.w) ve(L, ts / 1000, dt);
+    // (giu: máy thử giao diện đặt '2' vào KEY để không tự tắt)
+    // máy yếu: ba quãng một giây liền nhau dưới 24 khung/giây thì tự tắt
+    if (that < 400 && !document.hidden && !giu) { dem++; tong += that; if (tong > 1000) { L0 = tong / dem > 42 ? L0 + 1 : 0; dem = tong = 0; if (L0 >= 3) { L0 = 0; API.bat = false; if (cham) cham(); } } }
+    chay = requestAnimationFrame(vong);
+  }
+  let L0 = 0;
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('.l3') || n.querySelector('.l3'))) gan(n); }).observe(document.documentElement, { childList: true, subtree: true });
+  const API = { html, _ve: ve, giat(e, chieu = 1, manh = 1) { const L = e && e.querySelector('.l3') && e.querySelector('.l3')._l3; if (L && !EM.matches) { L.rx += 16 * manh * chieu; L.ry += 14 * manh; } }, lat(e, ngua) { const L = e._l3; if (L) L.mat = ngua === undefined ? Math.round(L.mat / 180) * 180 + 180 : ngua ? 0 : 180; },
+    get bat() { return bat; }, set bat(v) { bat = v; L0 = 0; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} }, set khiCham(f) { cham = f; }, set duong(d) { [goc, lung] = d; } };
+  return API;
+})();
+
+</script>
+<script>
 'use strict';
 const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.56.1';
+const GAME_VERSION = '0.57';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2808,7 +2933,7 @@ async function animPhase(T, st, r, hpFinal) {
     const c = cardOf(i), bt = $app.querySelector('.tn'); lop(i, big ? 'dau2' : 'dau', big ? 620 : 420);
     if (bt) { bt.classList.remove('hitshk', 'hitshk2'); void bt.offsetWidth; bt.classList.add(big ? 'hitshk2' : 'hitshk'); }
     if (kind === 'g') { gan(i, 'boomr g', '', 520); return; }
-    gan(i, 'sls' + (big ? ' lon' : ''), '', 520); TRAN3D.vo(c, big);
+    gan(i, 'sls' + (big ? ' lon' : ''), '', 520); TRAN3D.vo(c, big); THE3D.giat(c, i === myIdx ? 1 : -1, big ? 1.7 : 1);
     const f = document.createElement('div'); f.className = 'hitfl' + (big ? ' crit' : ''); if (c) { const q = c.getBoundingClientRect(); f.style.setProperty('--x', q.left + q.width / 2 + 'px'); f.style.setProperty('--y', q.top + q.height / 2 + 'px'); } document.body.appendChild(f); setTimeout(() => f.remove(), 500);
   };
   // lá lao về phía lá kia rồi về chỗ; ms = lúc chạm
@@ -3208,13 +3333,30 @@ function crackSvg(n) {
   for (let i = 0; i < Math.min(n, ps.length); i++) s += `<path d="${ps[i]}" stroke="#E0505C" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/>`;
   return s + '</svg>';
 }
+// 0.57 (Clair 28/12): lá nhân vật 3D, bật tắt được. Ruột lá đổi theo THE3D.bat, vỏ .ac giữ nguyên nên các màn khác không phải biết gì.
+const acArt = k => `<div class="ac-art"><img src="anh/card-${k}.webp" alt="${D.CHARS[k].ten}" draggable="false"><img class="ac-mat" src="anh/card-${k}-mat.webp" alt="" draggable="false" style="--ed:${(Object.keys(D.CHARS).indexOf(k) * 1.7).toFixed(1)}s"></div>`;
+const acRuot = (k, chu) => THE3D.bat ? THE3D.html(k, chu, MAU[k]) : acArt(k) + chu;
+// lá to in sẵn tên (sảnh, màn trận, tấm nhân vật): tắt thì là tranh phẳng như cũ
+function laTo(k, o = {}) {
+  const d = `data-to="${k}" data-o='${JSON.stringify(o)}'`;
+  return THE3D.bat ? THE3D.html(k, '', MAU[k], { v2: true, ten: D.CHARS[k].ten, ...o }).replace('<div ', `<div ${d} `) : `<img ${o.cls ? `class="${o.cls}" ` : ''}${d} src="web-gioi-thieu/anh/${k}.webp" alt="${o.cls ? '' : D.CHARS[k].ten}" draggable="false">`;
+}
+// đổi ngay mọi lá đang có trên màn, khỏi vẽ lại màn
+function datThe3d(v) {
+  THE3D.bat = v;
+  document.querySelectorAll('.ac[data-ch]').forEach(e => { const c = e.querySelector('.l3-c'), a = e.querySelector('.ac-art'); if (a) a.remove(); e.innerHTML = acRuot(e.dataset.ch, (c || e).innerHTML); e.classList.toggle('l3c', v); });
+  document.querySelectorAll('[data-to]').forEach(e => { e.outerHTML = laTo(e.dataset.to, JSON.parse(e.dataset.o)); });
+  document.querySelectorAll('[data-the3d]').forEach(e => { e.setAttribute('aria-checked', v); if (!e.classList.contains('t8-3d')) e.textContent = theTxt(); });
+}
+const theTxt = () => 'Thẻ 3D: ' + (THE3D.bat ? 'bật' : 'tắt');
+document.addEventListener('click', e => { if (e.target.closest('[data-the3d]')) datThe3d(!THE3D.bat); });
+THE3D.khiCham = () => { datThe3d(false); toast('Máy hơi chậm, thẻ đã chuyển về bản phẳng', 2600); };
 function artCard(k, o = {}) {
   const c = D.CHARS[k], ban = o.face === 'ban';
   const num = (v, base) => v == null || v === base ? `<b>${base}</b>` : `<b class="${v > base ? 'up' : 'dn'}">${v}</b>`;
-  return `<div class="ac ${o.side || ''} ${o.cls || ''}" style="--c:${MAU[k]}" ${o.attr || ''}>
-    <div class="ac-art"><img src="anh/card-${k}.webp" alt="${c.ten}" draggable="false"><img class="ac-mat" src="anh/card-${k}-mat.webp" alt="" draggable="false" style="--ed:${(Object.keys(D.CHARS).indexOf(k) * 1.7).toFixed(1)}s"></div>
-    ${o.unit ? '' : `<span class="ac-st">${starsHtml(c.cost)}</span>`}${o.unit && o.mine ? crackSvg(o.unit.fear) : ''}
-    <div class="ac-d"><span class="ac-nm">${c.ten}</span>${ban ? `<div class="ac-ban">${esc(c.ban[0])}</div>` : `<div class="ac-so"><span><small>ATK</small>${num(o.atk, c.atk)}</span><span><small>DEF</small>${num(o.def, c.def)}</span><span><small>SPD</small>${num(o.spd, c.spd)}</span></div>`}</div>
+  return `<div class="ac ${THE3D.bat ? 'l3c' : ''} ${o.side || ''} ${o.cls || ''}" data-ch="${k}" style="--c:${MAU[k]}" ${o.attr || ''}>
+    ${acRuot(k, `${o.unit ? '' : `<span class="ac-st">${starsHtml(c.cost)}</span>`}${o.unit && o.mine ? crackSvg(o.unit.fear) : ''}
+    <div class="ac-d"><span class="ac-nm">${c.ten}</span>${ban ? `<div class="ac-ban">${esc(c.ban[0])}</div>` : `<div class="ac-so"><span><small>ATK</small>${num(o.atk, c.atk)}</span><span><small>DEF</small>${num(o.def, c.def)}</span><span><small>SPD</small>${num(o.spd, c.spd)}</span></div>`}</div>`)}
   </div>`;
 }
 function eqChips(eq, rmIdx, showEmpty, hideHid) { // hideHid: lá của bên kia, lá úp chỉ hiện dấu ?
@@ -3374,7 +3516,7 @@ function infoChar(k, u, mine, team) {
   for (const L of D.LINKS.filter(L => L.members.includes(k))) dong.push([!!(fx && fx.links.includes(L.id)), `<div class="hs-l">${mat(L.members, team)}<div><h3>${esc(L.ten)}</h3>${moDep(L.mo)}</div></div>`]);
   const hai = phs.length > 1 ? `<p class="muted">${esc(c.ten)} thuộc hai phe: ${c.both ? 'ăn buff của cả hai.' : 'ăn buff của phe đông hơn trong đội, bằng nhau thì AWD.'}</p>` : '';
   const co = dong.filter(x => x[0]).map(x => x[1]).join(''), chua = dong.filter(x => !x[0]).map(x => x[1]).join('');
-  sheet(`<div class="hs" style="--c:${MAU[k]}"><div class="hs-t"><img class="hs-a" src="web-gioi-thieu/anh/${k}.webp" alt=""><div>
+  sheet(`<div class="hs" style="--c:${MAU[k]}"><div class="hs-t">${laTo(k, { cls: 'hs-a', quay: true })}<div>
     <h2>${c.ten}</h2><p class="hs-p">${c.he} · ${esc(phs.map(x => D.PHE[x].ten).join(' + '))} · Cost ${c.cost}</p>
     ${['hp', 'atk', 'def', 'spd'].map(x => `<div class="hs-s"><small>${x.toUpperCase()}</small><i style="--p:${(c[x] / CS_MAX[x]).toFixed(2)}"></i><b>${c[x]}</b></div>`).join('')}
     <div class="hs-c">${fit(c.thuan, 1)}${fit(c.nghich, 0)}</div>
@@ -3464,7 +3606,7 @@ const hinhTxt = () => 'Hình 3D: ' + (TRAN3D.nhe ? 'nhẹ' : 'đầy đủ');
 function hinhBind(el) { const b = el.querySelector('[data-hinh]'); if (b) b.onclick = () => { TRAN3D.nhe = !TRAN3D.nhe; b.textContent = hinhTxt(); }; }
 TRAN3D.khiCham = () => toast('Máy hơi chậm, màn trận đã chuyển sang bản nhẹ', 2600);
 function menu() {
-  sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button>${TRAN_CUOI ? '<button class="btn" data-tc>Diễn biến trận vừa rồi</button>' : ''}<button class="btn" data-l>Nhật ký ván</button><button class="btn" data-am="nhac">Nhạc nền: ${AM.nhac ? 'bật' : 'tắt'}</button><button class="btn" data-am="sfx">Tiếng đánh: ${AM.sfx ? 'bật' : 'tắt'}</button><button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-q>Bỏ ván, về màn đầu</button>`, (el, close) => {
+  sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button>${TRAN_CUOI ? '<button class="btn" data-tc>Diễn biến trận vừa rồi</button>' : ''}<button class="btn" data-l>Nhật ký ván</button><button class="btn" data-am="nhac">Nhạc nền: ${AM.nhac ? 'bật' : 'tắt'}</button><button class="btn" data-am="sfx">Tiếng đánh: ${AM.sfx ? 'bật' : 'tắt'}</button><button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button><button class="btn" data-q>Bỏ ván, về màn đầu</button>`, (el, close) => {
     hinhBind(el);
     el.querySelectorAll('[data-am]').forEach(b => b.onclick = () => { const k = b.dataset.am; if (k === 'nhac') setNhac(!AM.nhac); else { AM.sfx = !AM.sfx; saveAm(); } b.textContent = (k === 'nhac' ? 'Nhạc nền: ' : 'Tiếng đánh: ') + (AM[k] ? 'bật' : 'tắt'); });
     el.querySelector('[data-r]').onclick = () => { close(); rulesSheet(); };
@@ -3509,14 +3651,14 @@ function startScreen() {
   let saved = null; try { saved = JSON.parse(migCards(localStorage.getItem(SAVE_KEY)) || 'null'); } catch (e) {}
   const cont = saved && saved.G && !saved.G.over;
   $app.innerHTML = `<div class="t8 sanh"><i class="tn-tr"></i><img class="t8-logo" src="anh/ui7/dau-tran.webp" alt="ARTOS DEADLY CARD">
-  <div class="t8-fan">${['luke', 'clevia', 'leon'].map(k => `<img src="web-gioi-thieu/anh/${k}.webp" alt="${D.CHARS[k].ten}" draggable="false">`).join('')}</div>
+  <div class="t8-fan">${['luke', 'clevia', 'leon'].map((k, i) => laTo(k, { ry: 14 - 14 * i })).join('')}</div>
   <div class="t8-menu">
     ${cont ? `<button class="t8-main" data-c>Chơi tiếp<small>ván đang dở, lượt ${saved.G.turn + 1}</small></button>` : ''}
     <button class="t8-main ${cont ? 't8-alt' : ''}" data-n>Ván mới<small>đấu với máy</small></button>
     <button class="t8-main t8-friend" data-f>Đấu với bạn<small>phòng online bằng mã 4 chữ</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>Hướng dẫn</button><button class="t8-hex" data-g>Bộ sưu tập</button></div>
     <div class="t8-row"><button class="t8-hex" data-r>Luật chơi</button><button class="t8-hex" data-tl>Tier list</button></div>
-  </div><p class="t8-ver">Bản chơi thử ${GAME_VERSION} · © Clair · All rights reserved</p></div>`;
+  </div><button class="t8-3d" data-the3d role="switch" aria-checked="${THE3D.bat}">Thẻ 3D<i></i></button><p class="t8-ver">Bản chơi thử ${GAME_VERSION} · © Clair · All rights reserved</p></div>`;
   TRAN3D.gan($app.firstElementChild, 2, 10, '');
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); }; // lần đầu: lý thuyết + ván tập rồi mới chọn đội
@@ -5716,7 +5858,7 @@ function fighter(s, st, mine, orig, hp, dao, the, giu) { // the: thế vừa ra 
   return `<div class="tn-f ${mine ? 'bot' : 'top'}" style="--c:${MAU[s.char]}">
     <div class="tn-i"><div class="tn-hp" style="--p:${(v / s.maxHp).toFixed(3)}"><b>${v}</b><small>/ ${s.maxHp}</small><i></i></div>
       <div class="tn-so">${so('ATK', D.effAtk(s, st), c.atk)}${so('DEF', D.effDef(s, st), c.def)}${so('SPD', D.effSpd(s, o, st), c.spd)}</div>${nhanh}</div>
-    <div class="tn-c ${v ? '' : 'guc'}" data-bi="${s.char}"><img src="web-gioi-thieu/anh/${s.char}.webp" alt="${c.ten}" draggable="false">${dao ? '<img class="dao-cho" src="anh/tran/phi-tieu.webp" alt="" draggable="false">' : ''}${the != null ? `<div class="stb giu ${'agd'[the]}">${['ATTACK', 'GUARD', 'DODGE'][the]}</div>` : ''}${v ? ttHtml(s, o, st, !mine, giu) : ''}</div>
+    <div class="tn-c ${v ? '' : 'guc'}" data-bi="${s.char}">${laTo(s.char, { ry: mine ? 9 : -9 })}${dao ? '<img class="dao-cho" src="anh/tran/phi-tieu.webp" alt="" draggable="false">' : ''}${the != null ? `<div class="stb giu ${'agd'[the]}">${['ATTACK', 'GUARD', 'DODGE'][the]}</div>` : ''}${v ? ttHtml(s, o, st, !mine, giu) : ''}</div>
     <div class="tn-e"><div class="tn-tim">${heartsHtml(orig.lives)}</div>${slotsHtml(orig, s, mine ? 'me' : 'opp')}${buff ? `<p class="bf">Tác động: ${esc(buff)}</p>` : ''}</div>
   </div>`;
 }
@@ -5747,7 +5889,7 @@ function battleView(T, st, o) {
     <div class="tn-ctl" style="--c:${MAU[me.table]}"><button class="tn-sk ${sk.cls}" style="--tre:${sk.tre || 0}ms" data-bskill><span class="sk-o"><img src="anh/nv-${me.table}.webp" alt="">${sk.cls.startsWith('khoa') ? SK_KHOA : ''}</span><span>${sk.chu}</span></button>${ctl}</div>
   </div>`;
   TRAN3D.gan($app.firstElementChild, ph, mx, sceneBg(sc.id));
-  $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}<button class="btn" data-hinh>${hinhTxt()}</button>`, hinhBind);
+  $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}<button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button>`, hinhBind);
   $app.querySelectorAll('[data-ci]').forEach(el => el.onclick = () => cardInfo(el.dataset.ci));
   $app.querySelectorAll('[data-bi]').forEach(el => el.onclick = () => { const toi = !!el.closest('.bot'); infoChar(el.dataset.bi, toi ? origMe : origOpp, toi, doiCua(G.sides[toi ? hi : 1 - hi])); });
   $app.querySelectorAll('[data-tt]').forEach(el => el.onclick = e => { e.stopPropagation(); ttSheet(st[el.dataset.tt], st); });
