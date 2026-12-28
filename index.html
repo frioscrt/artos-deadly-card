@@ -9,6 +9,9 @@
 <title>ARTOS DEADLY CARD</title>
 <link rel="icon" type="image/png" sizes="16x16" href="anh/icon/tab-16.png"><link rel="icon" type="image/png" sizes="32x32" href="anh/icon/tab-32.png"><link rel="icon" type="image/png" sizes="48x48" href="anh/icon/tab-48.png"><link rel="icon" type="image/png" sizes="192x192" href="anh/icon/man-hinh-192.png">
 <link rel="apple-touch-icon" href="anh/icon/man-hinh-180.png">
+<script>/* ba lá ở sảnh: tải trước mọi thứ khác */
+(() => { let v = null; try { v = localStorage.getItem('artos-deadly-card-the3d'); } catch (e) {} const ba = ['clevia', 'luke', 'leon'];
+  for (const h of v === '0' ? ba.map(k => `web-gioi-thieu/anh/${k}.webp`) : ba.flatMap(k => ['nguoi', 'truoc', 'nen'].map(l => `anh/la3d/${k}-${l}.webp`))) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = h; l.fetchPriority = 'high'; document.head.append(l); } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -735,7 +738,7 @@ body{min-height:100dvh}
 #tr3.mo .tr-tr{background-position:100% 0}
 .tr-dan{background:url(anh/tran/dan.webp) center/contain no-repeat;width:calc(var(--td) * 2.5);aspect-ratio:2/1.4;translate:-50% -50%;animation:danTroi 9s ease-in-out infinite alternate}
 @keyframes danTroi{from{transform:rotate(-3deg) scale(.98)}to{transform:rotate(4deg) scale(1.03)}}
-#tr3.ba .tr-tr,#tr3.ba .tr-dan{opacity:0;animation:none}
+#tr3.ba .tr-tr,#tr3.ba .tr-dan{opacity:0;visibility:hidden;animation:none;transition:opacity .5s,visibility 0s .5s}
 .tr-truoc{position:fixed;inset:0;width:100%;height:100%;z-index:44;pointer-events:none}
 body:has(.tn){overflow:hidden}
 #app:has(.tn){max-width:none;padding:0;margin:0}
@@ -2426,7 +2429,7 @@ gl_FragColor=vec4(c*(1.1+b),1.);}`;
     g.addColorStop(0, 'rgba(255,60,75,.8)'); g.addColorStop(.45, 'rgba(210,25,50,.32)'); g.addColorStop(1, 'rgba(120,0,20,0)'); k.fillStyle = g; k.fillRect(0, 0, 128, 128);
     S.quang = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(q), depthWrite: false, blending: T.AdditiveBlending })); S.sc.add(S.quang);
     // đàn thẻ chức năng: 35 lá trong một tấm tranh 6 × 6
-    const mt = new T.MeshBasicMaterial({ map: nap('web-gioi-thieu/anh/la.webp'), side: T.DoubleSide }); S.dan = [];
+    const mt = new T.MeshBasicMaterial({ map: nap('anh/tran/la.webp'), side: T.DoubleSide }); S.dan = [];
     for (let i = 0; i < 35; i++) { const e = new T.PlaneGeometry(.46, .664), a = e.attributes.uv, cx = i % 6, cy = Math.floor(i / 6); for (let j = 0; j < 4; j++) a.setXY(j, (cx + a.getX(j)) / 6, 1 - (cy + 1 - a.getY(j)) / 6); const m = new T.Mesh(e, mt); S.sc.add(m); S.dan.push(m); }
     S.R = 1; S.c = [0, 0]; S.pha = 0; S.nhanh = S.nhanhD = 0; S.goc = 0; S.rung = 0; S.sang = 0;
   }
@@ -2496,9 +2499,12 @@ gl_FragColor=vec4(c*(1.1+b),1.);}`;
     }
     if (S && !nhe && !loi) chay = requestAnimationFrame(vong); else chay = setTimeout(() => vong(performance.now()), 400);
   }
+  // tranh trên màn tải trước, trăng 3D (thư viện + tranh, cả MB) tải sau; chờ lâu nhất 8 giây
+  const choTranh = async () => { const t0 = performance.now(); await new Promise(r => setTimeout(r, 60)); while (performance.now() - t0 < 8000 && [...document.images].some(i => !i.complete)) await new Promise(r => setTimeout(r, 120)); };
+  let dangDung = false;
   async function dung3d() {
-    if (S || nhe || loi) return;
-    try { await tai(); T = window.THREE; if (S || nhe) return; dungSau(); datTrang(); } catch (e) { loi = true; S = null; }
+    if (S || nhe || loi || dangDung) return; dangDung = true;
+    try { await choTranh(); await tai(); T = window.THREE; if (S || nhe) return; dungSau(); datTrang(); } catch (e) { loi = true; S = null; } finally { dangDung = false; }
   }
   function datNhe(v, luu = true) { nhe = v; if (luu) try { localStorage.setItem(KEY, v ? 'nhe' : 'du'); } catch (e) {} if (host) host.classList.toggle('ba', false); if (!v) { cham2 = dem = cham = 0; if (tn && tn.isConnected) dung3d(); } }
   const co3 = () => S && !nhe && !loi;
@@ -2642,8 +2648,9 @@ const THE3D = (() => {
 <script>
 // Thẻ function và vũ khí (28/12/2026). Lá đứng im: mặt thẻ là khung kim loại dựng khối bằng code (anh/mat-the.js) chụp sẵn thành ảnh nét; chỉ món đồ bên trong là mô hình 3D xoay, thò được ra ngoài khung.
 // Không dùng WebGL: món đồ chụp sẵn nhiều góc (anh/do3d/, làm bằng anh/lam-do-3d.py), mỗi lá chỉ vẽ lại đúng một canvas, tối đa 30 lần một giây.
+// Chỉ lá cỡ 'vua' và 'to' mới xoay (0.58.1). Lá 'nho' là hình đứng im: trên tay, trên bàn có cả chục lá cùng lúc, tấm nhiều góc của chừng đó lá làm iPhone tải lâu, hết bộ nhớ hình rồi giật.
 //   DO3D.html(mã, tên, màu 'do' | 'xanh', { co, kieu, phu, tinh, cls, the, attr })   co = 'nho' (mặc định, lá trên tay, trên bàn) | 'vua' (lá rút, lá lật) | 'to' (xem to, kéo ngang để xoay); kieu = 'manh' (mặc định) | 'hoc' | 'trang' | 'luc' | 'kinh' | 'khoa'; phu = dòng nhỏ; tinh = hình đứng im (tắt 3D, máy yếu); the = tên thẻ HTML
-//   DO3D.KIEU: tên sáu mặt thẻ. DO3D.mat: mặt đang chọn, nhớ trong máy. Tranh tấm chỉ tải khi lá hiện trên màn và tự bỏ bớt khi nhiều quá, để điện thoại khỏi hết bộ nhớ.
+//   DO3D.KIEU: tên sáu mặt thẻ. DO3D.mat: mặt đang chọn, nhớ trong máy. Tranh tấm chỉ tải khi lá hiện trên màn, lá rời trang thì dừng tải và trả lại bộ nhớ ngay.
 'use strict';
 const DO3D = (() => {
   const VUNG = 1.19, TY = .385, EM = matchMedia('(prefers-reduced-motion:reduce)');
@@ -2659,23 +2666,26 @@ const DO3D = (() => {
 .d3-ten:has(small) b{font-size:12.4cqw}.d3.to .d3-ten:has(small){padding-top:1.6cqw}.d3.nho .d3-ten small{display:none}.d3.nho .d3-ten b{font-size:15.5cqw;filter:none}`;
   function css() { if (document.getElementById('d3css')) return; const s = document.createElement('style'); s.id = 'd3css'; s.textContent = CSS; document.head.append(s); }
   function html(k, ten, mau = 'xanh', o = {}) {
-    css(); const g = KIEU[o.kieu] ? o.kieu : matThe, co = o.co || 'nho', the = o.the || 'div';
-    return `<${the} class="d3 ${co} ${o.cls || ''}" data-d3="${k}" data-co="${co}" ${o.attr || ''} ${o.tinh ? 'data-tinh' : ''} style="--d3n:${MAU[mau].net}"><img src="${goc}do3d/${co === 'nho' ? 'nho/' : ''}mat-${g}-${mau}.webp" alt="" draggable="false"><img class="d3-mon" src="${goc}do3d/dung/${k}.webp" alt="" draggable="false">${o.tinh ? '' : '<canvas></canvas>'}<span class="d3-ten ${g}"><b>${ten}</b>${o.phu ? `<small>${o.phu}</small>` : ''}</span></${the}>`;
+    css(); const g = KIEU[o.kieu] ? o.kieu : matThe, co = o.co || 'nho', the = o.the || 'div', im = o.tinh || co === 'nho';
+    return `<${the} class="d3 ${co} ${o.cls || ''}" data-d3="${k}" data-co="${co}" ${o.attr || ''} ${im ? 'data-tinh' : ''} style="--d3n:${MAU[mau].net}"><img src="${goc}do3d/${co === 'nho' ? 'nho/' : ''}mat-${g}-${mau}.webp" alt="" draggable="false"><img class="d3-mon" src="${goc}do3d/dung/${k}.webp" alt="" draggable="false">${im ? '' : '<canvas></canvas>'}<span class="d3-ten ${g}"><b>${ten}</b>${o.phu ? `<small>${o.phu}</small>` : ''}</span></${the}>`;
   }
   // ----- món đồ -----
-  // [cỡ khung, số cột, số khung, góc lớn nhất, thư mục, số tấm giữ trong máy]
-  const TAM = { to: [420, 7, 41, 50, '', 2], vua: [330, 5, 21, 25, 'vua/', 6], nho: [240, 5, 21, 25, 'nho/', 16] };
+  // [cỡ khung, số cột, số khung, góc lớn nhất, thư mục]
+  const TAM = { to: [420, 7, 41, 50, ''], vua: [330, 5, 21, 25, 'vua/'] };
+  // bung sẵn thành ImageBitmap: thẻ <img> thì iPhone hay bỏ bản đã bung rồi bung lại giữa lúc vẽ, giật cả màn
   function tai(L) {
-    const f = `${goc}do3d/${L.T[4]}${L.k}.webp`; let o = kho[f];
-    if (!o) { const im = new Image(); o = kho[f] = { im, ok: false, T: L.T }; im.src = f; (im.decode ? im.decode() : new Promise(r => { im.onload = r; })).then(() => { o.ok = true; }, () => { delete kho[f]; }); }
-    o.luc = performance.now(); return o;
+    const f = `${goc}do3d/${L.T[4]}${L.k}.webp`; if (kho[f]) return kho[f];
+    const o = kho[f] = { im: null, ok: false, dung: new AbortController() };
+    fetch(f, { signal: o.dung.signal }).then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b)).then(im => { if (o.bo) return im.close(); o.im = im; o.ok = true; }).catch(() => { if (kho[f] === o) o.hong = true; }); // hỏng thì để hình đứng im
+    return o;
   }
-  // bỏ bớt tấm lâu không dùng: chỉ tấm không còn lá nào trên màn cần tới
-  function don() { const dung = new Set(ds.filter(L => L.hien).map(L => L.im)); for (const T of Object.values(TAM)) { const m = Object.keys(kho).filter(f => kho[f].T === T).sort((a, b) => kho[b].luc - kho[a].luc); for (const f of m.slice(T[5])) if (!dung.has(kho[f])) { for (const L of ds) if (L.im === kho[f]) L.im = null; delete kho[f]; } } }
+  // tấm không còn lá nào trên trang cần tới: dừng tải, trả bộ nhớ
+  function don() { const dung = new Set(ds.map(L => L.im)); for (const f in kho) { const o = kho[f]; if (dung.has(o)) continue; o.bo = true; if (o.ok) o.im.close(); else o.dung.abort(); delete kho[f]; } }
+  const roi = L => { mat.unobserve(L.e); L.x.canvas.width = L.x.canvas.height = 0; L.e._d3 = null; };
   function gan(g) {
     const them = [...g.querySelectorAll('.d3')]; if (g.matches && g.matches('.d3')) them.push(g);
     them.forEach(e => {
-      const cv = e.querySelector('canvas'); if (e._d3 || !cv) return; const k = e.dataset.d3, to = e.dataset.co === 'to', T = TAM[e.dataset.co] || TAM.nho; cv.width = cv.height = T[0]; e.classList.remove('co');
+      const cv = e.querySelector('canvas'); if (e._d3 || !cv) return; const k = e.dataset.d3, to = e.dataset.co === 'to', T = TAM[e.dataset.co]; if (!T) return; cv.width = cv.height = T[0]; e.classList.remove('co');
       const L = e._d3 = { e, k, to, T, tinh: EM.matches, i: [...k].reduce((a, c) => a * 3 + c.charCodeAt(0), 0) % 97, x: cv.getContext('2d'), im: null, g: null, them: 0, v: 0, hien: false, da: null };
       if (to) { // kéo ngang: món đồ xoay theo tay, thả ra thì từ từ về
         e.style.touchAction = 'pan-y'; e.style.cursor = 'grab'; let x0 = 0;
@@ -2694,11 +2704,11 @@ const DO3D = (() => {
     const a = Math.min(n - 1, Math.floor(f + 1e-6)), k = f - a, x = L.x, v = i => x.drawImage(L.im.im, i % cot * co, Math.floor(i / cot) * co, co, co, 0, y, co, co); x.clearRect(0, 0, co, co); x.globalAlpha = 1; v(a); if (k > .01 && a < n - 1) { x.globalAlpha = k; v(a + 1); }
   }
   // máy yếu: ba giây liền dưới 24 khung/giây thì báo để trang chuyển sang hình đứng im
-  let dem = 0, tong = 0, cham = 0, bao = null, truoc = 0, quet = 0;
+  let dem = 0, tong = 0, cham = 0, bao = null, truoc = 0;
   function vong(ts) {
-    ds = ds.filter(L => L.e.isConnected || (mat.unobserve(L.e), false)); if (!ds.length) { chay = 0; return; } chay = requestAnimationFrame(vong);
+    const n0 = ds.length; ds = ds.filter(L => L.e.isConnected || (roi(L), false)); if (ds.length < n0) don(); if (!ds.length) { chay = 0; return; } chay = requestAnimationFrame(vong);
     const that = truoc ? ts - truoc : 16; truoc = ts; if (bao && that < 400 && !document.hidden) { dem++; tong += that; if (tong > 1000) { cham = tong / dem > 42 ? cham + 1 : 0; dem = tong = 0; if (cham >= 3) { cham = 0; bao(); } } }
-    if (ts - quet > 1500) { quet = ts; don(); } if (cu && ts - cu < 30) return; const dt = Math.min(.08, cu ? (ts - cu) / 1000 : .03); cu = ts; for (const L of ds) if (L.hien) { if (!L.im) L.im = tai(L); ve(L, ts / 1000, dt); }
+    if (cu && ts - cu < 30) return; const dt = Math.min(.08, cu ? (ts - cu) / 1000 : .03); cu = ts; for (const L of ds) if (L.hien) { if (!L.im) L.im = tai(L); ve(L, ts / 1000, dt); }
   }
   new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('.d3') || n.querySelector('.d3'))) gan(n); }).observe(document.documentElement, { childList: true, subtree: true });
   return { html, KIEU, get mat() { return matThe; }, set mat(v) { if (!KIEU[v]) return; matThe = v; try { localStorage.setItem(KHOA_MAT, v); } catch (e) {} }, set duong(d) { goc = d; }, set khiCham(f) { bao = f; } };
@@ -2711,7 +2721,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.58';
+const GAME_VERSION = '0.58.1';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
