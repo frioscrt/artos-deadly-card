@@ -3747,7 +3747,7 @@ function startScreen() {
     <button class="t8-main t8-friend" data-f>Đấu với bạn<small>phòng online bằng mã 4 chữ</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>Hướng dẫn</button><button class="t8-hex" data-g>Bộ sưu tập</button></div>
     <div class="t8-row"><button class="t8-hex" data-r>Luật chơi</button><button class="t8-hex" data-tl>Tier list</button></div>
-  </div><button class="t8-3d" data-the3d role="switch" aria-checked="${THE3D.bat}">Thẻ 3D<i></i></button><p class="t8-ver">Bản chơi thử ${GAME_VERSION} · © Clair · All rights reserved</p></div>`;
+  </div><button class="t8-3d" data-the3d role="switch" aria-checked="${THE3D.bat}">Thẻ 3D<i></i></button><p class="t8-ver">Version ${GAME_VERSION} · © Clair · All rights reserved</p></div>`;
   TRAN3D.gan($app.firstElementChild, 2, 10, '');
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); }; // lần đầu: lý thuyết + ván tập rồi mới chọn đội
