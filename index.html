@@ -1068,7 +1068,7 @@ body:has(.sanh){padding:0}
 .t8-hd,.bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 14px 58px;font-family:var(--so)}
 .t8-hd::before,.bar::before{content:"";position:absolute;z-index:-1;left:50%;top:0;bottom:0;width:100vw;translate:-50% 0;background:linear-gradient(#1d0813 72%,transparent)}body{overflow-x:clip}
 .t8-hd h1,.bar .t{flex:1;margin:0;font:600 clamp(26px,7vw,40px)/1.1 var(--so);letter-spacing:0;color:#fff;text-align:left}
-.t8-hd b{font-size:clamp(22px,6vw,32px);line-height:1;font-weight:600;white-space:nowrap}.bar{font-size:17px}.bar .btn{order:3}.bar .muted{order:2}
+.t8-hd b{font-size:clamp(22px,6vw,32px);line-height:1;font-weight:600;white-space:nowrap}.bar{font-size:17px}.bar .btn{order:3}.t8-hd .btn{flex:none;white-space:nowrap}.bar .muted{order:2}
 body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-right:0}
 .t8-trg{position:absolute;z-index:-1;top:0;right:0;width:min(74vw,520px);aspect-ratio:1;overflow:hidden;pointer-events:none;opacity:.36;-webkit-mask-image:linear-gradient(90deg,transparent,#000 75%);mask-image:linear-gradient(90deg,transparent,#000 75%)}.t8-trg::before{content:"";position:absolute;left:24%;top:-24%;width:100%;height:100%;background:url(anh/tran/nhe.webp) 0 0/1100% 100% no-repeat}
 .t8-steps{display:flex;gap:18px;margin:0 0 10px;font-size:17px;color:#A89CA8}.t8-steps i{font-style:normal;margin-right:5px}.t8-steps .on{color:#fff;border-bottom:2px solid #FF5A6E}.t8-steps .done{color:#9DFFB4}
@@ -1142,7 +1142,6 @@ body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-
 .net-mode .on{background:rgba(125,22,38,.62);color:#fff;box-shadow:inset 0 0 0 1.5px #FF5A6E}
 .net-tm{display:flex;align-items:center;gap:8px;font-size:17px}.net-box{display:flex;gap:10px;align-items:center;margin:6px 0}.net-box .net-code{width:112px;flex:none;margin:0;text-align:center;font-size:26px;text-transform:uppercase}.net-box .t8-hex{margin:0;min-height:50px}
 .net-or{text-align:center;color:#8f8690}.net-msg{text-align:center;font-size:18px}.net-msg .t8-hex{display:inline-flex;margin-top:10px}.net-big{display:block;font-size:76px;line-height:1;letter-spacing:.1em;color:#fff}
-.net-back{display:block;margin:20px auto;border:0;background:none;color:#D9CFD9;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .dr-turn{background:#1d0813;font:600 19px/1.3 var(--so)}.dr-side{border:0;background:rgba(255,255,255,.06)}.dr-side.act{box-shadow:inset 0 0 0 1.5px #FF5A6E}.dr-side>span,.dr-side>span b{font:600 16px/1.2 var(--so)}
 /* hướng dẫn */
 .hd-card{max-width:620px;margin:0 auto}.hd-card p{font:400 16.5px/1.5 "Literata",Georgia,serif;color:#DDD4DD;margin:10px 0}.hd-v{margin:14px 0}.hd-v.row3{display:flex;justify-content:center;gap:12px;--cw:min(28vw,170px)}
@@ -2721,7 +2720,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.58.1';
+const GAME_VERSION = '0.58.2';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3695,13 +3694,13 @@ const hinhTxt = () => 'Hình 3D: ' + (TRAN3D.nhe ? 'nhẹ' : 'đầy đủ');
 function hinhBind(el) { const b = el.querySelector('[data-hinh]'); if (b) b.onclick = () => { TRAN3D.nhe = !TRAN3D.nhe; b.textContent = hinhTxt(); }; }
 TRAN3D.khiCham = () => toast('Máy hơi chậm, màn trận đã chuyển sang bản nhẹ', 2600);
 function menu() {
-  sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button>${TRAN_CUOI ? '<button class="btn" data-tc>Diễn biến trận vừa rồi</button>' : ''}<button class="btn" data-l>Nhật ký ván</button><button class="btn" data-am="nhac">Nhạc nền: ${AM.nhac ? 'bật' : 'tắt'}</button><button class="btn" data-am="sfx">Tiếng đánh: ${AM.sfx ? 'bật' : 'tắt'}</button><button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button><button class="btn" data-mat-the>${matTxt()}</button><button class="btn" data-q>Bỏ ván, về màn đầu</button>`, (el, close) => {
+  sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button>${TRAN_CUOI ? '<button class="btn" data-tc>Diễn biến trận vừa rồi</button>' : ''}<button class="btn" data-l>Nhật ký ván</button><button class="btn" data-am="nhac">Nhạc nền: ${AM.nhac ? 'bật' : 'tắt'}</button><button class="btn" data-am="sfx">Tiếng đánh: ${AM.sfx ? 'bật' : 'tắt'}</button><button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button><button class="btn" data-mat-the>${matTxt()}</button>${nutSanhVan()}${NET.on || TUT ? '' : '<button class="btn" data-q>Bỏ ván này</button>'}`, (el, close) => {
     hinhBind(el);
     el.querySelectorAll('[data-am]').forEach(b => b.onclick = () => { const k = b.dataset.am; if (k === 'nhac') setNhac(!AM.nhac); else { AM.sfx = !AM.sfx; saveAm(); } b.textContent = (k === 'nhac' ? 'Nhạc nền: ' : 'Tiếng đánh: ') + (AM[k] ? 'bật' : 'tắt'); });
     el.querySelector('[data-r]').onclick = () => { close(); rulesSheet(); };
     const tc = el.querySelector('[data-tc]'); if (tc) tc.onclick = () => { close(); sheet(`<h2>Diễn biến</h2>${TRAN_CUOI}`); };
     el.querySelector('[data-l]').onclick = () => { close(); sheet(`<h2>Nhật ký</h2><div class="log">${G.log.map(l => `<p>${esc(l.kin || l.text.replace(/Fear \d+/g, 'Fear ?'))}</p>`).join('') || '<p class="muted">Chưa có lượt nào.</p>'}</div>`); };
-    el.querySelector('[data-q]').onclick = () => { close(); if (TUT) return tutQuit(); if (NET.on) { netSend('bye', 1); location.href = location.pathname; return; } localStorage.removeItem(SAVE_KEY); location.reload(); };
+    const q = el.querySelector('[data-q]'); if (q) q.onclick = () => { close(); localStorage.removeItem(SAVE_KEY); location.reload(); };
   });
 }
 function rulesSheet() {
@@ -4315,9 +4314,23 @@ function tlPreview(blob) {
   return close;
 }
 // ---------- chọn đội + xếp bộ bài (0.8) ----------
+// 0.58.2 (Clair 28/12): màn nào của ván cũng ra sảnh được. Nút có data-sanh là chạy raSanh; data-sanh="hoi" (bộ bài đang xếp dở) thì hỏi trước.
+const NUT_SANH = '<button class="btn sm" data-sanh>‹ Sảnh</button>';
+async function raSanh(kieu) {
+  if (TUT) return tutQuit();
+  if (NET.on) {
+    if (!await confirmSheet('Rời phòng?', 'Ván online không lưu được. Đối thủ sẽ thấy bạn đã thoát.', 'Rời phòng', 'Ở lại') || NET.dead) return;
+    netSend('bye', 1); location.href = location.pathname; return;
+  }
+  if (kieu === 'van') { location.href = location.pathname; return; } // ván đã lưu từ đầu lượt, ở sảnh có nút Chơi tiếp
+  if (kieu === 'hoi' && !await confirmSheet('Ra sảnh?', 'Bộ bài đang xếp dở sẽ mất. Muốn giữ thì bấm Lưu, mã trước.', 'Ra sảnh', 'Xếp tiếp')) return;
+  startScreen(); window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sanh]'); if (b) raSanh(b.dataset.sanh); });
+const nutSanhVan = () => `<button class="btn" data-sanh="van">${NET.on ? 'Rời phòng, ra sảnh' : TUT ? 'Thoát ván tập, ra sảnh' : 'Ra sảnh (chơi tiếp sau)'}</button>`;
 function t8Head(title, right, step, tabs) {
   const st = tabs || ['Striker', 'Support', 'Bộ bài'];
-  return `<i class="t8-trg"></i><div class="t8-hd"><h1>${title}</h1><b>${right}</b></div>
+  return `<i class="t8-trg"></i><div class="t8-hd"><h1>${title}</h1><b>${right}</b>${NUT_SANH}</div>
   <div class="t8-steps">${st.map((s, i) => `<span class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}"><i>${i + 1}</i>${s}</span>`).join('')}</div>`;
 }
 function t8Slot(k, lbl, cls) {
@@ -4498,6 +4511,7 @@ function deckBuild(fighters, table, fresh, preset) {
   { const n = {}; deck = deck.filter(c => all.includes(c) && (c[0] !== 'w' || uw.includes(c.slice(2))) && (n[c] = (n[c] || 0) + 1) <= D.copyMax(c)); }
   if (deck.length && deck.length < D.DECK_SIZE && (deck.length >= 30 || (preset && NET.on && NET.mode === 'rank'))) { const n0 = deck.length; deck = D.padDeck(team3, deck, table); toast(`Bộ cũ ${n0} lá: đã tự bù ${deck.length - n0} lá cho đủ ${D.DECK_SIZE}. Xem lại rồi vào ván nhé.`, 3200); } // 14/12: bộ 40 → 48 // 0.32: 3 Flare + 3 Blackout cũ thành tối đa 3 Switch
   let tab = 'all';
+  const deck0 = deck.join();
   const locked = NET.on && NET.mode === 'rank'; // Đấu xếp hạng: không đổi đội sau lượt chọn
   const cnt = c => deck.filter(x => x === c).length;
   const render = () => {
@@ -4523,6 +4537,7 @@ function deckBuild(fighters, table, fresh, preset) {
       <div class="row"><button class="t8-main sm" data-go ${full ? '' : 'disabled'}>${full ? 'Vào ván' : `Còn thiếu ${D.DECK_SIZE - deck.length} lá`}</button></div>
     </div></div></div>`;
     window.scrollTo(0, y);
+    if (deck.join() !== deck0) $app.querySelector('[data-sanh]').dataset.sanh = 'hoi';
     $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); window.scrollTo(0, 0); });
     $app.querySelectorAll('[data-rd]').forEach(el => el.onclick = () => cardInfo(el.dataset.rd));
     $app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const c = b.dataset.p; if (cnt(c) < D.copyMax(c) && deck.length < D.DECK_SIZE) { deck.push(c); render(); } });
@@ -4874,7 +4889,7 @@ function netTeamStart() { if (NET.mode === 'rank') draftScreen(); else pickTeam(
 function onlineLobby(preCode) {
   nhac('sanh');
   let name = ''; try { name = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
-  $app.innerHTML = `<div class="t8 t8-net"><i class="t8-trg"></i><div class="t8-hd"><h1>Đấu với bạn</h1><b>1 vs 1</b></div>
+  $app.innerHTML = `<div class="t8 t8-net"><i class="t8-trg"></i><div class="t8-hd"><h1>Đấu với bạn</h1><b>1 vs 1</b><button class="btn sm" data-back>‹ Sảnh</button></div>
   <p class="t8-tip">Một người <b>tạo phòng</b> rồi gửi mã 4 chữ cho bạn bè. Người kia nhập mã để <b>vào phòng</b>. Hai máy nối qua mạng (wifi hay 4G đều được), mỗi người chỉ thấy bài của mình.</p>
   <label class="net-lb">Tên của bạn<input class="net-in" data-name maxlength="16" placeholder="Tên bạn bè sẽ thấy" value="${esc(name)}"></label>
   <div class="net-mode">${[['thuong', 'Đấu thường', 'Mỗi bên tự chọn đội, trùng tướng được'], ['rank', 'Đấu xếp hạng', 'Cấm rồi chọn tướng lần lượt, không trùng']].map(([k, t, m]) => `<button data-mode="${k}"><b>${t}</b><small>${m}</small></button>`).join('')}</div>
@@ -4882,8 +4897,7 @@ function onlineLobby(preCode) {
   <div class="net-box"><button class="t8-main" data-host>Tạo phòng<small>nhận mã gửi cho bạn bè</small></button></div>
   <div class="net-or"><span>hoặc</span></div>
   <div class="net-box"><input class="net-in net-code" data-code maxlength="4" placeholder="MÃ" value="${esc(preCode || '')}" autocapitalize="characters" autocomplete="off"><button class="t8-hex" data-join>Vào phòng</button></div>
-  <p class="net-msg" data-msg></p>
-  <button class="net-back" data-back>Về màn đầu</button></div>`;
+  <p class="net-msg" data-msg></p></div>`;
   const $msg = $app.querySelector('[data-msg]');
   const getName = () => { const n = $app.querySelector('[data-name]').value.trim().slice(0, 16) || 'Người chơi'; NET.myName = n; try { localStorage.setItem(NAME_KEY, n); } catch (e) {} return n; };
   const busy = on => $app.querySelectorAll('button,input').forEach(b => { if (!b.matches('[data-back]')) b.disabled = on; });
@@ -5048,7 +5062,7 @@ function draftSupport(three) {
 // chọn đội + xếp bộ xong: báo bạn, chờ bạn xong, máy chủ phòng gieo hạt xúc xắc
 async function netBegin(fighters, table, deck) {
   netSend(NET.g + '.ready', { name: NET.myName, team: fighters, table, deck });
-  $app.innerHTML = `<div class="t8 t8-net"><i class="t8-trg"></i><div class="t8-hd"><h1>Sẵn sàng</h1></div>
+  $app.innerHTML = `<div class="t8 t8-net"><i class="t8-trg"></i><div class="t8-hd"><h1>Sẵn sàng</h1>${NUT_SANH}</div>
     <div class="t8-slots" style="justify-content:center;margin:20px 0">${t8Slot(fighters[0], '', 'r')}${t8Slot(fighters[1], '', 'r')}<i class="t8-sep"></i>${t8Slot(table, '', 'b')}</div>
     <p class="t8-tip" style="text-align:center">Đội của bạn đã xong. Đối thủ sẽ thấy đội bạn khi vào bàn.</p></div>`;
   const opp = await netWait(NET.g + '.ready', 'chọn đội và xếp bộ bài');
@@ -5978,7 +5992,7 @@ function battleView(T, st, o) {
     <div class="tn-ctl" style="--c:${MAU[me.table]}"><button class="tn-sk ${sk.cls}" style="--tre:${sk.tre || 0}ms" data-bskill><span class="sk-o"><img src="anh/nv-${me.table}.webp" alt="">${sk.cls.startsWith('khoa') ? SK_KHOA : ''}</span><span>${sk.chu}</span></button>${ctl}</div>
   </div>`;
   TRAN3D.gan($app.firstElementChild, ph, mx, sceneBg(sc.id));
-  $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}<button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button>`, hinhBind);
+  $app.querySelector('[data-hist]').onclick = () => sheet(`<h2>Diễn biến</h2>${histHtml(T, o.rows || [], o.notes || [])}<button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button>${nutSanhVan()}`, hinhBind);
   $app.querySelectorAll('[data-ci]').forEach(el => el.onclick = () => cardInfo(el.dataset.ci));
   $app.querySelectorAll('[data-bi]').forEach(el => el.onclick = () => { const toi = !!el.closest('.bot'); infoChar(el.dataset.bi, toi ? origMe : origOpp, toi, doiCua(G.sides[toi ? hi : 1 - hi])); });
   $app.querySelectorAll('[data-tt]').forEach(el => el.onclick = e => { e.stopPropagation(); ttSheet(st[el.dataset.tt], st); });
