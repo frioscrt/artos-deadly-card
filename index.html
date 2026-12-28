@@ -458,7 +458,6 @@ html,body{font-family:"Literata",Georgia,"Times New Roman",serif}
 .dr-pile span{top:auto;bottom:4%;height:auto;font-size:22px}
 /* lá vừa rút: khung lớn + tranh, mô tả nằm dưới lá */
 .dcf,.dcf.w{position:relative;background:none;padding:0;display:block;overflow:visible}
-.dcf .fc>b{font-size:clamp(17px,5.4vw,24px)}
 .dcf>b.dcf-n{display:none}
 .dcf small{position:absolute;left:-10%;right:-10%;top:calc(100% + 8px);text-align:center;color:#AEB9CB}
 .dcf p{position:absolute;left:-14%;right:-14%;top:calc(100% + 28px);text-align:center;font-size:14px;text-shadow:0 1px 4px #000}
@@ -786,7 +785,7 @@ body:has(.tn):has(.cht-b) .amb{left:58px}
 .tn-f.bot .tn-tim .hr:not(.off){filter:hue-rotate(205deg) saturate(1.4) brightness(1.15)}
 .tn-o{display:flex;flex-wrap:wrap;gap:4px}
 .tn-o>*{display:block;width:clamp(27px,8.2vw,36px);aspect-ratio:1/1.46;transition:transform .15s}
-.tn-o .fc>b{display:none}
+.tn-o .d3-ten{display:none}
 .tn-o .hid{background:url(anh/ui7/lung.webp) center/100% 100% no-repeat}
 .tn-o .used{opacity:.3}
 /* 0.54: lá đang úp chờ thì viền sáng nhấp nháy, lá đã lật thì ngửa hẳn; lật và úp thẻ chức năng to giữa màn; Skill Support khoá khi hết lượt */
@@ -808,7 +807,6 @@ body:has(.tn):has(.cht-b) .amb{left:58px}
 @keyframes ltLoa{0%{opacity:0;scale:.4}22%{opacity:1;scale:1.1}100%{opacity:.35;scale:1}}
 .lt-i.nen .flp{animation:ltNen .34s cubic-bezier(.3,0,.2,1)}
 @keyframes ltNen{35%{scale:1.1}75%{scale:.94}}
-.lt-i .fc>b{font-size:calc(var(--lw) * .12)}
 .lt-t{text-shadow:0 0 4px #000,0 0 14px #000;transition:opacity .25s}.lt-t.an{opacity:0}
 .lt-t small{display:block;font-size:16px;color:color-mix(in srgb,var(--c) 55%,#fff)}
 .lt-t b{display:block;font-size:clamp(28px,8.6vw,42px);line-height:1;font-weight:700;color:#fff;text-shadow:0 0 16px var(--c),0 0 4px #000}
@@ -854,8 +852,8 @@ body:has(.tn):has(.cht-b) .amb{left:58px}
 /* bật thẻ chức năng: xoè bài trên tay, kéo lên trăng */
 .tn-tay{flex:1;min-width:0;height:calc(100% - 8px);display:flex;justify-content:center;align-items:center}
 .tn .fnc{--wc:min(86px,max(62px,calc((100vw - 150px) / var(--n))),calc((var(--day) - 20px) / 1.46));flex:0 1 var(--wc);min-width:0;height:calc(var(--wc) * 1.458);cursor:grab;touch-action:none}
-.fnc .fc{width:var(--wc);height:100%;filter:drop-shadow(0 6px 12px #000)}
-.fnc .fc>b{font-size:calc(var(--wc) * .15)}
+.fnc .fc{width:var(--wc);height:100%;border-radius:5%/3.4%;box-shadow:0 6px 14px #000a}
+
 .fnc:last-child{flex:0 0 var(--wc)}
 body:has(#coach.on) .amb{visibility:hidden}
 .tn .tn-bo{flex:none;align-self:center;width:58px;padding:9px 0;font-size:16px;line-height:1.1;background:rgba(255,255,255,.1);border-radius:3px}
@@ -966,8 +964,7 @@ body:has(.cht-b) .amb{left:58px}
 .ac-st{position:absolute;left:5.5cqw;top:5cqw;display:flex;gap:1cqw;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 6px #000)}
 .ac-st .sx{width:8.5cqw}.ac-st .sx.o{display:none}
 .crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8;z-index:2}
-.fc{position:relative;display:block;width:100%;height:100%;background:center/100% 100% no-repeat}
-.fc>b{position:absolute;left:6%;right:6%;top:72%;bottom:5%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font:600 12px/1 var(--so);color:#F2F5FA;text-shadow:0 0 4px #000}
+.fc{position:relative;display:block;width:100%;height:100%;background:center/100% 100% no-repeat}.fc.d3{aspect-ratio:auto}
 /* ---- bàn đấu ---- */
 #app:has(.tbl){max-width:none;padding:0;margin:0}body:has(.tbl){overflow:hidden;padding:0}
 .tbl{--tl:env(safe-area-inset-top,0px);--bl:env(safe-area-inset-bottom,0px);--cot:80px;--day:clamp(112px,17svh,152px);--cw:min(calc((100vw - var(--cot) - 36px) / 2),calc((100svh - var(--day) - var(--tl) - var(--bl) - 222px) / 3.08));
@@ -986,7 +983,7 @@ body:has(.cht-b) .amb{left:58px}
 .hearts small{position:absolute;left:0;top:calc(100% + 3px);font-size:max(13px,calc(var(--cw) * .1));white-space:nowrap;color:#FFC0C8}
 .eqr{display:flex;gap:3%;margin-top:6px;height:calc(var(--cw) * .262)}
 .zone.opp .eqr{position:absolute;left:0;right:0;top:100%}
-.eqm{border:0;padding:0;background:none;display:block;position:relative;flex:none;width:17.6%;height:100%}.eqm .fc>b{display:none}
+.eqm{border:0;padding:0;background:none;display:block;position:relative;flex:none;width:17.6%;height:100%}.eqm .d3-ten{display:none}
 .eqm.empty{border-radius:3px;background:rgba(255,255,255,.075);display:grid;place-items:center;color:rgba(255,255,255,.35)}.eqm.empty svg{width:62%}
 .eqm.hid{background:url(anh/ui7/lung.webp) center/100% 100% no-repeat}
 .un.sel .ac{box-shadow:0 0 0 2px #FF5A6E,0 0 34px rgba(255,70,95,.75)}.un.tgt .ac{box-shadow:0 0 0 2px #fff,0 0 34px rgba(255,255,255,.45)}
@@ -1021,10 +1018,11 @@ body:has(.tdk:not(.out)) .mid{opacity:0}
 .hand-wrap{flex:1;min-width:0;container-type:inline-size;text-align:center}
 .hand-wrap .lbl{display:block;height:16px;font-size:13.5px;line-height:16px;color:#C9C0CB;white-space:nowrap}
 .hand{display:flex;justify-content:center;align-items:flex-end;padding-bottom:9px}
-.hc{position:relative;flex:none;width:74px;height:108px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 5px 8px #000);transition:transform .15s}
+.hc .fc{border-radius:5%/3.4%;box-shadow:0 5px 10px #000a}
+.hc{position:relative;flex:none;width:74px;height:108px;padding:0;border:0;background:none;cursor:pointer;transition:transform .15s}
 .hand-wrap .hc{--wc:min(84px,calc((100cqw - 10px) / (var(--n) * .8 + .2)),calc((var(--day) - 46px) / 1.46));width:var(--wc);height:calc(var(--wc) * 1.458);margin-right:calc(var(--wc) * -.2);transform:rotate(var(--r,0)) translateY(var(--y,0));animation:none}
 .hand-wrap .hc:last-child{margin-right:0}
-.hand-wrap .hc .fc>b{font-size:calc(var(--wc) * .165)}.hand-wrap .hc:not(:last-child) .fc>b{left:3%;right:21%}
+.hand-wrap .hc:not(:last-child) .d3-ten{left:3%;right:21%}
 .hand-wrap .hc:hover{transform:rotate(var(--r,0)) translateY(calc(var(--y,0px) - 12px));z-index:2}
 .hc.dis{opacity:.45}.dsrc{opacity:.25}
 .dgh .un,.dgh .ac{--cw:100%}
@@ -1101,8 +1099,8 @@ body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-
 .t8-fx{flex-basis:100%;text-align:center;font-size:15px;line-height:1.25;color:#9DFFB4}.t8-fx span{display:inline-block;margin:0 7px}
 /* xếp bài */
 .db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(28vw,130px),1fr));gap:18px 12px}
-.cf{position:relative;flex:none;width:72px;aspect-ratio:240/350;filter:drop-shadow(0 6px 10px #000)}.cf.big{width:124px}.cf.big .fc>b{font-size:18px}
-.db-it{position:relative;text-align:center}.db-c{cursor:pointer}.db-c .cf{width:100%;opacity:.5;transition:opacity .2s}.db-it.in .cf{opacity:1}.db-it.no .cf{filter:grayscale(1);opacity:.3}.db-c .fc>b{font-size:clamp(13px,3.7vw,17px)}
+.cf{position:relative;flex:none;width:72px;aspect-ratio:240/350;border-radius:5%/3.4%;box-shadow:0 6px 12px #000a}.cf.big{width:124px}
+.db-it{position:relative;text-align:center}.db-c{cursor:pointer}.db-c .cf{width:100%;opacity:.5;transition:opacity .2s}.db-it.in .cf{opacity:1}.db-it.no .cf{filter:grayscale(1);opacity:.3}
 .db-x{position:absolute;right:5%;top:4%;font:600 32px/1 var(--so);color:#fff;text-shadow:0 0 5px #000,0 0 12px #000}
 .db-why{font-size:14px;line-height:1.2;color:#B3A8B2}
 .db-ctl{display:flex;align-items:center;justify-content:space-between}.db-ctl button{width:38px;height:38px;border:0;background:none;color:#fff;font:600 28px/1 var(--so);cursor:pointer}.db-ctl button:disabled{opacity:.25}
@@ -1111,6 +1109,7 @@ body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-
 .gl-3ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:0 0 12px}
 .gl-3d.gl-3d{position:relative;align-items:flex-start;min-height:88px;margin:0;padding:12px 18px;font-size:25px;color:#fff;background:#14070d center/cover;overflow:hidden;text-shadow:0 0 8px #000,0 0 18px #000}.gl-3d small{font-size:15px;color:#E6DEE6}
 .gl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px 26px}
+.mt-b{display:block;width:100%;margin:0 0 12px}.mt-p{margin:-4px 0 14px;text-align:center}.mt-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}.mt-l button{border:0;background:none;padding:0 0 6px;color:#C9C0CB;font:600 16px/1.2 var(--so);cursor:pointer}.mt-l button>b{display:inline-block;margin-top:8px;padding-bottom:3px;font-weight:600;border-bottom:2px solid transparent}.mt-l button[aria-pressed=true]>b{color:#fff;border-color:#e0465a}.mt-l button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .gl-row{display:flex;gap:14px;align-items:flex-start;cursor:pointer}.gl-row .cf,.gl-row .scm{width:84px;flex:none}.gl-row .scm{aspect-ratio:2/3}
 .gl-row>div:last-child>b{font:600 22px/1.1 var(--so);margin-right:8px}.gl-row em{font:600 15px/1.2 var(--so);color:#FFC0C8;margin-right:8px}.gl-row small{display:block;margin-top:4px;font:400 14.5px/1.45 "Literata",Georgia,serif;color:#CFC5CF}
 .gl-rank{display:block;margin-bottom:6px;font:600 17px/1.1 var(--so)}.gl-rank i{font-style:normal;color:#FF8A98;margin-right:7px}
@@ -1121,7 +1120,7 @@ body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-
 .sheet>div{width:min(100%,620px);margin:auto;animation:tamLen .28s cubic-bezier(.2,.9,.3,1)}@keyframes tamLen{from{transform:translateY(18px)}}
 .sheet p{font:400 16px/1.5 "Literata",Georgia,serif;color:#DDD4DD;margin:8px 0}.sheet h3{font-size:22px;line-height:1.1;margin:22px 0 2px}.sheet h2{font-size:clamp(32px,8vw,44px)}.sheet .muted{color:#B3A8B2}
 .sheet>div>.btn{max-width:340px;margin:10px auto 0}.sheet>div>[data-x]{margin-top:22px}.sheet .btn.main{max-width:340px;margin-inline:auto}
-.sheet .hand{flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}.sheet .hc{width:86px;height:126px}.sheet .hc .fc>b{font-size:14px}
+.sheet .hand{flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}.sheet .hc{width:86px;height:126px}
 .cd{display:flex;gap:18px;align-items:center;margin-bottom:14px}.cd-k{font:600 17px/1.25 var(--so);color:#B3A8B2}.sheet .cd-main{font-size:18px;color:#fff}
 .ev{margin:0;padding:10px 0;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;font:400 15px/1.45 "Literata",Georgia,serif}
 .log p{font-size:15px}
@@ -1174,6 +1173,8 @@ body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-
 /* màn ngang: đội mình bên trái, đối thủ bên phải, trăng ở giữa như màn trận */
 .dr-row:has(.dr-c:nth-child(3)) .dcf p{left:3%!important;right:3%!important;top:calc(100% + 10px)!important;font-size:clamp(11.5px,3vw,14px)!important;line-height:1.3!important}
 .dr-row:has(.dr-c:nth-child(3)) .dcf small{display:none}
+.dr-row .dr-c:first-child:nth-last-child(2) .dcf p,.dr-row .dr-c:last-child:nth-child(2) .dcf p{left:4%;right:4%;font-size:13px;line-height:1.3}
+.dr-row .dr-c:first-child:nth-last-child(2){--x:-53%}.dr-row .dr-c:last-child:nth-child(2){--x:53%}
 @media (min-aspect-ratio:1/1){
 .tbl{--day:clamp(98px,25svh,196px);--le:max(3vw,env(safe-area-inset-left,0px));--cw:min(15.5vw,calc((100svh - var(--day) - 126px) / 1.76));--rong:calc(var(--cw) * 2 + 12px);display:block;padding:0}
 .tbl>.tn-tr{top:calc((100svh - var(--day)) * .5 + 16px);width:min(34vw,calc((100svh - var(--day)) * .64))}
@@ -1218,6 +1219,7 @@ body:has(.bar) .amb{left:10px;right:auto}body:has(.bar) .bar>:last-child{margin-
 @media (min-aspect-ratio:1/1) and (max-height:520px){
 .dr-row:has(.dr-c:nth-child(3)) .dr-c:first-child{--x:-31vw}.dr-row:has(.dr-c:nth-child(3)) .dr-c:last-child{--x:31vw}
 .dr-row:has(.dr-c:nth-child(3)) .dcf p{left:-75%!important;right:-75%!important;font-size:14px!important}
+.dr-row .dr-c:first-child:nth-last-child(2){--x:-95%}.dr-row .dr-c:last-child:nth-child(2){--x:95%}.dr-row .dr-c:first-child:nth-last-child(2) .dcf p,.dr-row .dr-c:last-child:nth-child(2) .dcf p{left:-40%;right:-40%}
 .dr-sides{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:none!important}.t8-pick:has(.dr-sides) .t8-tip{display:none}.dr-turn{margin:0 0 6px!important}
 body:has(.cht-b) .seat.sa{left:max(var(--le),108px)}
 }
@@ -1234,10 +1236,10 @@ body:has(.cht-b) .seat.sa{left:max(var(--le),108px)}
 .tt-ds{display:grid;gap:12px;margin:12px 0}.tt-ds>div{--k:#FF5A6E;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center}.tt-ds svg{width:38px;height:38px;padding:7px;border-radius:50%;box-shadow:0 0 0 1.5px var(--k);color:color-mix(in srgb,var(--k) 45%,#fff)}
 .tt-ds b{display:block;font:600 19px/1.15 var(--so);color:#fff}.tt-ds span{font-size:16px;line-height:1.3;color:#D9CFD9}
 .rv-do{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-family:var(--so)}
-.rv-do .fc{width:var(--vw);height:auto;aspect-ratio:240/350;filter:drop-shadow(0 0 9px var(--v)) drop-shadow(0 6px 12px #000)}.rv-do .vk>b{font-size:calc(var(--vw) * .15)}
+.rv-do .fc{width:var(--vw);height:auto;aspect-ratio:240/350;border-radius:5%/3.4%;box-shadow:0 0 12px var(--v),0 6px 14px #000}
 .rv-do{--v:#7DB8FF;--vw:calc(var(--rw) * .54);--fw2:calc(var(--rw) * .225)}.rv.top .rv-do{--v:#FF5A6E}
 .rv-do p{margin:0;font-size:16px;line-height:1.15;font-weight:600;color:#F0E8EC;text-shadow:0 0 5px #000,0 0 12px #000}.rv-do .tay{font-size:20px;color:#B9AEB8}
-.rv-fn{display:flex;justify-content:center;gap:4px}.rv-fn .fc,.rv-fn span{flex:none;width:var(--fw2);height:auto;aspect-ratio:240/350}.rv-fn .fc>b{display:none}
+.rv-fn{display:flex;justify-content:center;gap:4px}.rv-fn .fc,.rv-fn span{flex:none;width:var(--fw2);height:auto;aspect-ratio:240/350}.rv-fn .d3-ten{display:none}
 .rv-fn .hid{background:url(anh/ui7/lung.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 6px var(--v))}
 .rv-do>*,.rv-fn>*{opacity:0}.rv.open .rv-do>*,.rv.open .rv-fn>*{animation:doVao .42s cubic-bezier(.2,1.25,.4,1) calc(.35s + var(--n,0) * .11s) both}
 .rv.open .rv-fn{animation:none;opacity:1}@keyframes doVao{from{opacity:0;transform:translateY(-26px) scale(1.5)}to{opacity:1;transform:none}}
@@ -2638,12 +2640,78 @@ const THE3D = (() => {
 
 </script>
 <script>
+// Thẻ function và vũ khí (28/12/2026). Lá đứng im: mặt thẻ là khung kim loại dựng khối bằng code (anh/mat-the.js) chụp sẵn thành ảnh nét; chỉ món đồ bên trong là mô hình 3D xoay, thò được ra ngoài khung.
+// Không dùng WebGL: món đồ chụp sẵn nhiều góc (anh/do3d/, làm bằng anh/lam-do-3d.py), mỗi lá chỉ vẽ lại đúng một canvas, tối đa 30 lần một giây.
+//   DO3D.html(mã, tên, màu 'do' | 'xanh', { co, kieu, phu, tinh, cls, the, attr })   co = 'nho' (mặc định, lá trên tay, trên bàn) | 'vua' (lá rút, lá lật) | 'to' (xem to, kéo ngang để xoay); kieu = 'manh' (mặc định) | 'hoc' | 'trang' | 'luc' | 'kinh' | 'khoa'; phu = dòng nhỏ; tinh = hình đứng im (tắt 3D, máy yếu); the = tên thẻ HTML
+//   DO3D.KIEU: tên sáu mặt thẻ. DO3D.mat: mặt đang chọn, nhớ trong máy. Tranh tấm chỉ tải khi lá hiện trên màn và tự bỏ bớt khi nhiều quá, để điện thoại khỏi hết bộ nhớ.
+'use strict';
+const DO3D = (() => {
+  const VUNG = 1.19, TY = .385, EM = matchMedia('(prefers-reduced-motion:reduce)');
+  const MAU = { do: { net: '#ff9dab' }, xanh: { net: '#9cc0ff' } };
+  const KIEU = { manh: 'Viền mảnh', hoc: 'Tia sáng', trang: 'Trăng tròn', luc: 'Lục giác', kinh: 'Kính vỡ', khoa: 'Ổ khoá' }, KHOA_MAT = 'artos-deadly-card-mat-the'; let matThe = 'manh'; try { const v = localStorage.getItem(KHOA_MAT); if (KIEU[v]) matThe = v; } catch (e) {}
+  let goc = 'anh/', ds = [], chay = 0, cu = 0; const kep = (x, a, b) => Math.max(a, Math.min(b, x)), kho = {}, CSS = `
+.d3{position:relative;display:block;container-type:inline-size;width:100%;aspect-ratio:240/350;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.d3>*{position:absolute;pointer-events:none}.d3>img{inset:0;width:100%;height:100%;display:block;max-width:none;-webkit-user-drag:none}
+.d3>.d3-mon,.d3>canvas{inset:auto;height:auto;left:${(1 - VUNG) * 50}%;width:${VUNG * 100}%;top:${((TY * 350 - VUNG * 120) / 350 * 100).toFixed(2)}%;aspect-ratio:1}
+.d3.co>.d3-mon{visibility:hidden}
+.d3-ten{left:9%;right:9%;top:77%;height:17.5%;display:flex;flex-direction:column;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;color:#fff;text-align:center;line-height:.95}
+.d3-ten b{display:block;font-size:14cqw;font-weight:600;background:linear-gradient(#fff 38%,var(--d3n) 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.12em 0 .16em;margin:-.12em 0 -.16em;filter:drop-shadow(0 .5cqw .6cqw #000)}.d3-ten small{display:block;font-size:7.2cqw;font-weight:600;line-height:1.1;margin-top:.8cqw;color:var(--d3n)}
+.d3-ten:has(small) b{font-size:12.4cqw}.d3.to .d3-ten:has(small){padding-top:1.6cqw}.d3.nho .d3-ten small{display:none}.d3.nho .d3-ten b{font-size:15.5cqw;filter:none}`;
+  function css() { if (document.getElementById('d3css')) return; const s = document.createElement('style'); s.id = 'd3css'; s.textContent = CSS; document.head.append(s); }
+  function html(k, ten, mau = 'xanh', o = {}) {
+    css(); const g = KIEU[o.kieu] ? o.kieu : matThe, co = o.co || 'nho', the = o.the || 'div';
+    return `<${the} class="d3 ${co} ${o.cls || ''}" data-d3="${k}" data-co="${co}" ${o.attr || ''} ${o.tinh ? 'data-tinh' : ''} style="--d3n:${MAU[mau].net}"><img src="${goc}do3d/${co === 'nho' ? 'nho/' : ''}mat-${g}-${mau}.webp" alt="" draggable="false"><img class="d3-mon" src="${goc}do3d/dung/${k}.webp" alt="" draggable="false">${o.tinh ? '' : '<canvas></canvas>'}<span class="d3-ten ${g}"><b>${ten}</b>${o.phu ? `<small>${o.phu}</small>` : ''}</span></${the}>`;
+  }
+  // ----- món đồ -----
+  // [cỡ khung, số cột, số khung, góc lớn nhất, thư mục, số tấm giữ trong máy]
+  const TAM = { to: [420, 7, 41, 50, '', 2], vua: [330, 5, 21, 25, 'vua/', 6], nho: [240, 5, 21, 25, 'nho/', 16] };
+  function tai(L) {
+    const f = `${goc}do3d/${L.T[4]}${L.k}.webp`; let o = kho[f];
+    if (!o) { const im = new Image(); o = kho[f] = { im, ok: false, T: L.T }; im.src = f; (im.decode ? im.decode() : new Promise(r => { im.onload = r; })).then(() => { o.ok = true; }, () => { delete kho[f]; }); }
+    o.luc = performance.now(); return o;
+  }
+  // bỏ bớt tấm lâu không dùng: chỉ tấm không còn lá nào trên màn cần tới
+  function don() { const dung = new Set(ds.filter(L => L.hien).map(L => L.im)); for (const T of Object.values(TAM)) { const m = Object.keys(kho).filter(f => kho[f].T === T).sort((a, b) => kho[b].luc - kho[a].luc); for (const f of m.slice(T[5])) if (!dung.has(kho[f])) { for (const L of ds) if (L.im === kho[f]) L.im = null; delete kho[f]; } } }
+  function gan(g) {
+    const them = [...g.querySelectorAll('.d3')]; if (g.matches && g.matches('.d3')) them.push(g);
+    them.forEach(e => {
+      const cv = e.querySelector('canvas'); if (e._d3 || !cv) return; const k = e.dataset.d3, to = e.dataset.co === 'to', T = TAM[e.dataset.co] || TAM.nho; cv.width = cv.height = T[0]; e.classList.remove('co');
+      const L = e._d3 = { e, k, to, T, tinh: EM.matches, i: [...k].reduce((a, c) => a * 3 + c.charCodeAt(0), 0) % 97, x: cv.getContext('2d'), im: null, g: null, them: 0, v: 0, hien: false, da: null };
+      if (to) { // kéo ngang: món đồ xoay theo tay, thả ra thì từ từ về
+        e.style.touchAction = 'pan-y'; e.style.cursor = 'grab'; let x0 = 0;
+        e.addEventListener('pointerdown', v => { L.nam = true; x0 = v.clientX; e.setPointerCapture(v.pointerId); }); e.addEventListener('pointermove', v => { if (!L.nam) return; L.them = kep(L.them + (v.clientX - x0) / e.clientWidth * 90, -T[3] - 12, T[3] + 12); x0 = v.clientX; });
+        for (const n of ['pointerup', 'pointercancel']) e.addEventListener(n, () => { L.nam = false; });
+      }
+      mat.observe(e); ds.push(L); const f = kho[`${goc}do3d/${T[4]}${k}.webp`]; if (f && f.ok) { L.im = f; ve(L, performance.now() / 1000, .03); } // tấm có sẵn thì vẽ luôn, màn dựng lại không bị nháy
+    });
+    if (!chay && ds.length) { cu = 0; chay = requestAnimationFrame(vong); }
+  }
+  const mat = new IntersectionObserver(v => v.forEach(x => { const L = x.target._d3; L.hien = x.isIntersecting; if (L.hien) L.im = tai(L); }));
+  function ve(L, t, dt) {
+    if (!L.im || !L.im.ok) return; const [co, cot, n, max] = L.T, p = L.i * 1.9; if (!L.nam) L.them *= Math.exp(-dt * 1.6);
+    const dich = kep(L.them + (L.tinh || L.nam ? 0 : (L.to ? 30 : 22) * Math.sin(t * .7 + p)), -max, max); if (L.g == null) L.g = dich; L.g += (dich - L.g) * (1 - Math.exp(-dt * (L.nam ? 24 : 9)));
+    const f = Math.round((L.g + max) / (2 * max) * (n - 1) * (L.to ? 3 : 2)) / (L.to ? 3 : 2), y = L.tinh || !L.to ? 0 : Math.round(Math.sin(t * 1.2 + p) * co * .009), ma = f + '|' + y; if (ma === L.da) return; if (!L.da) L.e.classList.add('co'); L.da = ma;
+    const a = Math.min(n - 1, Math.floor(f + 1e-6)), k = f - a, x = L.x, v = i => x.drawImage(L.im.im, i % cot * co, Math.floor(i / cot) * co, co, co, 0, y, co, co); x.clearRect(0, 0, co, co); x.globalAlpha = 1; v(a); if (k > .01 && a < n - 1) { x.globalAlpha = k; v(a + 1); }
+  }
+  // máy yếu: ba giây liền dưới 24 khung/giây thì báo để trang chuyển sang hình đứng im
+  let dem = 0, tong = 0, cham = 0, bao = null, truoc = 0, quet = 0;
+  function vong(ts) {
+    ds = ds.filter(L => L.e.isConnected || (mat.unobserve(L.e), false)); if (!ds.length) { chay = 0; return; } chay = requestAnimationFrame(vong);
+    const that = truoc ? ts - truoc : 16; truoc = ts; if (bao && that < 400 && !document.hidden) { dem++; tong += that; if (tong > 1000) { cham = tong / dem > 42 ? cham + 1 : 0; dem = tong = 0; if (cham >= 3) { cham = 0; bao(); } } }
+    if (ts - quet > 1500) { quet = ts; don(); } if (cu && ts - cu < 30) return; const dt = Math.min(.08, cu ? (ts - cu) / 1000 : .03); cu = ts; for (const L of ds) if (L.hien) { if (!L.im) L.im = tai(L); ve(L, ts / 1000, dt); }
+  }
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('.d3') || n.querySelector('.d3'))) gan(n); }).observe(document.documentElement, { childList: true, subtree: true });
+  return { html, KIEU, get mat() { return matThe; }, set mat(v) { if (!KIEU[v]) return; matThe = v; try { localStorage.setItem(KHOA_MAT, v); } catch (e) {} }, set duong(d) { goc = d; }, set khiCham(f) { bao = f; } };
+})();
+
+</script>
+<script>
 'use strict';
 const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.57';
+const GAME_VERSION = '0.58';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3089,7 +3157,7 @@ function turnBanner() {
 // 0.55 (Clair 28/12): đồ đang cầm hiện to cạnh lá quái: vũ khí kèm tên và nó cho gì, thẻ chức năng xếp hàng dưới (của đối thủ thì úp)
 function rvDo(o) {
   const q = o.eq || { w: null, fns: [] }, W = q.w && D.WEAPONS[q.w];
-  return `<div class="rv-do">${W ? faceInner('w:' + q.w) + `<p style="--n:1">${esc(W.mo.split('. ')[0])}</p>` : '<p class="tay">Tay không</p>'}${q.fns.length ? `<div class="rv-fn">${q.fns.map((f, i) => o.side !== ME && D.HIDDEN[f] ? `<span class="hid" style="--n:${i + 2}"></span>` : faceInner('f:' + f).replace('style="', `style="--n:${i + 2};`)).join('')}</div>` : ''}</div>`;
+  return `<div class="rv-do">${W ? faceInner('w:' + q.w, 'vua') + `<p style="--n:1">${esc(W.mo.split('. ')[0])}</p>` : '<p class="tay">Tay không</p>'}${q.fns.length ? `<div class="rv-fn">${q.fns.map((f, i) => o.side !== ME && D.HIDDEN[f] ? `<span class="hid" style="--n:${i + 2}"></span>` : faceInner('f:' + f).replace('style="', `style="--n:${i + 2};`)).join('')}</div>` : ''}</div>`;
 }
 // lật bài: hai lá quái lật mặt, lá cảnh trượt từ phía bên công ra giữa, phóng to thành nền, hai quái bay vào
 function revealCine(T, a, d, attEq, defEq, sc) {
@@ -3168,7 +3236,7 @@ function drawShort(c) {
 }
 function bigCardHtml(c) {
   const w = c[0] === 'w';
-  return `<div class="dcf ${w ? 'w' : 'f'}">${faceInner(c)}<b class="dcf-n">${esc(D.cardName(c))}</b><small>${w ? 'Vũ khí' : D.PASSIVE[c.slice(2)] ? 'Tự bật' : 'Bật trong trận'}</small><p>${esc(drawShort(c))}</p></div>`;
+  return `<div class="dcf ${w ? 'w' : 'f'}">${faceInner(c, 'vua')}<b class="dcf-n">${esc(D.cardName(c))}</b><small>${w ? 'Vũ khí' : D.PASSIVE[c.slice(2)] ? 'Tự bật' : 'Bật trong trận'}</small><p>${esc(drawShort(c))}</p></div>`;
 }
 function drawCine(p, n) {
   if (AUTO) { D.draw(p, n); return Promise.resolve(); }
@@ -3274,7 +3342,7 @@ const LAT_CHU = { guard: 'Đỡ trọn đòn này', decoy: 'Đòn đánh vào h�
   allin: '+20% ATK, thua mất 2 tim', gacha: 'Tung xúc xắc', wild: 'Bốc hiệu ứng, tung đồng xu', peek: 'Nhìn 1 lá úp', encore: 'Dùng lại lá trận trước' };
 const latTen = f => D.FN[f][0];
 function ltItem(o) { // o: { mine, f, mo (đang ngửa), tren, ten, duoi }
-  return `<div class="lt-i ${o.mine ? 'me' : 'opp'}">${flipHtml(o.mo ? 'open' : '', `<div class="cback ${o.mine ? '' : 'do'}"></div>`, o.f ? faceInner('f:' + o.f) : '')}<div class="lt-t ${o.an ? 'an' : ''}"><small>${esc(o.tren)}</small><b>${esc(o.ten)}</b><span>${esc(o.duoi)}</span></div></div>`;
+  return `<div class="lt-i ${o.mine ? 'me' : 'opp'}">${flipHtml(o.mo ? 'open' : '', `<div class="cback ${o.mine ? '' : 'do'}"></div>`, o.f ? faceInner('f:' + o.f, 'vua') : '')}<div class="lt-t ${o.an ? 'an' : ''}"><small>${esc(o.tren)}</small><b>${esc(o.ten)}</b><span>${esc(o.duoi)}</span></div></div>`;
 }
 // lá bay từ ô trang bị ra giữa màn (ve = bay về ô)
 function ltBay(el, item, o, ve) {
@@ -3346,11 +3414,21 @@ function datThe3d(v) {
   THE3D.bat = v;
   document.querySelectorAll('.ac[data-ch]').forEach(e => { const c = e.querySelector('.l3-c'), a = e.querySelector('.ac-art'); if (a) a.remove(); e.innerHTML = acRuot(e.dataset.ch, (c || e).innerHTML); e.classList.toggle('l3c', v); });
   document.querySelectorAll('[data-to]').forEach(e => { e.outerHTML = laTo(e.dataset.to, JSON.parse(e.dataset.o)); });
+  doiMat();
   document.querySelectorAll('[data-the3d]').forEach(e => { e.setAttribute('aria-checked', v); if (!e.classList.contains('t8-3d')) e.textContent = theTxt(); });
 }
+// dựng lại ruột mọi lá function, vũ khí đang có trên màn (đổi mặt thẻ, bật tắt 3D)
+function doiMat() { document.querySelectorAll('.d3[data-fc]').forEach(e => { e.outerHTML = faceInner(e.dataset.fc, e.dataset.co); }); document.querySelectorAll('[data-mat-the]').forEach(e => { e.textContent = matTxt(); }); }
+const matTxt = () => 'Mặt thẻ: ' + DO3D.KIEU[DO3D.mat];
+function matSheet() {
+  sheet(`<h2>Mặt thẻ</h2><p class="muted mt-p">Áp dụng cho thẻ chức năng và vũ khí trên máy của bạn.</p><div class="mt-l">${Object.keys(DO3D.KIEU).map((k, i) => `<button data-mk="${k}" aria-pressed="${k === DO3D.mat}">${DO3D.html(i % 2 ? 'adrenaline' : 'guard', i % 2 ? 'Adrenaline' : 'Guard', i % 2 ? 'do' : 'xanh', { kieu: k, tinh: !THE3D.bat, the: 'span' })}<b>${DO3D.KIEU[k]}</b></button>`).join('')}</div>`, el => {
+    el.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { DO3D.mat = b.dataset.mk; el.querySelectorAll('[data-mk]').forEach(x => x.setAttribute('aria-pressed', x === b)); doiMat(); });
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-mat-the]')) matSheet(); });
 const theTxt = () => 'Thẻ 3D: ' + (THE3D.bat ? 'bật' : 'tắt');
 document.addEventListener('click', e => { if (e.target.closest('[data-the3d]')) datThe3d(!THE3D.bat); });
-THE3D.khiCham = () => { datThe3d(false); toast('Máy hơi chậm, thẻ đã chuyển về bản phẳng', 2600); };
+DO3D.khiCham = THE3D.khiCham = () => { if (!THE3D.bat) return; datThe3d(false); toast('Máy hơi chậm, thẻ đã chuyển về bản phẳng', 2600); };
 function artCard(k, o = {}) {
   const c = D.CHARS[k], ban = o.face === 'ban';
   const num = (v, base) => v == null || v === base ? `<b>${base}</b>` : `<b class="${v > base ? 'up' : 'dn'}">${v}</b>`;
@@ -3569,14 +3647,15 @@ function cardKind(c) {
   if (k === 'tagout') return 'Thẻ lật bài · gắn cho quái, lúc lật bài game hỏi có đổi người không';
   return D.PASSIVE[k] ? 'Thẻ tự bật · gắn vào là đủ, không cần bấm' : 'Thẻ chức năng · trong trận, mỗi pha bật được 1 lá';
 }
-function faceInner(c) {
+// 0.58 (Clair 28/12): lá function và vũ khí mặt mới, món đồ 3D bên trong; mặt mặc định Viền mảnh, năm mặt kia người chơi tự chọn. Chung nút bật tắt với lá nhân vật.
+function faceInner(c, co) {
   const k = c.slice(2), w = c[0] === 'w';
-  const xanh = w || ['guard', 'protect', 'quickstep', 'remedy', 'steady', 'switch', 'tailwind', 'vantage', 'reinforce', 'bandage', 'whetstone', 'lucky', 'tagout', 'peek', 'encore'].includes(k);
-  return `<span class="fc f ${w ? 'vk' : ''} ${xanh ? 'xanh' : ''}" style="background-image:url(anh/ui7/${w ? 'vkc-' : 'fn-'}${k}.webp)"><b>${esc(D.cardName(c))}</b></span>`;
+  const xanh = w || ['guard', 'protect', 'quickstep', 'remedy', 'steady', 'switch', 'tailwind', 'vantage', 'reinforce', 'bandage', 'whetstone', 'lucky', 'tagout', 'peek', 'encore', 'weakpoint'].includes(k);
+  return DO3D.html(k, esc(D.cardName(c)), xanh ? 'xanh' : 'do', { co, tinh: !THE3D.bat, the: 'span', cls: `fc f ${w ? 'vk' : ''} ${xanh ? 'xanh' : ''}`, attr: `data-fc="${c}"` });
 }
-function cardFace(c, cls = '') {
+function cardFace(c, cls = '', co) {
   const w = c[0] === 'w';
-  return `<div class="cf f ${w ? 'vk' : ''} ${cls}">${faceInner(c)}</div>`;
+  return `<div class="cf f ${w ? 'vk' : ''} ${cls}">${faceInner(c, co)}</div>`;
 }
 function cardBody(c) {
   const k = c.slice(2), w = c[0] === 'w';
@@ -3592,7 +3671,7 @@ function cardBody(c) {
 }
 // act: { label, ok, run } — nút gắn thẻ khi đang xếp bài
 function cardInfo(c, act) {
-  sheet(`<div class="cd">${cardFace(c, 'big')}<div class="cd-t"><h2>${esc(D.cardName(c))}</h2><span class="cd-k">${cardKind(c)}</span></div></div>${cardBody(c)}
+  sheet(`<div class="cd">${cardFace(c, 'big', 'to')}<div class="cd-t"><h2>${esc(D.cardName(c))}</h2><span class="cd-k">${cardKind(c)}</span></div></div>${cardBody(c)}
     ${act ? `<button class="btn main" data-act-ok ${act.ok ? '' : 'disabled'}>${esc(act.label)}</button>${act.ok ? '' : `<p class="muted" style="font-size:12.5px;text-align:center;margin:2px 0 0">${esc(act.why || '')}</p>`}` : ''}`,
     (el, close) => { const b = el.querySelector('[data-act-ok]'); if (b) b.onclick = () => { close(); act.run(); }; });
 }
@@ -3606,7 +3685,7 @@ const hinhTxt = () => 'Hình 3D: ' + (TRAN3D.nhe ? 'nhẹ' : 'đầy đủ');
 function hinhBind(el) { const b = el.querySelector('[data-hinh]'); if (b) b.onclick = () => { TRAN3D.nhe = !TRAN3D.nhe; b.textContent = hinhTxt(); }; }
 TRAN3D.khiCham = () => toast('Máy hơi chậm, màn trận đã chuyển sang bản nhẹ', 2600);
 function menu() {
-  sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button>${TRAN_CUOI ? '<button class="btn" data-tc>Diễn biến trận vừa rồi</button>' : ''}<button class="btn" data-l>Nhật ký ván</button><button class="btn" data-am="nhac">Nhạc nền: ${AM.nhac ? 'bật' : 'tắt'}</button><button class="btn" data-am="sfx">Tiếng đánh: ${AM.sfx ? 'bật' : 'tắt'}</button><button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button><button class="btn" data-q>Bỏ ván, về màn đầu</button>`, (el, close) => {
+  sheet(`<h2>Menu</h2><button class="btn" data-r>Luật chơi</button>${TRAN_CUOI ? '<button class="btn" data-tc>Diễn biến trận vừa rồi</button>' : ''}<button class="btn" data-l>Nhật ký ván</button><button class="btn" data-am="nhac">Nhạc nền: ${AM.nhac ? 'bật' : 'tắt'}</button><button class="btn" data-am="sfx">Tiếng đánh: ${AM.sfx ? 'bật' : 'tắt'}</button><button class="btn" data-hinh>${hinhTxt()}</button><button class="btn" data-the3d>${theTxt()}</button><button class="btn" data-mat-the>${matTxt()}</button><button class="btn" data-q>Bỏ ván, về màn đầu</button>`, (el, close) => {
     hinhBind(el);
     el.querySelectorAll('[data-am]').forEach(b => b.onclick = () => { const k = b.dataset.am; if (k === 'nhac') setNhac(!AM.nhac); else { AM.sfx = !AM.sfx; saveAm(); } b.textContent = (k === 'nhac' ? 'Nhạc nền: ' : 'Tiếng đánh: ') + (AM[k] ? 'bật' : 'tắt'); });
     el.querySelector('[data-r]').onclick = () => { close(); rulesSheet(); };
@@ -3917,7 +3996,7 @@ function gallery(tab) {
     <div class="gl-3ds"><a class="t8-hex gl-3d" href="web-gioi-thieu/?game" style="background-image:linear-gradient(90deg,rgba(20,5,12,.8),transparent),url(anh/mat/riina.webp);background-position:0 0,50% 40%">Nhân vật 3D<small>20 người quanh trăng máu</small></a>
     <a class="t8-hex gl-3d" href="vu-khi/?game" style="background-image:linear-gradient(90deg,rgba(20,5,12,.85) 30%,transparent),url(anh/ui7/vkc-xich.webp);background-position:0 0,50% 38%">Kho vũ khí 3D<small>xem cấu trúc và chiêu</small></a></div>
     <div class="gl-tabs">${Object.keys(tabs).map(t => `<button class="${t === tab ? 'on' : ''}" data-tab="${t}">${tabs[t]}</button>`).join('')}</div>
-    ${filt}${body}`;
+    ${tab === 'vk' || tab === 'cn' ? `<button class="btn mt-b" data-mat-the>${matTxt()}</button>` : ''}${filt}${body}`;
   $app.querySelector('[data-back]').onclick = startScreen;
   $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => gallery(b.dataset.tab));
   $app.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { GL[b.dataset.gf] = b.dataset.v; const y = window.scrollY; gallery(tab); window.scrollTo(0, y); });
@@ -5570,7 +5649,7 @@ function confirmSheet(title, text, yes, no) {
 }
 function pickFnSheet(title, text, fns, skip, hideHid) {
   return new Promise(res => {
-    $sheet.innerHTML = `<div class="sheet"><div><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="hand" style="flex-wrap:wrap">${hideHid ? fns.map(f => D.HIDDEN[f] ? `<button class="hc f" data-hc="f:${f}"><span class="fc f" style="background-image:url(anh/ui7/lung.webp)"><b>Lá úp</b></span></button>` : handHtml(['f:' + f], {})).join('') : handHtml(fns.map(f => 'f:' + f), {})}</div>${skip ? `<button class="btn" data-n>${esc(skip)}</button>` : ''}</div></div>`;
+    $sheet.innerHTML = `<div class="sheet"><div><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="hand" style="flex-wrap:wrap">${hideHid ? fns.map(f => D.HIDDEN[f] ? `<button class="hc f" data-hc="f:${f}"><span class="fc f" style="background-image:url(anh/ui7/lung.webp)"></span></button>` : handHtml(['f:' + f], {})).join('') : handHtml(fns.map(f => 'f:' + f), {})}</div>${skip ? `<button class="btn" data-n>${esc(skip)}</button>` : ''}</div></div>`;
     $sheet.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => { $sheet.innerHTML = ''; res(b.dataset.hc.slice(2)); });
     const n = $sheet.querySelector('[data-n]'); if (n) n.onclick = () => { $sheet.innerHTML = ''; res(null); };
   });
