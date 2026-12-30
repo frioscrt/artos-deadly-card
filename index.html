@@ -1871,6 +1871,7 @@ function mkSide(u, opp, scene) {
   if (scene.id === 'khachsan') { s.teleport = false; }
   if (u.traumaVs && u.traumaVs === opp.char) { s.pct.atk -= 0.1; s.trauma = true; }
   if (u.artos) s.artos = true;
+  if (u.lac === 1) s.lac = 1; // đã lắc, còn một lần thức tỉnh (0.68)
   if (u.form) { s.artos = s.hoa = true; for (const x in FORM) if (x !== 'hp') s.pct[x] += FORM[x]; s.hp = s.maxHp = Math.round(s.maxHp * (1 + FORM.hp)); s.buffs.push(FORM_CHU); } // form Artos trong ván thường (0.64)
   if (u.nc && u.nc.length && (sig || !c.sig)) { s.nc = {}; for (const k of u.nc) s.nc[k] = 1; if (s.nc.vong5) s.arrowMax = NCN.vong5; if (s.nc.nhinthem) s.sense += NCN.nhinthem; if (s.nc.muonten && !s.archer) { s.ranged = true; s.archer = true; s.arrowMax = NCN.tenMuon; s.muon = 1; } if (s.nc.themdom && s.dominion) s.dominion += NCN.domThem; if (s.nc.themdia) s.cw += NCN.themdia; if (s.nc.thechan) s.do1 = 1; if (s.nc.goibo) s.bo0 = 1; } // leo ảo cảnh
   if (opp.nc && opp.nc.includes('congtay') && CHARS[opp.char] && opp.w === CHARS[opp.char].sig) s.cong = NCN.cong;
@@ -2401,7 +2402,7 @@ function unlockFns(X, ev) {
 // Joining Request (Sol ngồi ghế, Clair 13/12): quái ngồi ghế của đối thủ ra đánh thay quái của họ.
 // Quái ghế cầm bài của quái bị thay (vũ khí không dùng được thì bỏ), không có Fear, Trauma, Song sinh; tim vẫn là của quái bị thay.
 function joinUnit(u, bench) {
-  return Object.assign({}, u, { char: bench, w: u.w && canUse(bench, u.w, u.team) ? u.w : null, fear: 0, traumaVs: null, twin: 0, form: 0, joined: u.char });
+  return Object.assign({}, u, { char: bench, w: u.w && canUse(bench, u.w, u.team) ? u.w : null, fear: 0, traumaVs: null, twin: 0, form: 0, lac: 0, joined: u.char });
 }
 // Tag Out (Clair 14/12): lúc lật bài, quái ra sân đổi với người ngồi ghế bên mình. Giống Joining Request nhưng do mình chọn:
 // người ghế cầm đồ đang gắn (trừ vũ khí riêng không cầm được), máu của mình, tim vẫn là của quái bị thay. Lá Tag Out dùng xong rời trận.
@@ -2631,7 +2632,7 @@ function fullTeam(p) { return p.team.concat(p.table ? [p.table] : []); }
 // dựng "u" cho mkSide từ một quái của một bên
 function unitFor(G, si, ui, eq) {
   const p = G.sides[si], u = p.units[ui]; eq = eq || { w: null, fns: [] };
-  return { lives: u.lives, form: u.form ? 1 : 0, char: u.char, w: eq.w, fns: eq.fns.slice(), fear: u.fear, team: fullTeam(p), encore: p.lastFn, twin: u.twin === 2 ? 2 : u.twin ? 1 : 0, bocon: u.bocon ? 1 : 0,
+  return { lives: u.lives, form: u.form ? 1 : 0, lac: u.lac || 0, char: u.char, w: eq.w, fns: eq.fns.slice(), fear: u.fear, team: fullTeam(p), encore: p.lastFn, twin: u.twin === 2 ? 2 : u.twin ? 1 : 0, bocon: u.bocon ? 1 : 0,
     traumaVs: u.killedTurn === G.turn - 1 ? u.killedBy : null };
 }
 // mất tim sau lượt; trả true nếu Bộ ba chính diện cứu
@@ -2640,7 +2641,11 @@ function unitFor(G, si, ui, eq) {
 // Mỗi bên chỉ được hỏi một lần cả ván, nên không bao giờ có hai Striker cùng form. All-in mất thẳng 2 tim thì chưa hỏi.
 const FORM = { atk: 0.2, def: 0.2, spd: 0.1, hp: 0.2 }, FORM_CHU = 'Form Artos +20% ATK, DEF, HP, +10% SPD';
 function formAsk(G) { return G.sides.map(p => p.hoiMat || p.units.some(u => u.form) ? -1 : p.units.findIndex(u => u.alive && u.lives === 2)); } // quái được hỏi của từng bên, -1 là không
-function formTake(p, i, gat) { p.hoiMat = 1; const u = p.units[i]; if (gat && u && u.alive && u.lives === 2) { u.lives = 1; u.form = 1; } return !!(u && u.form); }
+function formTake(p, i, gat) { p.hoiMat = 1; const u = p.units[i]; if (u && u.alive && u.lives === 2) { if (gat) { u.lives = 1; u.form = 1; } else u.lac = 1; } return !!(u && u.form); }
+// 0.68 Lật kèo giữa trận (Clair chốt 30/12): Striker đã lắc mà cuối một pha còn từ 1/3 HP trở xuống thì thức tỉnh tại chỗ, tới hết trận đó, một lần cả ván. Hết pha cuối thì thôi (không hồi máu suông để thắng điểm).
+const TINH = { moc: 1 / 3, hoi: 0.3, atk: 0.3, def: 0.2, spd: 0.1 }, TINH_CHU = 'Thức Tỉnh +30% ATK, +20% DEF, +10% SPD';
+function tinhDuoc(s, st) { return s.lac === 1 && !s.dead && !s.escaped && s.hp > 0 && s.hp <= s.maxHp * TINH.moc && st.phase < maxPh(st); }
+function tinhLen(s, u) { s.lac = 2; if (u) u.lac = 2; s.tinh = true; for (const x of ['atk', 'def', 'spd']) s.pct[x] += TINH[x]; const h = s.rot ? 0 : Math.min(s.maxHp - s.hp, Math.round(s.maxHp * TINH.hoi)); s.hp += h; s.buffs.push(TINH_CHU); return h; } // trả số máu hồi
 function aiForm(G, si) { return rnd() < AI_FORM; }
 let AI_FORM = 0.5;
 function markDeath(G, p, u, killerSide, killerChar) {
@@ -2781,7 +2786,7 @@ function cleanup(G, ai, attPlan, defPlan, fought) {
   }
 }
 
-root.DC = { FORM, FORM_CHU, formAsk, formTake, aiForm, cloneSt, evalPhase, NC, NCN, LEO, co, matNang, tangDon, MAX_PHASE, TEA_PHASE, maxPh, DARK_FROM, R, N, seed, getSeed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, TAGS, STAT_TEN, PHE, LINKS, THUAN, NGHICH, FN, FNS, FN_RANK, fnFor, PASSIVE, HIDDEN, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName, pctTxt, DRAW_ATT, DRAW_DEF,
+root.DC = { TINH, TINH_CHU, tinhDuoc, tinhLen, FORM, FORM_CHU, formAsk, formTake, aiForm, cloneSt, evalPhase, NC, NCN, LEO, co, matNang, tangDon, MAX_PHASE, TEA_PHASE, maxPh, DARK_FROM, R, N, seed, getSeed, rnd, ri, shuffle, pick, CHARS, USES, WEAPONS, SCENES, TAGS, STAT_TEN, PHE, LINKS, THUAN, NGHICH, FN, FNS, FN_RANK, fnFor, PASSIVE, HIDDEN, STANCE, BUDGET, HAND_MAX, stars, canUse, cardName, pctTxt, DRAW_ATT, DRAW_DEF,
   teamFx, hasLink, banned, COPY_LIM, copyMax, padDeck, GACHA, GACHA_PH, WILD, START_DRAW, FN_SLOTS, fnBase, fnScore, tagOutCan, tagOut, aiTagOut, livesAtStake, rememberFn, SWAPS, SWAP_SEE, swapTop, swapCan, swapDo, deadCard, aiSwap, flipFn, FLIP_NOW, FLIP_END, retaliate, phesOf, buffPhe, arrestLock, unlockFns, joinUnit, aiJoin, fullTeam, unitFor, loseLife, markDeath, newBattle, tagsAt, hasTag, sceneFit, sceneLines, flying, shadowOn, arrowRain, peekKind, battleWinner, leonDebuffs, TB_WHEN, tableCan, tableUse, aiTable, twinAfter, canCanLoser, pickCard, bladeRate,
   mkSide, phase, checkDeath, effAtk, effDef, effSpd, aiStance, matrixFor, solve, rollD20, canActivate, applyFn, aiActivate, stripBest, stripFn,
   roster, legalTeams, legalSquads, squadCost, setBudget, buildDeck, autoDeck, deckProblem, deckCount, usableWeapons, DECK_SIZE, COPY_MAX, draw, takeFromHand, newGame, attackerOf, flipScenes, returnScenes, aiTeam, aiAttackPlan, aiDefendPlan,
@@ -2921,9 +2926,9 @@ gl_FragColor=vec4(c*(1.1+b),1.);}`;
 const THE3D = (() => {
   const KEY = 'artos-deadly-card-the3d', EM = matchMedia('(prefers-reduced-motion:reduce)');
   // mép trên của tóc trên tranh (lam-la-3d.js in ra), để kéo ai cũng nhô khỏi khung bằng nhau
-  const DINH = { clevia: .022, luke: .024, gerald: .008, leon: .023, riina: .009, sylvie: .034, silas: .01, vesper: .028, noah: .044, noel: .056, sora: .05, sol: .068, selina: .052, viktor: .095, lysandra: .082, edgar: .058, joel: .061, dante: .108, mary: .097, nipharie: .017, 'nipharie-artos': .023, 'leon-artos': .027, 'noah-artos': .067, 'viktor-artos': .04, 'lysandra-artos': .04, 'edgar-artos': .04, 'sora-artos': .04, 'selina-artos': .04, 'gerald-artos': .04, 'sol-artos': .04, 'riina-artos': .035, 'silas-artos': 0.04, 'mary-artos': 0.033, 'clevia-artos': .04, 'dante-artos': 0.029, 'luke-artos': 0.024, 'vesper-artos': .04, 'joel-artos': .04, 'sylvie-artos': .035, 'noel-artos': 0.028 };
-  const GIUA = ['noah', 'nipharie'], KHONG_MAT = ['noah', 'noel', 'nipharie-artos', 'leon-artos', 'noah-artos', 'viktor-artos', 'lysandra-artos', 'edgar-artos', 'sora-artos', 'selina-artos', 'gerald-artos', 'sol-artos', 'riina-artos', 'silas-artos', 'mary-artos', 'clevia-artos', 'dante-artos', 'luke-artos', 'vesper-artos', 'joel-artos', 'sylvie-artos', 'noel-artos'], NHO = .05, PHONG = 1.07, DAY = 5; // DAY: số lát xếp thành bề dày
-  const NL = { clevia: 'Unlock', luke: 'Anomaly Sense', leon: 'Chain', riina: 'Parasol', silas: 'Gale', gerald: 'The Shadow', sylvie: 'Tether', vesper: 'Encore', noah: 'Myriad', noel: 'Twin Bond', sora: 'Arrest', sol: 'Dominion', selina: 'Understudy', viktor: 'Phantom Limb', lysandra: 'Counterweight', edgar: 'Steeped', joel: 'Blueprint', mary: 'Keepsake', dante: 'Titan', nipharie: 'Switchblade', 'nipharie-artos': 'Switchblade', 'leon-artos': 'Chain', 'noah-artos': 'Myriad', 'riina-artos': 'Parasol', 'silas-artos': 'Gale', 'mary-artos': 'Keepsake', 'clevia-artos': 'Unlock', 'dante-artos': 'Titan', 'luke-artos': 'Anomaly Sense', 'vesper-artos': 'Encore', 'joel-artos': 'Blueprint', 'sylvie-artos': 'Tether', 'noel-artos': 'Twin Bond', 'sora-artos': 'Arrest', 'selina-artos': 'Understudy', 'gerald-artos': 'The Shadow', 'sol-artos': 'Dominion', 'viktor-artos': 'Phantom Limb', 'lysandra-artos': 'Counterweight', 'edgar-artos': 'Steeped' };
+  const DINH = { clevia: .022, luke: .024, gerald: .008, leon: .023, riina: .009, sylvie: .034, silas: .01, vesper: .028, noah: .044, noel: .056, sora: .05, sol: .068, selina: .052, viktor: .095, lysandra: .082, edgar: .058, joel: .061, dante: .108, mary: .097, nipharie: .017, 'nipharie-artos': .023, 'nipharie-tinh': .015, 'leon-tinh': .015, 'clevia-tinh': 0.018, 'dante-tinh': 0.069, 'edgar-tinh': 0.092, 'gerald-tinh': 0.015, 'joel-tinh': 0.016, 'luke-tinh': 0.016, 'lysandra-tinh': 0.016, 'mary-tinh': 0.06, 'noah-tinh': 0.016, 'noel-tinh': 0.036, 'riina-tinh': 0.015, 'selina-tinh': 0.047, 'silas-tinh': 0.016, 'sol-tinh': 0.034, 'sora-tinh': 0.037, 'sylvie-tinh': 0.024, 'vesper-tinh': 0.077, 'viktor-tinh': 0.016, 'leon-artos': .027, 'noah-artos': .067, 'viktor-artos': .04, 'lysandra-artos': .04, 'edgar-artos': .04, 'sora-artos': .04, 'selina-artos': .04, 'gerald-artos': .04, 'sol-artos': .04, 'riina-artos': .035, 'silas-artos': 0.04, 'mary-artos': 0.033, 'clevia-artos': .04, 'dante-artos': 0.029, 'luke-artos': 0.024, 'vesper-artos': .04, 'joel-artos': .04, 'sylvie-artos': .035, 'noel-artos': 0.028 };
+  const GIUA = ['noah', 'nipharie'], KHONG_MAT = ['noah', 'noel', 'nipharie-tinh', 'leon-tinh', 'clevia-tinh', 'dante-tinh', 'edgar-tinh', 'gerald-tinh', 'joel-tinh', 'luke-tinh', 'lysandra-tinh', 'mary-tinh', 'noah-tinh', 'noel-tinh', 'riina-tinh', 'selina-tinh', 'silas-tinh', 'sol-tinh', 'sora-tinh', 'sylvie-tinh', 'vesper-tinh', 'viktor-tinh', 'nipharie-artos', 'leon-artos', 'noah-artos', 'viktor-artos', 'lysandra-artos', 'edgar-artos', 'sora-artos', 'selina-artos', 'gerald-artos', 'sol-artos', 'riina-artos', 'silas-artos', 'mary-artos', 'clevia-artos', 'dante-artos', 'luke-artos', 'vesper-artos', 'joel-artos', 'sylvie-artos', 'noel-artos'], NHO = .05, PHONG = 1.07, DAY = 5; // DAY: số lát xếp thành bề dày
+  const NL = { clevia: 'Unlock', luke: 'Anomaly Sense', leon: 'Chain', riina: 'Parasol', silas: 'Gale', gerald: 'The Shadow', sylvie: 'Tether', vesper: 'Encore', noah: 'Myriad', noel: 'Twin Bond', sora: 'Arrest', sol: 'Dominion', selina: 'Understudy', viktor: 'Phantom Limb', lysandra: 'Counterweight', edgar: 'Steeped', joel: 'Blueprint', mary: 'Keepsake', dante: 'Titan', nipharie: 'Switchblade', 'nipharie-tinh': 'Switchblade', 'leon-tinh': 'Chain', 'clevia-tinh': 'Unlock', 'dante-tinh': 'Titan', 'edgar-tinh': 'Steeped', 'gerald-tinh': 'The Shadow', 'joel-tinh': 'Blueprint', 'luke-tinh': 'Anomaly Sense', 'lysandra-tinh': 'Counterweight', 'mary-tinh': 'Keepsake', 'noah-tinh': 'Myriad', 'noel-tinh': 'Twin Bond', 'riina-tinh': 'Parasol', 'selina-tinh': 'Understudy', 'silas-tinh': 'Gale', 'sol-tinh': 'Dominion', 'sora-tinh': 'Arrest', 'sylvie-tinh': 'Tether', 'vesper-tinh': 'Encore', 'viktor-tinh': 'Phantom Limb', 'nipharie-artos': 'Switchblade', 'leon-artos': 'Chain', 'noah-artos': 'Myriad', 'riina-artos': 'Parasol', 'silas-artos': 'Gale', 'mary-artos': 'Keepsake', 'clevia-artos': 'Unlock', 'dante-artos': 'Titan', 'luke-artos': 'Anomaly Sense', 'vesper-artos': 'Encore', 'joel-artos': 'Blueprint', 'sylvie-artos': 'Tether', 'noel-artos': 'Twin Bond', 'sora-artos': 'Arrest', 'selina-artos': 'Understudy', 'gerald-artos': 'The Shadow', 'sol-artos': 'Dominion', 'viktor-artos': 'Phantom Limb', 'lysandra-artos': 'Counterweight', 'edgar-artos': 'Steeped' };
   // mặc định bật, trừ máy yếu thấy rõ hoặc người đã xin giảm chuyển động
   let goc = 'anh/la3d/', lung = 'web-gioi-thieu/anh/', giu = false, bat = !EM.matches && !(navigator.deviceMemory < 4) && !(navigator.hardwareConcurrency < 4), cham = null, ds = [], chay = 0, cu = 0, dem = 0, tong = 0;
   try { const v = localStorage.getItem(KEY); if (v) bat = v !== '0'; giu = v === '2'; } catch (e) {}
@@ -3354,10 +3359,10 @@ const LEO_KEY = 'artos-deadly-card-leo-v1', LEO_DO = '#FF3B52';
 const leoDoc = () => { try { const p = JSON.parse(localStorage.getItem(LEO_KEY) || 'null'); return p && p.v === 1 ? p : null; } catch (e) { return null; } };
 const leoMoi = () => ({ v: 1, muc: 0, xa: 0, luot: 0, thang: 0, trum: null, run: null });
 function leoLuu() { if (!LV) return; if (LV.p.run) LV.p.hat = D.getSeed(); try { localStorage.setItem(LEO_KEY, JSON.stringify(LV.p)); } catch (e) { if (!LV.bao) { LV.bao = 1; toast('Trình duyệt không cho lưu (tab ẩn danh?). Đóng trang là mất lượt này.', 3200); } } }
-const mauCua = s => s.artos ? LEO_DO : MAU[s.char];
+const mauCua = s => s.tinh ? mauTinh(s.char) : s.artos ? LEO_DO : MAU[s.char];
 // tranh form Artos đã vẽ: dùng thẳng; ai chưa có tranh thì tạm ám đỏ lá thường (ARTOS_SAU, ARTOS_TRUOC)
 const ARTOS_TRANH = new Set(Object.keys(window.DC.CHARS));
-const daoAnh = dt => `anh/tran/phi-tieu${dt ? '-artos' : ''}.webp`, daoBay = dt => `anh/tran/phi-tieu-lan${dt ? '-artos' : ''}.webp`, lopArtos = k => ARTOS_TRANH.has(k) ? 'artos tranh' : 'artos', matCua = s => s.artos && ARTOS_TRANH.has(s.char) ? s.char + '-artos' : s.char;
+const daoAnh = dt => `anh/tran/phi-tieu${dt ? '-artos' : ''}.webp`, daoBay = dt => `anh/tran/phi-tieu-lan${dt ? '-artos' : ''}.webp`, lopArtos = k => ARTOS_TRANH.has(k) ? 'artos tranh' : 'artos', matCua = s => s.tinh ? maTinh(s.char) : s.artos && ARTOS_TRANH.has(s.char) ? s.char + '-artos' : s.char;
 const laNv = (k, artos, o) => !artos ? laTo(k, o) : ARTOS_TRANH.has(k) ? laTo(k + '-artos', o) : ARTOS_SAU + laTo(k, o) + ARTOS_TRUOC;
 const ncTen = (nv, k) => D.NC[nv][k][0];
 
@@ -4449,7 +4454,7 @@ function formSheet(p, i) {
     $sheet.innerHTML = `<div class="sheet fm-h" role="dialog" aria-label="Con mắt hỏi"><div>
       <p class="fm-lo">“Đưa ta một tim nữa. Ta cho ngươi thành thứ nó phải sợ.”</p>
       <div class="fm-hai"><div>${laTo(u.char, { ry: 7 })}<b>${heartsHtml(2)}</b></div><div class="fm-ar">${laTo(u.char + '-artos', { ry: -7 })}<b>${heartsHtml(1)}</b></div></div>
-      <p class="fm-luat"><b>Gật:</b> ${c.ten} còn 1 tim, hoá form Artos tới hết ván: ${pt(D.FORM.atk)} ATK, DEF, HP, ${pt(D.FORM.spd)} SPD.<br><b>Lắc:</b> giữ 2 tim. Cả ván con mắt chỉ hỏi đội bạn một lần.</p>
+      <p class="fm-luat"><b>Gật:</b> ${c.ten} còn 1 tim, hoá form Artos tới hết ván: ${pt(D.FORM.atk)} ATK, DEF, HP, ${pt(D.FORM.spd)} SPD.<br><b>Lắc:</b> giữ 2 tim. Một lần cả ván, còn 1/3 HP thì Thức Tỉnh: hồi ${pt(D.TINH.hoi).slice(1)} HP, ${pt(D.TINH.atk)} ATK hết trận.</p>
       <div class="fm-nut"><button class="btn" data-n>Lắc, giữ 2 tim</button><button class="btn main" data-y>Gật, đổi 1 tim</button></div></div></div>`;
     $sheet.querySelector('[data-y]').onclick = () => xong(true); $sheet.querySelector('[data-n]').onclick = () => xong(false);
   });
@@ -4461,6 +4466,24 @@ async function formCine(p, i) {
     TRAN3D.mat(0); sfx('pre'); await el.wait(900); root.classList.add('lat'); sfx('flip'); await el.wait(420); root.classList.add('ra'); sfx('clash'); await el.wait(2300); TRAN3D.nham();
   });
   await playEye(u.char + '-artos', 1300);
+}
+// ---------- 0.68 Thức Tỉnh: Striker đã lắc, còn 1/3 HP thì lật kèo ngay giữa trận (luật: TINH, tinhDuoc, tinhLen ở engine.js) ----------
+const TINH_TRANH = new Set(Object.keys(window.DC.CHARS)); // tranh "Nứt sáng", đủ 20 người từ 30/12; thêm người mới mà chưa có tranh thì bỏ khỏi đây, tạm dùng lá thường cháy sáng
+const maTinh = k => TINH_TRANH.has(k) ? k + '-tinh' : k, mauTinh = k => MAU[k + '-tinh'] || MAU[k];
+async function tinhHoi(T, st, rows, notes) {
+  for (const i of [T.ai, T.di]) { const s = T.bs[i]; if (!D.tinhDuoc(s, st)) continue;
+    const u = G.sides[i].units[i === T.ai ? T.att.att : T.tgt], g = i === T.ai ? T.uA : T.uD, h = D.tinhLen(s, u), ten = D.CHARS[s.char].ten; g.lac = 2; g.tinh = 1;
+    notes.push(`Thức Tỉnh (${sideLabel(i)}): ${ten} ${h ? 'hồi ' + h + ' HP, ' : ''}+30% ATK, +20% DEF, +10% SPD tới hết trận.`); (window.__tinh = window.__tinh || []).push([i, s.char, st.phase, h]);
+    if (AUTO) continue; await tinhCine(i, s, h); battleView(T, st, { ctl: 'none', rows, notes, mid: '' }); await sleep(900); }
+}
+// lá thường rung, nứt ra ánh sáng, vỡ, lộ lá Thức Tỉnh, rồi dải mắt
+async function tinhCine(i, s, h) {
+  const c = D.CHARS[s.char], nut = ['M50 72L41 58 46 46 33 34 36 21 25 8', 'M50 72L63 61 59 48 73 37 70 24 84 13', 'M50 72L36 80 30 95 14 101 9 116', 'M50 72L60 86 57 101 72 113 70 132', 'M50 72L30 68 18 72 3 63', 'M50 72L71 74 82 68 97 76', 'M50 72L46 92 38 108 42 124 33 138'];
+  await cineRun('ti-c', `<div class="ti-la"><div class="ti-a">${laTo(s.char)}<svg viewBox="0 0 100 140" aria-hidden="true">${nut.map((d, n) => `<path d="${d}" pathLength="1" style="--n:${n}"/>`).join('')}</svg></div><i class="ti-tia"></i><div class="ti-b ${TINH_TRANH.has(s.char) ? '' : 'tam'}">${laTo(maTinh(s.char))}</div>${Array.from({ length: 16 }, (_, n) => `<u style="--g:${n * 22.5 + (n % 3) * 6}deg;--x:${120 + (n * 37) % 90}px;--k:${8 + (n * 5) % 13}px"></u>`).join('')}</div><i class="ti-loe"></i><div class="ti-chu"><small>${i === ME ? 'Bạn' : esc(G.sides[i].name)} đã lắc với con mắt</small><b>${c.ten} Thức Tỉnh</b><p>${h ? `Hồi ${h} HP, ` : ''}+30% ATK tới hết trận</p></div>`, async (el, root) => {
+    el.style.setProperty('--c', mauTinh(s.char)); await Promise.race([Promise.all([...el.querySelectorAll('img')].map(x => x.decode().catch(() => 0))), sleep(900)]);
+    TRAN3D.mat(0); root.classList.add('nut'); sfx('pre'); await el.wait(1150); root.classList.add('no'); sfx('clash'); await el.wait(2500); TRAN3D.nham();
+  });
+  await playEye(maTinh(s.char), 1300);
 }
 async function formHoi() {
   if (TUT || LV || DV || G.sides.some(p => p.units.every(u => !u.alive))) return;
@@ -4480,7 +4503,7 @@ body:has(.fm-h,.fm-c) #app{opacity:0}#app{transition:opacity .3s}.fm-h{backgroun
 @media (min-height:501px){body:has(.fm-h) #tr3 canvas,body:has(.fm-h) #tr3 .tr-tr{translate:0 -31svh;scale:.72;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}.fm-h{background:linear-gradient(rgba(6,1,4,0) 18%,rgba(6,1,4,.72) 42%,rgba(6,1,4,.88));padding-top:26svh!important;padding-bottom:14px!important}}
 .fm-h>div{text-align:center;background:none!important;border:0!important;box-shadow:none!important}
 .fm-lo{font:italic 400 clamp(19px,5.4vw,26px)/1.35 "Literata",Georgia,serif!important;color:#F6D9DC!important;text-shadow:0 0 18px #c21f38,0 0 4px #000;margin:0 0 14px!important;text-wrap:balance}
-.fm-hai{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:min(400px,calc(105svh - 440px));margin:0 auto 14px}.fm-hai>div{min-width:0}.fm-hai img:not(.l3 img){width:100%;display:block;border-radius:5%}.fm-hai b{display:flex;justify-content:center;gap:5px;margin-top:16px;font-size:22px;line-height:1}
+.fm-hai{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:min(400px,calc(105svh - 480px));margin:0 auto 14px}.fm-hai>div{min-width:0}.fm-hai img:not(.l3 img){width:100%;display:block;border-radius:5%}.fm-hai b{display:flex;justify-content:center;gap:5px;margin-top:16px;font-size:22px;line-height:1}
 .fm-hai .l3-nl{display:none}.fm-ar{animation:fmTho 2.6s ease-in-out infinite}@keyframes fmTho{0%,100%{filter:brightness(.62)}50%{filter:brightness(1.08) drop-shadow(0 0 16px #c21f38)}}
 .fm-luat{text-align:left!important;font-size:16px!important;line-height:1.5!important;margin:0 auto 14px!important;max-width:440px;color:#EFE6E8!important}
 .fm-nut{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:0 auto}.fm-nut .btn{margin:0;width:100%;padding-left:8px;padding-right:8px}
@@ -4488,6 +4511,20 @@ body:has(.fm-h,.fm-c) #app{opacity:0}#app{transition:opacity .3s}.fm-h{backgroun
 .fm-a{animation:fmRun .9s linear}@keyframes fmRun{0%{filter:none}60%{filter:brightness(.7) sepia(.6) hue-rotate(-50deg) saturate(3)}100%{filter:brightness(1.7) sepia(1) hue-rotate(-50deg) saturate(5)}}
 .fm-c .fm-b{transform:rotateY(-90deg);visibility:hidden}.fm-c .lat .fm-a{transform:rotateY(90deg)}.fm-c .ra .fm-a{visibility:hidden}.fm-c .ra .fm-b{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.1,.8,.2,1);filter:drop-shadow(0 0 30px #c21f38)}
 .fm-chu{text-align:center;opacity:0;transition:opacity .5s .25s}.fm-c .ra .fm-chu{opacity:1}.fm-chu small{color:#F0A6B0;font-size:15px}.fm-chu b{display:block;font:400 clamp(26px,7.4vw,38px)/1.2 "Literata",Georgia,serif;color:#fff;text-shadow:0 0 22px #ff2f4b}.fm-chu p{margin:4px 0 0;font-size:16px;color:#EFE6E8}
+body:has(.ti-c) #app{opacity:0}.ti-c .cn-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.ti-la{position:relative;width:min(62vw,300px,42svh);aspect-ratio:5/7;perspective:1100px}.ti-a,.ti-b{position:absolute;inset:0}.ti-la img:not(.l3 img){width:100%;border-radius:5%}
+.ti-a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:9;filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 14px var(--c))}.ti-a path{fill:none;stroke:#fff;stroke-width:1.1;stroke-linejoin:bevel;stroke-dasharray:1;stroke-dashoffset:1}
+.nut .ti-a{animation:tiRun 1.15s linear}.nut .ti-a path{animation:tiVe .34s cubic-bezier(.2,.8,.3,1) calc(.12s + var(--n) * .12s) forwards}@keyframes tiVe{to{stroke-dashoffset:0;stroke-width:2.1}}
+@keyframes tiRun{0%{transform:none;filter:brightness(.5)}30%{transform:translate(-2px,1px) rotate(-.6deg)}45%{transform:translate(3px,-2px) rotate(.8deg)}60%{transform:translate(-4px,2px) rotate(-1deg)}75%{transform:translate(5px,-1px) rotate(1.2deg)}90%{transform:translate(-6px,2px) rotate(-1.3deg)}100%{transform:scale(1.05);filter:brightness(1.5)}}
+.ti-b{opacity:0;transform:scale(1.3)}.no .ti-a{visibility:hidden}.no .ti-b{opacity:1;transform:none;transition:transform .55s cubic-bezier(.1,.8,.2,1),opacity .1s;filter:drop-shadow(0 0 22px var(--c)) drop-shadow(0 0 60px color-mix(in srgb,var(--c) 60%,transparent))}
+.ti-tia{position:absolute;inset:-75%;opacity:0;background:repeating-conic-gradient(from 4deg,transparent 0 9deg,color-mix(in srgb,var(--c) 45%,transparent) 11deg 12deg,transparent 15deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}.no .ti-tia{animation:tiTia 2.8s ease-out forwards}@keyframes tiTia{0%{opacity:0;transform:scale(.4)}12%{opacity:1}100%{opacity:.35;transform:scale(1.1) rotate(16deg)}}
+.ti-la u{position:absolute;left:50%;top:50%;width:var(--k);height:calc(var(--k) * 1.7);margin:-10px;opacity:0;background:linear-gradient(135deg,#fff,var(--c));clip-path:polygon(40% 0,100% 35%,62% 100%,0 60%)}.no u{animation:tiManh 1.1s cubic-bezier(.1,.7,.3,1) forwards}@keyframes tiManh{0%{opacity:1;transform:rotate(var(--g)) translateX(20px)}70%{opacity:.9}100%{opacity:0;transform:rotate(var(--g)) translateX(calc(var(--x) * 1.5)) rotate(200deg) scale(.4)}}
+.ti-loe{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,#fff,var(--c) 34%,transparent 75%)}.no .ti-loe{animation:tiLoe .6s ease-out}@keyframes tiLoe{0%{opacity:.95}100%{opacity:0}}
+.ti-chu{text-align:center;opacity:0;transition:opacity .4s .3s;position:relative}.no .ti-chu{opacity:1}.ti-chu small{color:color-mix(in srgb,var(--c) 55%,#fff);font-size:15px}.ti-chu b{display:block;font:400 clamp(26px,7.4vw,38px)/1.2 "Literata",Georgia,serif;color:#fff;text-shadow:0 0 22px var(--c)}.ti-chu p{margin:4px 0 0;font-size:16px;color:#E8EEF6}
+.ti-b .l3-ten,.tinh .l3-ten{text-shadow:0 0 3px #000,0 0 6px #000,0 0 12px #000;color:#fff}
+.tn-c.tinh>.l3,.tn-c.tinh>img:first-child{filter:drop-shadow(0 0 14px var(--c));animation:tiTho 2.4s ease-in-out infinite}@keyframes tiTho{50%{filter:drop-shadow(0 0 26px var(--c)) brightness(1.08)}}.ti-b.tam>*{filter:brightness(1.25) contrast(1.1)}
+@media (max-height:500px){.ti-c .cn-in{flex-direction:row;gap:60px}.ti-la{width:min(30vw,46svh)}.ti-chu{text-align:left}}
+@media (prefers-reduced-motion:reduce){.nut .ti-a,.no .ti-tia,.no u,.tn-c.tinh>*{animation:none!important}}
 @media (max-height:500px){.fm-h{padding-top:20px!important;padding-bottom:14px!important}.fm-h>div{width:min(780px,100%)!important;max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:34px;align-content:center}.fm-hai{grid-column:1;grid-row:1/4;width:100%;max-width:calc(150svh - 170px);align-self:center;margin:0 auto}.fm-lo,.fm-luat,.fm-nut{grid-column:2}.fm-lo{align-self:end}.fm-nut{width:100%;align-self:start}}
 @media (prefers-reduced-motion:reduce){.fm-ar,.fm-a{animation:none}}
 </style>`);
@@ -4499,7 +4536,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.67';
+const GAME_VERSION = '0.68';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4508,7 +4545,7 @@ let G = null, ME = 0; // ME: bên người chơi đang cầm máy
 
 // ---------- hình ----------
 // Màu nhân vật lấy theo card nhân vật trên trang đọc (tools/card-nhan-vat/README.md).
-const MAU = { clevia: '#D4697E', luke: '#8EAEE3', leon: '#B4C2D0', riina: '#F0DCA8', silas: '#9CC79A', gerald: '#A49ACC', sylvie: '#F2946A', vesper: '#E27BC4', noah: '#7E9A6A', noel: '#8FD6C2', sora: '#5CC6C2', sol: '#D89A4A', selina: '#B7C49E', viktor: '#C8E04A', lysandra: '#E3C15A', edgar: '#C47F5E', joel: '#5474AE', dante: '#9C7A62', mary: '#D6B6E8', nipharie: '#4F9DFF', 'nipharie-artos': '#FF3B52', 'viktor-artos': '#FF3B52', 'lysandra-artos': '#FF3B52', 'edgar-artos': '#FF3B52', 'sora-artos': '#FF3B52', 'selina-artos': '#FF3B52', 'gerald-artos': '#FF3B52', 'sol-artos': '#FF3B52', 'riina-artos': '#FF3B52', 'silas-artos': '#FF3B52', 'mary-artos': '#FF3B52', 'clevia-artos': '#FF3B52', 'dante-artos': '#FF3B52', 'luke-artos': '#FF3B52', 'vesper-artos': '#FF3B52', 'joel-artos': '#FF3B52', 'sylvie-artos': '#FF3B52', 'noel-artos': '#FF3B52', 'leon-artos': '#FF3B52', 'noah-artos': '#FF3B52' };
+const MAU = { clevia: '#D4697E', luke: '#8EAEE3', leon: '#B4C2D0', riina: '#F0DCA8', silas: '#9CC79A', gerald: '#A49ACC', sylvie: '#F2946A', vesper: '#E27BC4', noah: '#7E9A6A', noel: '#8FD6C2', sora: '#5CC6C2', sol: '#D89A4A', selina: '#B7C49E', viktor: '#C8E04A', lysandra: '#E3C15A', edgar: '#C47F5E', joel: '#5474AE', dante: '#9C7A62', mary: '#D6B6E8', nipharie: '#4F9DFF', 'nipharie-tinh': '#40B0FF', 'leon-tinh': '#BEDEFF', 'clevia-tinh': '#FF78C3', 'dante-tinh': '#FFC428', 'edgar-tinh': '#FFA550', 'gerald-tinh': '#AA69FF', 'joel-tinh': '#4678FF', 'luke-tinh': '#5AB4FF', 'lysandra-tinh': '#FFCD32', 'mary-tinh': '#C882FF', 'noah-tinh': '#46F07D', 'noel-tinh': '#6EFFD2', 'riina-tinh': '#FFDE96', 'selina-tinh': '#B2E2BE', 'silas-tinh': '#BEF032', 'sol-tinh': '#FFB946', 'sora-tinh': '#28E6D7', 'sylvie-tinh': '#FF9628', 'vesper-tinh': '#FF3CAF', 'viktor-tinh': '#D7FF28', 'nipharie-artos': '#FF3B52', 'viktor-artos': '#FF3B52', 'lysandra-artos': '#FF3B52', 'edgar-artos': '#FF3B52', 'sora-artos': '#FF3B52', 'selina-artos': '#FF3B52', 'gerald-artos': '#FF3B52', 'sol-artos': '#FF3B52', 'riina-artos': '#FF3B52', 'silas-artos': '#FF3B52', 'mary-artos': '#FF3B52', 'clevia-artos': '#FF3B52', 'dante-artos': '#FF3B52', 'luke-artos': '#FF3B52', 'vesper-artos': '#FF3B52', 'joel-artos': '#FF3B52', 'sylvie-artos': '#FF3B52', 'noel-artos': '#FF3B52', 'leon-artos': '#FF3B52', 'noah-artos': '#FF3B52' };
 // Ảnh đã có trong anh/: cảnh canh-<id>.webp, vũ khí vk-<id>.webp. Ảnh mới vẽ xong thì thêm id vào đây.
 const HD_SKY = `<svg class="sky" viewBox="0 0 400 46" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="hdm" cx=".4" cy=".4"><stop offset="0" stop-color="#FF7383"/><stop offset=".7" stop-color="#C21F38"/><stop offset="1" stop-color="#7A1020"/></radialGradient><filter id="hdg"><feGaussianBlur stdDeviation="3"/></filter></defs><circle cx="66" cy="23" r="15" fill="#E0465A" opacity=".5" filter="url(#hdg)"/><circle cx="66" cy="23" r="12" fill="url(#hdm)"/><path d="M59 18q4-3 7 0M70 27q3 2 6-1M62 29q2 1 3 0" stroke="#5A0C1A" stroke-width="1.2" fill="none" opacity=".6"/><path d="M0 20q60-8 120 2t130-6 150 4" stroke="#7A1626" stroke-width="5" fill="none" opacity=".35" filter="url(#hdg)"/><path d="M0 46V34h10v-8h8v6h6V22h10v12h6v-8h12v20h8V30h6v-10h10v14h8v-6h10v18h6V26h12v10h8V18h4v-6h3v6h4v28h8V32h10v-6h8v8h10V24h12v22h8V30h6v-8h10v12h8v-10h10v22h6V20h6v-8h4v8h6v26h8V30h10v10h8V26h12v20h6V34h10v-6h8v18h10V24h10v22z" fill="#05070d" opacity=".95"/><path d="M0 46h400" stroke="#2C3A56"/></svg>`;
 const IMG_SCENE = new Set(['thanhpho', 'khachsan', 'lang', 'ham', 'ruong', 'giangduong', 'santap', 'sankhau', 'maimua', 'benhvien', 'thuvien', 'tiemkygui', 'gatau']);
@@ -5090,7 +5127,7 @@ const MAT = { clevia: { a: [1076, 630], b: [546, 801], i: [960, 543, 232] }, luk
   sora: { a: [592, 676], b: [999, 768], i: [504, 610, 176] }, noah: { a: [1046, 713], b: [493, 754], i: [915, 615, 261] }, noel: { a: [984, 716], b: [480, 752], i: [853, 618, 261] }, selina: { a: [553, 653], b: [1001, 731], i: [450, 576, 205] },
   joel: { a: [500, 601], b: [938, 701], i: [401, 526, 198] }, mary: { a: [1040, 779], b: [428, 689], i: [909, 681, 261] }, sol: { a: [580, 637], b: [933, 733], i: [493, 572, 176] }, viktor: { a: [535, 610], b: [946, 685], i: [443, 542, 183] },
   lysandra: { a: [929, 591], b: [546, 772], i: [830, 517, 198] }, edgar: { a: [592, 676], b: [928, 748], i: [497, 606, 189] }, dante: { a: [999, 550], b: [653, 449], i: [911, 484, 176] },
-  nipharie: { a: [547, 765], b: [968, 730], i: [416, 667, 261] }, 'nipharie-artos': { a: [561, 786], b: [984, 744], i: [0, 0, 8] }, 'leon-artos': { a: [498, 645], b: [1051, 854], i: [0, 0, 8] }, 'noah-artos': { a: [546, 745], b: [1035, 691], i: [0, 0, 8] }, 'clevia-artos': { a: [560, 805], b: [980, 728], i: [0, 0, 8] }, 'luke-artos': { a: [555, 778], b: [981, 756], i: [0, 0, 8] }, 'sylvie-artos': { a: [564, 833], b: [972, 705], i: [0, 0, 8] }, 'riina-artos': { a: [573, 854], b: [963, 678], i: [0, 0, 8] }, 'dante-artos': { a: [567, 625], b: [974, 751], i: [0, 0, 8] }, 'noel-artos': { a: [558, 814], b: [975, 722], i: [0, 0, 8] }, 'silas-artos': { a: [561, 815], b: [977, 721], i: [0, 0, 8] }, 'vesper-artos': { a: [551, 798], b: [985, 738], i: [0, 0, 8] }, 'mary-artos': { a: [552, 742], b: [987, 794], i: [0, 0, 8] }, 'joel-artos': { a: [558, 737], b: [981, 796], i: [0, 0, 8] }, 'sora-artos': { a: [553, 768], b: [979, 772], i: [0, 0, 8] }, 'selina-artos': { a: [557, 706], b: [979, 827], i: [0, 0, 8] }, 'gerald-artos': { a: [561, 828], b: [971, 708], i: [0, 0, 8] }, 'sol-artos': { a: [565, 700], b: [971, 836], i: [0, 0, 8] }, 'viktor-artos': { a: [555, 775], b: [981, 757], i: [0, 0, 8] }, 'lysandra-artos': { a: [565, 699], b: [967, 841], i: [0, 0, 8] }, 'edgar-artos': { a: [561, 717], b: [975, 819], i: [0, 0, 8] } };
+  nipharie: { a: [547, 765], b: [968, 730], i: [416, 667, 261] }, 'clevia-tinh': { a: [530, 842], b: [1003, 758], i: [0, 0, 8] }, 'dante-tinh': { a: [538, 731], b: [998, 868], i: [0, 0, 8] }, 'edgar-tinh': { a: [564, 749], b: [968, 845], i: [0, 0, 8] }, 'gerald-tinh': { a: [538, 837], b: [998, 756], i: [0, 0, 8] }, 'joel-tinh': { a: [549, 764], b: [991, 829], i: [0, 0, 8] }, 'luke-tinh': { a: [541, 810], b: [991, 783], i: [0, 0, 8] }, 'lysandra-tinh': { a: [549, 718], b: [983, 876], i: [0, 0, 8] }, 'mary-tinh': { a: [557, 783], b: [975, 810], i: [0, 0, 8] }, 'noah-tinh': { a: [542, 717], b: [994, 877], i: [0, 0, 8] }, 'noel-tinh': { a: [735, 851], b: [1203, 749], i: [0, 0, 8] }, 'riina-tinh': { a: [531, 848], b: [1001, 753], i: [0, 0, 8] }, 'selina-tinh': { a: [528, 798], b: [1008, 798], i: [0, 0, 8] }, 'silas-tinh': { a: [557, 856], b: [979, 741], i: [0, 0, 8] }, 'sol-tinh': { a: [541, 717], b: [991, 883], i: [0, 0, 8] }, 'sora-tinh': { a: [530, 765], b: [1006, 830], i: [0, 0, 8] }, 'sylvie-tinh': { a: [541, 856], b: [991, 741], i: [0, 0, 8] }, 'vesper-tinh': { a: [535, 862], b: [998, 738], i: [0, 0, 8] }, 'viktor-tinh': { a: [533, 757], b: [1006, 839], i: [0, 0, 8] }, 'nipharie-tinh': { a: [984, 731], b: [549, 867], i: [0, 0, 8] }, 'leon-tinh': { a: [516, 660], b: [1020, 848], i: [0, 0, 8] }, 'nipharie-artos': { a: [561, 786], b: [984, 744], i: [0, 0, 8] }, 'leon-artos': { a: [498, 645], b: [1051, 854], i: [0, 0, 8] }, 'noah-artos': { a: [546, 745], b: [1035, 691], i: [0, 0, 8] }, 'clevia-artos': { a: [560, 805], b: [980, 728], i: [0, 0, 8] }, 'luke-artos': { a: [555, 778], b: [981, 756], i: [0, 0, 8] }, 'sylvie-artos': { a: [564, 833], b: [972, 705], i: [0, 0, 8] }, 'riina-artos': { a: [573, 854], b: [963, 678], i: [0, 0, 8] }, 'dante-artos': { a: [567, 625], b: [974, 751], i: [0, 0, 8] }, 'noel-artos': { a: [558, 814], b: [975, 722], i: [0, 0, 8] }, 'silas-artos': { a: [561, 815], b: [977, 721], i: [0, 0, 8] }, 'vesper-artos': { a: [551, 798], b: [985, 738], i: [0, 0, 8] }, 'mary-artos': { a: [552, 742], b: [987, 794], i: [0, 0, 8] }, 'joel-artos': { a: [558, 737], b: [981, 796], i: [0, 0, 8] }, 'sora-artos': { a: [553, 768], b: [979, 772], i: [0, 0, 8] }, 'selina-artos': { a: [557, 706], b: [979, 827], i: [0, 0, 8] }, 'gerald-artos': { a: [561, 828], b: [971, 708], i: [0, 0, 8] }, 'sol-artos': { a: [565, 700], b: [971, 836], i: [0, 0, 8] }, 'viktor-artos': { a: [555, 775], b: [981, 757], i: [0, 0, 8] }, 'lysandra-artos': { a: [565, 699], b: [967, 841], i: [0, 0, 8] }, 'edgar-artos': { a: [561, 717], b: [975, 819], i: [0, 0, 8] } };
 const EM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let daiEl = null, daiSo = 0;
 const napMat = (...ks) => { if (!AUTO) for (const k of ks) CHIEU3D.nap(k); if (!AUTO) for (const k of ks) if (MAT[k]) for (const d of ['', '-trong']) new Image().src = `anh/mat/${k}${d}.webp`; };
@@ -5215,7 +5252,7 @@ const acArt = k => `<div class="ac-art"><img src="anh/card-${k}.webp" alt="${D.C
 const acRuot = (k, chu) => THE3D.bat ? THE3D.html(k, chu, MAU[k]) : acArt(k) + chu;
 // lá to in sẵn tên (sảnh, màn trận, tấm nhân vật): tắt thì là tranh phẳng như cũ
 function laTo(k, o = {}) {
-  const ten = D.CHARS[k.replace('-artos', '')].ten; // -artos: tranh form Artos (trùm của leo ảo cảnh)
+  const ten = D.CHARS[k.replace(/-(artos|tinh)$/, '')].ten; // -artos: tranh form Artos; -tinh: Thức Tỉnh (0.68)
   const d = `data-to="${k}" data-o='${JSON.stringify(o)}'`;
   return THE3D.bat ? THE3D.html(k, '', MAU[k], { v2: true, ten, ...o }).replace('<div ', `<div ${d} `) : `<img ${o.cls ? `class="${o.cls}" ` : ''}${d} src="web-gioi-thieu/anh/${k}.webp" alt="${o.cls ? '' : ten}" draggable="false">`;
 }
@@ -5404,11 +5441,11 @@ function infoChar(k, u, mine, team) {
   for (const L of D.LINKS.filter(L => L.members.includes(k))) dong.push([!!(fx && fx.links.includes(L.id)), `<div class="hs-l">${mat(L.members, team)}<div><h3>${esc(L.ten)}</h3>${moDep(L.mo)}</div></div>`]);
   const hai = phs.length > 1 ? `<p class="muted">${esc(c.ten)} thuộc hai phe: ${c.both ? 'ăn buff của cả hai.' : 'ăn buff của phe đông hơn trong đội, bằng nhau thì AWD.'}</p>` : '';
   const co = dong.filter(x => x[0]).map(x => x[1]).join(''), chua = dong.filter(x => !x[0]).map(x => x[1]).join('');
-  sheet(`<div class="hs" style="--c:${MAU[k]}"><div class="hs-t">${laTo(u && u.form ? k + '-artos' : k, { cls: 'hs-a', quay: true })}<div>
+  sheet(`<div class="hs" style="--c:${MAU[k]}"><div class="hs-t">${laTo(u && u.form ? k + '-artos' : u && u.tinh ? maTinh(k) : k, { cls: 'hs-a', quay: true })}<div>
     <h2>${c.ten}</h2><p class="hs-p">${c.he} · ${esc(phs.map(x => D.PHE[x].ten).join(' + '))} · Cost ${c.cost}</p>
     ${['hp', 'atk', 'def', 'spd'].map(x => `<div class="hs-s"><small>${x.toUpperCase()}</small><i style="--p:${(c[x] / CS_MAX[x]).toFixed(2)}"></i><b>${c[x]}</b></div>`).join('')}
     <div class="hs-c">${fit(c.thuan, 1)}${fit(c.nghich, 0)}</div>
-    ${u ? `<div class="hs-u"><span class="hs-h ${mine ? 'xanh' : ''}">${heartsHtml(u.lives)}</span>${mine ? `Fear ${u.fear}${u.fear ? ` (+${u.fear * 5}% Miss)` : ''}` : ''}${u.form ? `<br><b style="color:#FF7A8A">${D.FORM_CHU}</b>` : ''}</div>` : ''}</div></div>
+    ${u ? `<div class="hs-u"><span class="hs-h ${mine ? 'xanh' : ''}">${heartsHtml(u.lives)}</span>${mine ? `Fear ${u.fear}${u.fear ? ` (+${u.fear * 5}% Miss)` : ''}` : ''}${u.form ? `<br><b style="color:#FF7A8A">${D.FORM_CHU}</b>` : ''}</div>${u.tinh ? `<p style="margin:8px 0 0;color:${mauTinh(k)}">${D.TINH_CHU}</p>` : u.lac === 1 ? '<p class="muted" style="margin:8px 0 0">Đã lắc với con mắt: cuối pha còn từ 1/3 HP trở xuống thì Thức Tỉnh, một lần cả ván.</p>' : ''}` : ''}</div></div>
     <div class="hs-d">${kyNang(c.san, 'Khi ra trận')}${kyNang(c.ban, 'Khi làm Support')}</div>
     ${team ? `${co ? `<div class="hs-n"><small>Đội đang có</small>${co}</div>` : ''}${chua ? `<details class="hs-n"><summary>Phe, liên kết chưa bật (${dong.length - dong.filter(x => x[0]).length})</summary>${chua}${hai}</details>` : ''}` : `<div class="hs-n"><small>Hợp đội với</small>${chua}${hai}</div>`}</div>`);
 }
@@ -5519,7 +5556,7 @@ function rulesSheet() {
   <p><b>DMG</b> = ATK + vũ khí + thẻ + cảnh. <b>Roll</b> xúc xắc 20 mặt khi Attack: mặt 1 là Miss (đòn bằng 0), mặt 20 là Crit (đòn ×1,5). Mỗi điểm Fear thêm một mặt Miss.</p>
   <p>Hạ hết HP đối thủ là thắng lượt; hết 10 pha mà cả hai còn đứng thì bên còn nhiều % HP hơn thắng. Thua mất 1 tim, hoà cả hai mất 1 tim (trận có lá All-in thì là 2 tim).</p>
   <h3>Con mắt hỏi</h3>
-  <p>Lần đầu một Striker của bạn mất tim và còn 2 tim, con mắt hỏi có đổi không. <b>Gật</b>: Striker đó còn 1 tim, hoá <b>form Artos</b> tới hết ván (${D.FORM_CHU.replace('Form Artos ', '')}). <b>Lắc</b>: giữ 2 tim. Mỗi đội chỉ được hỏi một lần cả ván, nên chỉ một Striker hoá form.</p>
+  <p>Lần đầu một Striker của bạn mất tim và còn 2 tim, con mắt hỏi có đổi không. <b>Gật</b>: Striker đó còn 1 tim, hoá <b>form Artos</b> tới hết ván (${D.FORM_CHU.replace('Form Artos ', '')}). <b>Lắc</b>: giữ 2 tim, và có một lần <b>Thức Tỉnh</b>: cuối một pha mà Striker đó còn từ 1/3 HP trở xuống thì hồi 30% HP (dính Rot thì không hồi được), +30% ATK, +20% DEF, +10% SPD tới hết trận đó (hết pha cuối thì không còn dịp). Mỗi đội chỉ được hỏi một lần cả ván, nên chỉ một Striker hoá form.</p>
   <h3>Fear và Trauma</h3>
   <p>Chết trong trận: +1 Fear, giữ cả ván. Fear quái mình thấy, quái đối thủ ẩn tới biên bản cuối ván. Gặp lại kẻ vừa giết mình ngay lượt kế: −10% ATK (Trauma).</p>
   <h3>Hết lượt</h3>
@@ -7608,6 +7645,7 @@ async function battle(T) {
     if (!AUTO) await phaseShow(T, st, A, B, rows, notes, ph);
     if (LV) LV.phu = null;
     if (A.dead || B.dead || A.escaped || B.escaped) break;
+    if (!LV && !DV && !TUT) await tinhHoi(T, st, rows, notes); // 0.68 Lật kèo giữa trận
   }
   const win = D.battleWinner(A, B);
   D.rememberFn(G.sides[T.ai], A); D.rememberFn(G.sides[T.di], B); // Encore Card: lá bật cuối trận này
@@ -7737,6 +7775,8 @@ function trangThai(s, o, st, opp) {
   them(s.steady && lo('steady'), 'steady', ICO.steady, 'Steady', 'Bỏ qua Fear và Trauma.', '', 1);
   them(s.steeped && !opp, 'steeped', ICO_TT.tra, 'Steeped', 'Bị Attack trúng lúc Guard thì đối thủ ngấm độc trà.', '', 1);
   them(s.cw > 0 && s.cwStore > 0, 'can', ICO_TT.can, 'Đĩa cân', `Đang giữ ${s.cwStore}, đòn tới trả lại hết.`, '', 1);
+  them(s.tinh, 'tinh', ICO.adrenaline, 'Thức Tỉnh', 'Tới hết trận: +30% ATK, +20% DEF, +10% SPD.', '', 1);
+  them(s.lac === 1, 'lac', ICO.peek, 'Đã lắc với con mắt', 'Cuối một pha mà còn từ 1/3 HP trở xuống thì Thức Tỉnh, một lần cả ván.', '', 1);
   if (LV || DV) leoTT(s, o, st, them);
   them(s._fly, 'bay', ICO.tailwind, 'Đang bay', 'Đòn tầm gần trúng chỉ còn nửa.', '', 1);
   return ds;
@@ -7773,7 +7813,7 @@ function fighter(s, st, mine, orig, hp, dao, the, giu) { // the: thế vừa ra 
   return `<div class="tn-f ${mine ? 'bot' : 'top'}" style="--c:${mauCua(s)}">
     <div class="tn-i"><div class="tn-hp" style="--p:${(v / s.maxHp).toFixed(3)}"><b>${v}</b><small>/ ${s.maxHp}</small><i></i></div>
       <div class="tn-so">${so('ATK', D.effAtk(s, st), LV ? s.goc0[0] : c.atk)}${so('DEF', D.effDef(s, st), LV ? s.goc0[1] : c.def)}${so('SPD', D.effSpd(s, o, st), c.spd)}</div>${nhanh}</div>
-    <div class="tn-c ${v ? '' : 'guc'} ${s.artos ? lopArtos(s.char) : ''}" data-bi="${s.char}">${laNv(s.char, s.artos, { ry: mine ? 9 : -9 })}${LV ? leoPhu(s, o, st) : dao ? `<img class="dao-cho" src="${daoAnh(o.artos)}" alt="" draggable="false">` : ''}${the != null ? `<div class="stb giu ${'agd'[the]}">${['ATTACK', 'GUARD', 'DODGE'][the]}</div>` : ''}${v ? ttHtml(s, o, st, !mine, giu) : ''}</div>
+    <div class="tn-c ${v ? '' : 'guc'} ${s.tinh ? 'tinh' : s.artos ? lopArtos(s.char) : ''}" data-bi="${s.char}">${s.tinh ? laTo(maTinh(s.char), { ry: mine ? 9 : -9 }) : laNv(s.char, s.artos, { ry: mine ? 9 : -9 })}${LV ? leoPhu(s, o, st) : dao ? `<img class="dao-cho" src="${daoAnh(o.artos)}" alt="" draggable="false">` : ''}${the != null ? `<div class="stb giu ${'agd'[the]}">${['ATTACK', 'GUARD', 'DODGE'][the]}</div>` : ''}${v ? ttHtml(s, o, st, !mine, giu) : ''}</div>
     <div class="tn-e">${LV ? '' : `<div class="tn-tim">${heartsHtml(orig.lives)}</div>`}${slotsHtml(orig, s, mine ? 'me' : 'opp')}${buff ? `<p class="bf">Tác động: ${esc(buff)}</p>` : ''}</div>
   </div>`;
 }
@@ -7794,7 +7834,7 @@ function battleView(T, st, o) {
   const act = o.ctl === 'act' && o.can, mx = D.maxPh(st), p = (x, i) => (Math.max(0, o.hpShow ? o.hpShow[x === st.A ? 0 : 1] : x.hp) / x.maxHp).toFixed(3);
   const ctl = o.ctl === 'tu' ? TU_THANH : o.ctl === 'next' ? `<button class="tn-nx" data-next>${esc(o.nextLabel || 'Tiếp')}</button>`
     : act ? `<div class="tn-tay" style="--n:${o.can.length}">${o.can.map(f => `<button class="fnc" data-fu="${f}">${faceInner('f:' + f)}</button>`).join('')}</div><button class="tn-bo" data-nofn>Không bật</button>` : stanceBtns;
-  if (!st._nap) { st._nap = 1; napMat(matCua(mine), matCua(theirs), ...(me.table ? [me.table] : [])); for (const x of [mine, theirs]) CHIEU3D.vuKhi(x.w, x.artos); }
+  if (!st._nap) { st._nap = 1; napMat(matCua(mine), matCua(theirs), ...[mine, theirs].filter(x => x.lac === 1).map(x => maTinh(x.char)), ...(me.table ? [me.table] : [])); for (const x of [mine, theirs]) CHIEU3D.vuKhi(x.w, x.artos); }
   $app.innerHTML = `<div class="tn ${act ? 'keo' : ''} ${o.ctl === 'stance' ? 'chon' : ''}">
     <div class="tn-hd"><span>${esc(sc.ten)} ${tagIcons(D.tagsAt(st))}</span><button data-hist aria-label="Diễn biến">☰</button></div>
     <div class="tn-tr"><svg class="tn-cung" viewBox="-125 -125 250 250" aria-hidden="true">${[['d', -168, mauCua(theirs), theirs], ['m', 12, mauCua(mine), mine]].map(([k, a, c, x]) => `<g transform="rotate(${a})" style="--c:${c}"><path d="M118 0A118 118 0 0 1 ${(118 * Math.cos(2.72)).toFixed(1)} ${(118 * Math.sin(2.72)).toFixed(1)}"/><path class="${k}" pathLength="1" style="--p:${p(x)}" d="M118 0A118 118 0 0 1 ${(118 * Math.cos(2.72)).toFixed(1)} ${(118 * Math.sin(2.72)).toFixed(1)}"/></g>`).join('')}</svg></div>
