@@ -4669,7 +4669,7 @@ let KET_CUOI = null; // đòn kết của ván vừa rồi, cho nút Lưu clip �
 // hp null: hết pha mà chưa ai gục, thua vì ít máu hơn
 const ketCuoc = (T, i) => T.ev === 'song' && T.cuoc && T.cuoc[i] === 'tim' ? 1 : 0; // Sòng cá cược: thua thì mất thêm một tim đã cược
 function ketVan(T, st, j, hp) {
-  if (TUT || LV || DV) return false; const S = [st.A, st.B], X = S[j], Y = S[1 - j]; if (Y.dead || X.escaped || Y.escaped || (hp ? !X.dead || !(hp[1 - j] > 0) : X.dead)) return false;
+  if (TUT || LV || DV) return false; const S = [st.A, st.B], X = S[j], Y = S[1 - j]; if (Y.dead || Y.escaped || (hp ? !(X.dead || X.escaped) || !(hp[1 - j] > 0) : X.dead || X.escaped)) return false; // Teleport thoát thì vẫn mất tim: tim cuối là vẫn hết ván
   const thu = (k, n) => { const p = JSON.parse(JSON.stringify(G.sides[k ? T.di : T.ai])), u = p.units[k ? T.tgt : T.att.att]; for (let i = 0; i < n && u.alive; i++) D.loseLife(G, p, u, null, null, false); if (k === j && ketCuoc(T, k ? T.di : T.ai)) { const x = [u, ...p.units].find(x => x.alive); if (x) D.loseLife(G, p, x, null, null, false); } return p.units.every(u => !u.alive); };
   return thu(j, D.livesAtStake(st.A, st.B)) && !(X.retal && thu(1 - j, 1));
 }
@@ -4772,7 +4772,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.71';
+const GAME_VERSION = '0.71.1';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
