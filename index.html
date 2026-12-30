@@ -4591,6 +4591,106 @@ body:has(.ti-c) #app{opacity:0}.ti-c .cn-in{display:flex;flex-direction:column;a
 
 </script>
 <script>
+// Đòn kết liễu: đòn làm bên kia mất tim cuối cùng của ván thì vào cảnh phim. Ghi chú đầy đủ ở README.
+'use strict';
+const KET = (() => {
+  const CO = new Set('clevia dante edgar gerald joel leon luke lysandra mary nipharie noah noel riina selina silas sol sora sylvie vesper viktor'.split(' ')), EMK = matchMedia('(prefers-reduced-motion:reduce)').matches, kho = {}, huong = () => innerWidth > innerHeight ? 'ngang' : 'doc', coGL = (() => { let v; return () => v ??= (() => { try { return !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } })(); })();
+  const lay = async (f, k) => { const r = await fetch('anh/ket/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return r[k](); };
+  /** tải trước một cảnh; gọi lại không tải lần hai */
+  function nap(id, h = huong()) {
+    if (!CO.has(id) || !coGL()) return Promise.resolve(null); const k = id + '-' + h;
+    return kho[k] ||= Promise.all([lay(k + '.json', 'json'), lay(k + '.bin', 'arrayBuffer'), lay(k + '.mp4', 'blob'), kho['am-' + id] ||= lay(id + '.mp3', 'arrayBuffer').catch(() => null)]).then(([d, b, v, a]) => ({ id, h, d, M: new Float32Array(b), url: URL.createObjectURL(v.type === 'video/mp4' ? v : new Blob([v], { type: 'video/mp4' })), am: a })).catch(e => { delete kho[k]; delete kho['am-' + id]; console.warn('Đòn kết liễu: chưa tải được', e.message); return null; });
+  }
+  /** mặt lá người thua: k là mã tranh (leon, leon-artos, leon-tinh) */
+  async function matLa(k) {
+    const c = document.createElement('canvas'); c.width = 716; c.height = 1000; const x = c.getContext('2d'), im = new Image(); im.src = `web-gioi-thieu/anh/${k}.webp`; try { await im.decode(); } catch (e) { im.src = `anh/card-${k}.webp`; try { await im.decode(); } catch (e2) {} }
+    x.fillStyle = '#120a12'; x.fillRect(0, 0, 716, 1000); if (im.naturalWidth) { const s = Math.max(716 / im.naturalWidth, 1000 / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; x.drawImage(im, (716 - w) / 2, (1000 - h) / 2, w, h); }
+return c;
+  }
+  /** chữ chỉ có trong clip gửi đi */
+  function chuClip(w, h, thang, thua) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), k = Math.min(w, h) / 720; x.textAlign = 'center'; const y = h - (h > w ? 170 : 74) * k, g = x.createLinearGradient(0, y - 120 * k, 0, h); g.addColorStop(0, 'rgba(6,1,4,0)'); g.addColorStop(.5, 'rgba(6,1,4,.8)'); x.fillStyle = g; x.fillRect(0, y - 120 * k, w, h); x.fillStyle = '#fff'; x.shadowColor = '#000'; x.shadowBlur = 14 * k; let co = 60 * k; const s = `${thang} defeated ${thua}`; x.font = `italic ${co}px "Literata",Georgia,serif`; const r = x.measureText(s).width; if (r > w * .88) { co *= w * .88 / r; x.font = `italic ${co}px "Literata",Georgia,serif`; } x.fillText(s, w / 2, y); x.font = `600 ${25 * k}px "Cormorant Garamond",Georgia,serif`; x.fillStyle = '#F0C9CE'; if ('letterSpacing' in x) x.letterSpacing = 6 * k + 'px'; x.fillText('ARTOS DEADLY CARD', w / 2, y + 46 * k); return c; }
+  const VS = 'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}', DAU = 'precision highp float;varying vec2 u;';
+  class May {
+    constructor(cv, P, la, chu) {
+      const { d } = P, g = this.g = cv.getContext('webgl', { alpha: false, antialias: false }); if (!g) throw Error('không có WebGL'); this.P = P; this.cv = cv; const { w, h } = d, doc = h > w, W = doc ? w * 1.5 : w, H = doc ? h : h * 1.5; this.f = -1;
+      const lap = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); g.attachShader(p, o); } g.bindAttribLocation(p, 0, 'p'); g.linkProgram(p); return { p, l: n => g.getUniformLocation(p, n) }; }, F = v => Number(v).toFixed(6);
+      // vị trí từng phần trong khung video (gốc ở dưới)
+      const hinh = doc ? `vec2(u.x*${F(w / W)},u.y)` : `vec2(u.x,${F(1 - h / H)}+u.y*${F(h / H)})`, che = doc ? `vec2(${F(w / W)}+clamp(u.x,.002,.998)*${F(w / 2 / W)},.5+.5*clamp(u.y,.002,.998))` : `vec2(clamp(u.x,.002,.998)*.5,clamp(u.y,.002,.998)*${F(h / 2 / H)})`, [x0, y0] = doc ? [w, h - 64] : [w / 2 + 64, H - 64];
+      this.pSo = lap(VS, `${DAU}uniform sampler2D v;void main(){gl_FragColor=texture2D(v,vec2((${F(x0 + 36)}+40.*floor(gl_FragCoord.x))/${F(W)},${F(1 - (y0 + 20) / H)}));}`);
+      this.pLa = lap(`attribute vec2 p;uniform vec3 a,b,c,d;varying vec2 u;void main(){vec3 q=vec3(p,1.);u=vec2(p.x/5.+.5,p.y/7.+.5);gl_Position=vec4(dot(a,q),dot(b,q),dot(c,q),dot(d,q));}`, `${DAU}uniform sampler2D v;void main(){gl_FragColor=vec4(texture2D(v,(clamp(u,0.,1.)-.5)*vec2(1.0,1.0)+.5).rgb,1.);}`);
+      this.pRa = lap(VS, `${DAU}uniform sampler2D v,k,c;uniform vec2 cat;uniform float co,tat,tl;void main(){vec2 o=u;{vec2 u=(o-.5)*cat+.5;vec3 m=texture2D(v,${hinh}).rgb;float s=max(0.,texture2D(v,${che}).r-.012);m+=texture2D(k,u).rgb*s*${F(P.d.sang || 1.35)};if(co>0.){vec4 z=texture2D(c,vec2(o.x,1.-o.y));m=mix(m,z.rgb/max(z.a,.001),z.a*co);}gl_FragColor=vec4(m*tat,1.);}}`);
+      const dem = a => { const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array(a), g.STATIC_DRAW); return b; }; this.o = dem([-1, -1, 1, -1, -1, 1, 1, 1]);
+      this.manh = d.manh.map(P => { const c = P.reduce((s, p) => [s[0] + p[0] / P.length, s[1] + p[1] / P.length], [0, 0]); return { b: dem(P.flatMap(p => [c[0] + (p[0] - c[0]) * 1.02, c[1] + (p[1] - c[1]) * 1.02])), n: P.length }; });
+      const anh = s => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v); if (s) { g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, s !== chu); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, s); } return t; }, khung = (w, h, sau) => { const t = anh(); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); const f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); if (sau) { const r = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, r); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT16, w, h); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, r); } return { t, f, w, h }; };
+      this.tLa = anh(la); this.tChu = chu ? anh(chu) : null; this.tV = anh(); this.kSo = khung(8, 1); this.kLa = khung(w, h, true); this.px = new Uint8Array(32); g.enableVertexAttribArray(0);
+    }
+    ve(v) {
+      const { g, P: { d, M } } = this, oVe = () => { g.bindBuffer(g.ARRAY_BUFFER, this.o); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); };
+      g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.tV); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v);
+      g.disable(g.DEPTH_TEST); g.bindFramebuffer(g.FRAMEBUFFER, this.kSo.f); g.viewport(0, 0, 8, 1); g.useProgram(this.pSo.p); oVe(); g.readPixels(0, 0, 8, 1, g.RGBA, g.UNSIGNED_BYTE, this.px); let f = 0; for (let i = 0; i < 8; i++) if (this.px[i * 4] > 127) f |= 1 << i; f = Math.min(f, d.n - 1); this.f = f;
+      g.bindFramebuffer(g.FRAMEBUFFER, this.kLa.f); g.viewport(0, 0, d.w, d.h); g.clearColor(0, 0, 0, 1); g.enable(g.DEPTH_TEST); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+      if (d.co[f]) { const p = this.pLa, U = this.uLa ||= ['a', 'b', 'c', 'd'].map(p.l), s = d.manh.length * 12; g.useProgram(p.p); g.bindTexture(g.TEXTURE_2D, this.tLa); this.manh.forEach((m, i) => { for (let r = 0; r < 4; r++) { const o = f * s + i * 12 + r * 3; g.uniform3f(U[r], M[o], M[o + 1], M[o + 2]); } g.bindBuffer(g.ARRAY_BUFFER, m.b); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.drawArrays(g.TRIANGLE_FAN, 0, m.n); }); }
+      g.disable(g.DEPTH_TEST); g.bindFramebuffer(g.FRAMEBUFFER, null); const c = this.cv; g.viewport(0, 0, c.width, c.height); const p = this.pRa, tv = d.w / d.h, tc = c.width / c.height, t = f / d.fps; g.useProgram(p.p);
+      [this.tV, this.kLa.t, this.tChu].forEach((x, i) => { if (!x) return; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, x); }); g.uniform1i(p.l('v'), 0); g.uniform1i(p.l('k'), 1); g.uniform1i(p.l('c'), 2);
+      g.uniform2f(p.l('cat'), Math.min(1, tc / tv), Math.min(1, tv / tc)); g.uniform1f(p.l('co'), this.tChu ? Math.max(0, Math.min(1, (t - d.vo - .55) / .25)) * Math.min(1, Math.max(0, (d.het - t) / .25)) : 0); g.uniform1f(p.l('tat'), 1); oVe();
+    }
+    bo() { const e = this.g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+  }
+  let dang = null;
+  /** chiếu một cảnh. o: { id tướng thắng, la mã tranh lá thua, ten tên người thua, tenT tên người thắng, ghi: xong trả về clip (Blob) } → true nếu đã chiếu */
+  async function chieu(o) {
+    if (EMK && !o.ghi || dang) return false; const P = await Promise.race([nap(o.id), new Promise(r => setTimeout(() => r(null), o.ghi ? 30000 : 4000))]); if (!P) return false;
+    const el = document.createElement('div'); el.className = 'kl'; el.innerHTML = `<canvas></canvas><div class="cn-tap">${o.ghi ? 'ĐANG GHI CLIP…' : 'CHẠM ĐỂ TUA'}</div>`; const cv = el.firstChild, doc = P.h === 'doc'; [cv.width, cv.height] = o.ghi ? (doc ? [720, 1280] : [1280, 720]) : [P.d.w, P.d.h];
+    const v = document.createElement('video'); v.muted = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.src = P.url; v.className = 'kl-v'; el.append(v); let m = null, amS = null, ghi = null, ra = null; dang = el;
+    try {
+      m = new May(cv, P, await matLa(o.la), o.ghi ? chuClip(cv.width, cv.height, o.tenT, o.ten) : null); document.body.append(el);
+      let buf = null; if (P.am && actx && (AM.sfx || o.ghi)) buf = P.buf ||= await new Promise(r => { try { actx.decodeAudioData(P.am.slice(0), r, () => r(null)); } catch (e) { r(null); } });
+      await new Promise((ok, ko) => { if (v.readyState >= 2) return ok(); v.oncanplay = ok; v.onerror = () => ko(Error('video hỏng')); setTimeout(() => ko(Error('video chờ quá lâu')), 5000); v.load(); });
+      if (actx && actx.state === 'suspended') actx.resume();
+      if (o.ghi) { const s = cv.captureStream(30); let d = null; if (buf) { d = actx.createMediaStreamDestination(); s.addTrack(d.stream.getAudioTracks()[0]); } const k = loaiClip(), mr = new MediaRecorder(s, Object.assign({ videoBitsPerSecond: 7e6 }, k ? { mimeType: k } : {})), q = []; mr.ondataavailable = e => { if (e.data && e.data.size) q.push(e.data); }; ghi = { mr, d, xong: new Promise(r => { mr.onstop = () => r(new Blob(q, { type: (mr.mimeType || k || 'video/mp4').split(';')[0] })); }) }; m.ve(v); mr.start(); }
+      await v.play();
+      if (buf) { amS = actx.createBufferSource(); amS.buffer = buf; const g = actx.createGain(); g.gain.value = .9; amS.connect(g); if (AM.sfx) g.connect(actx.destination); if (ghi && ghi.d) g.connect(ghi.d); amS.start(0, Math.min(.2, v.currentTime)); amS._g = g; }
+      el.classList.add('on');
+      await new Promise((ok, ko) => { let truoc = performance.now(), dung = 0, ct = -1; el.onclick = () => { if (!o.ghi) { el.tua = true; ok(); } }; v.onended = ok; v.onerror = ko;
+        const k = t => { if (dang !== el || el.het) return; if (v.readyState >= 2) { try { m.ve(v); } catch (e) { return ko(e); } } if (v.currentTime !== ct) { ct = v.currentTime; dung = 0; } else if ((dung += t - truoc) > 4000) return ko(Error('video đứng')); truoc = t; if (v.ended) return ok(); requestAnimationFrame(k); }; requestAnimationFrame(k); });
+      if (ghi) { await new Promise(r => setTimeout(r, 120)); ghi.mr.stop(); ra = await ghi.xong; }
+    } catch (e) { console.warn('Đòn kết liễu:', e && e.message); el.loi = true; }
+    el.het = true; if (amS) try { if (el.tua) { amS._g.gain.setTargetAtTime(0, actx.currentTime, .05); amS.stop(actx.currentTime + .4); } } catch (e) {}
+    el.classList.add('out'); await new Promise(r => setTimeout(r, el.tua ? 120 : 260)); v.pause(); v.removeAttribute('src'); v.load(); el.remove(); if (m) m.bo(); dang = null; return o.ghi ? ra : !el.loi;
+  }
+  const loaiClip = () => window.MediaRecorder && MediaRecorder.isTypeSupported ? ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(k => MediaRecorder.isTypeSupported(k)) || '' : '';
+  const ghiDuoc = () => !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream && coGL());
+  document.head.insertAdjacentHTML('beforeend', `<style>.kl{position:fixed;inset:0;z-index:70;background:#050204;cursor:pointer;opacity:0;transition:opacity .08s;touch-action:manipulation}.kl.on{opacity:1}.kl.out{opacity:0;transition:opacity .25s}.kl canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kl .cn-tap{left:auto;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));bottom:auto;transform:none;text-align:right}.kl-v{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}.kl-x video{display:block;margin:0 auto 14px;max-width:100%;max-height:56svh;border-radius:6px;background:#000}@media(max-height:520px){.kl-x video{max-height:44svh;margin-bottom:8px}}</style>`);
+  return { co: id => CO.has(id) && coGL() && !EMK, nap, chieu, ghiDuoc, CO, loaiClip };
+})();
+// ---------- nối vào ván ----------
+let KET_CUOI = null; // đòn kết của ván vừa rồi, cho nút Lưu clip ở màn hết ván
+// bên j (0 là bên công) chết ở pha này có làm hết ván không: thử trừ tim trên bản sao, nên lá giữ mạng, Song sinh kết, Bộ ba chính diện… đều tính đúng
+// hp null: hết pha mà chưa ai gục, thua vì ít máu hơn
+const ketCuoc = (T, i) => T.ev === 'song' && T.cuoc && T.cuoc[i] === 'tim' ? 1 : 0; // Sòng cá cược: thua thì mất thêm một tim đã cược
+function ketVan(T, st, j, hp) {
+  if (TUT || LV || DV) return false; const S = [st.A, st.B], X = S[j], Y = S[1 - j]; if (Y.dead || X.escaped || Y.escaped || (hp ? !X.dead || !(hp[1 - j] > 0) : X.dead)) return false;
+  const thu = (k, n) => { const p = JSON.parse(JSON.stringify(G.sides[k ? T.di : T.ai])), u = p.units[k ? T.tgt : T.att.att]; for (let i = 0; i < n && u.alive; i++) D.loseLife(G, p, u, null, null, false); if (k === j && ketCuoc(T, k ? T.di : T.ai)) { const x = [u, ...p.units].find(x => x.alive); if (x) D.loseLife(G, p, x, null, null, false); } return p.units.every(u => !u.alive); };
+  return thu(j, D.livesAtStake(st.A, st.B)) && !(X.retal && thu(1 - j, 1));
+}
+const ketTranh = s => s.artos ? s.char + '-artos' : s.tinh ? s.char + '-tinh' : s.char;
+// trả true nếu đã chiếu cảnh (thì pha đó khỏi diễn cú đánh thường)
+async function ketDon(T, st, j) {
+  const S = [st.A, st.B], X = S[j], Y = S[1 - j], o = { id: Y.char, la: ketTranh(X), ten: D.CHARS[X.char].ten, tenT: D.CHARS[Y.char].ten }; (window.__ket = window.__ket || []).push([o.id, o.la]);
+  if (AUTO || T._ketThu || !KET.co(o.id)) return false; T._ketThu = 1; /* hỏng thì diễn như cũ, không thử lại */ KET.nap(o.id); sfx('pre'); await playEye(matCua(Y), 900); const ok = await KET.chieu(o); if (ok) KET_CUOI = o; return ok;
+}
+// còn một tim cuối là ván có thể kết ở trận này: tải cảnh trước
+function ketNap(T, st) { if (AUTO || TUT || LV || DV) return; [T.ai, T.di].forEach((i, k) => { const X = [st.A, st.B][1 - k], p = G.sides[1 - i]; if (p.units.reduce((s, u) => s + (u.alive ? u.lives : 0), 0) <= D.livesAtStake(st.A, st.B) + ketCuoc(T, 1 - i) && KET.co([st.A, st.B][k].char)) KET.nap([st.A, st.B][k].char); }); }
+async function ketLuu() {
+  const o = KET_CUOI; if (!o) return; const b = await KET.chieu({ ...o, ghi: true }); if (!b || b.size < 20000) return toast('Chưa ghi được clip, bạn thử lại nhé.', 3000);
+  const duoi = /mp4/.test(b.type) ? 'mp4' : 'webm', f = new File([b], `${o.tenT}-defeated-${o.ten}.${duoi}`.normalize('NFD').replace(/[^\w.-]/g, ''), { type: b.type }), u = URL.createObjectURL(b), gui = navigator.canShare && navigator.canShare({ files: [f] });
+  $sheet.innerHTML = `<div class="sheet kl-x" role="dialog" aria-label="Clip đòn kết"><div><h2>${esc(o.tenT)} defeated ${esc(o.ten)}</h2><video src="${u}" controls playsinline loop></video>${gui ? '<button class="btn main" data-g>Gửi clip</button>' : ''}<a class="btn ${gui ? '' : 'main'}" data-t href="${u}" download="${f.name}" style="text-decoration:none">Lưu về máy</a><button class="btn" data-x>Đóng</button></div></div>`;
+  window.__clip = b; const g = $sheet.querySelector('[data-g]'); if (g) g.onclick = () => navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') toast('Không mở được bảng gửi, bạn bấm Lưu về máy nhé.', 3000); });
+  $sheet.querySelector('[data-x]').onclick = () => { $sheet.innerHTML = ''; URL.revokeObjectURL(u); };
+}
+
+</script>
+<script>
 // 0.70 Event giữa ván (Clair chốt 30/12/2026): luật ở engine.js (EV, EVENTS, evLuot, evVao, evPha, evHetPha, evTraCuoc); ở đây là cảnh mở Event, dòng báo trong trận, màn cược của Sòng cá cược.
 const evTim = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/></svg>';
 const evLa = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="11" height="15" rx="1.500" transform="rotate(-12 8 13)" fill="none" stroke="currentColor" stroke-width="1.700"/><rect x="10" y="4" width="11" height="15" rx="1.500" transform="rotate(10 15 11)" fill="#160a10" stroke="currentColor" stroke-width="1.700"/></svg>';
@@ -4672,7 +4772,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.70';
+const GAME_VERSION = '0.71';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4990,6 +5090,7 @@ async function animPhase(T, st, r, hpFinal) {
       const crit = rl && rl.res === 2 && dmg > 0, vk = sideOf(i).disarmed ? null : uOf(i).w, ket = dmg > 0 && hpFinal[j] <= 0 && !back;
       // đòn lớn loé dải mắt trước: chí mạng, đòn kết liễu, lần đầu phá được Guard trong trận
       const pha1 = dmg > 0 && r.s[j] === 1 && !(st._loe || (st._loe = {}))[i]; if (pha1) st._loe[i] = 1;
+      if (ket && ketVan(T, st, j, hpFinal) && await ketDon(T, st, j)) { T._ket = 1; return; } // đòn kết liễu cả ván (ket-lieu.js)
       if (crit || ket || pha1) { sfx('pre'); await playEye(matCua(sideOf(i)), 1050); }
       const xich = vk === 'xich', van = vk === 'van', kim = TAM_XA[vk], ms = van ? 360 : xich && !EM ? 400 : vk === 'vongten' && !EM ? 480 : crit ? 430 : 300;
       const co = k => D.co(sideOf(i), k); if (LV && fj.chan) leoDaoChan(cardOf(j), cardOf(i), dt(j)); if (fj.khien) lop(j, 'khl', 500);
@@ -5022,9 +5123,10 @@ async function animPhase(T, st, r, hpFinal) {
     }
     if (f.phan != null) { const vt = cardOf(i) && cardOf(i).querySelector('.vten i'); if (vt) vt.remove(); sfx('swish'); leoTen(cardOf(i), cardOf(j), [0], dt(i) ? '#FF4058' : '#E9C95C'); await sleep(480); if (f.phan > 0) { impact(j, false); sfx('hit'); } float(j, '<small>PHẢN XẠ</small>−' + f.phan, 'dmg'); await sleep(560); }
   };
-  for (const i of r.s[0] !== 0 && r.s[1] === 0 ? [1, 0] : [0, 1]) await act(i); // bên Attack ra đòn trước, rồi mới tới đòn trả (né, Counter)
-  for (const i of [0, 1]) if (r.back[i] != null) for (const b of LF ? LF[i].dao : [{ n: r.back[i], kieu: 've' }]) { // đao ném pha trước quay về
+  for (const i of r.s[0] !== 0 && r.s[1] === 0 || r.s[0] === 0 && r.s[1] === 0 && ketVan(T, st, 1, hpFinal) ? [1, 0] : [0, 1]) if (!T._ket) await act(i); // bên Attack ra đòn trước, rồi mới tới đòn trả (né, Counter)
+  for (const i of [0, 1]) if (r.back[i] != null && !T._ket) for (const b of LF ? LF[i].dao : [{ n: r.back[i], kieu: 've' }]) { // đao ném pha trước quay về
     const j = 1 - i, n = b.n;
+    if (n > 0 && ketVan(T, st, j, hpFinal) && await ketDon(T, st, j)) { T._ket = 1; break; }
     if (n > 0 && hpFinal[j] <= 0) { sfx('pre'); await playEye(matCua(sideOf(i)), 1050); }
     sfx('swish'); if (b.kieu === 'luon') leoLuon(cardOf(j), dt(i)); else dao(i, j, true, { guong: b.kieu === 've2', lui: b.lui }); await sleep(EM ? 60 : 330);
     if (n > 0) { impact(j, hpFinal[j] <= 0); float(j, `<small>${b.kieu === 'luon' ? 'ĐAO LƯỢN' : b.kieu === 've2' ? 'LƯỠI THỨ HAI' : b.lui ? 'CHẶN ĐƯỜNG LUI' : 'ĐAO VỀ'}</small>−` + n, b.lui ? 'crit' : 'dmg'); sfx('hit'); } else if (viSao.nho = viSao(j)) await chan(j, viSao.nho); else { lop(j, 'gfl', 600); float(j, 'CHẶN', 'guard'); sfx('guard'); }
@@ -5034,7 +5136,8 @@ async function animPhase(T, st, r, hpFinal) {
   if (LF) for (const i of [0, 1]) { const j = 1 - i; for (const x of LF[i].them || []) { sfx('swish'); await sleep(leoTuDanh(x.k, sideOf(i), cardOf(i), cardOf(j))); const ten = ncTen(uOf(i).char, x.k).toUpperCase(); // nâng cấp tự ra đòn (0.62)
       if (x.n > 0) { impact(j, hpFinal[j] <= 0 && x === LF[i].them[LF[i].them.length - 1]); float(j, `<small>${ten}</small>−${x.n}`, 'dmg'); sfx('hit'); } else { const vi = viSao(j); if (vi) await chan(j, vi); else { lop(j, 'gfl', 600); float(j, 'CHẶN', 'guard'); sfx('guard'); } } await sleep(560); await sauDon(i, j); }
     if (LF[i].sap && hpFinal[i] > 0) { float(i, LF[i].hoi ? `<small>${LF[i].sap}</small>+${LF[i].hoi}` : LF[i].sap, LF[i].hoi ? 'hoi' : 'guard vi'); sfx('fn'); await sleep(600); } }
-  if (cho.length) await latBai(T, cho.splice(0)); // Bandage, Time Bomb, Last Breath, Teleport…
+  if (!T._ket) for (const j of [0, 1]) if (ketVan(T, st, j, hpFinal) && await ketDon(T, st, j)) T._ket = 1; // gục vì độc, bẫy, đòn trả
+  if (cho.length && !T._ket) await latBai(T, cho.splice(0)); // Bandage, Time Bomb, Last Breath, Teleport…
   // 3. thanh HP chạy về số mới
   for (const i of [0, 1]) {
     const w = hpOf(i); if (!w) continue; const s = i === 0 ? st.A : st.B, v = Math.max(0, hpFinal[i]), q = (v / s.maxHp).toFixed(3);
@@ -7120,6 +7223,7 @@ function netStance(T, st, hi, me, o, ph, myPeek, oppPeek, act, rows, notes) {
 
 // ---------- vòng ván ----------
 async function loop() {
+  KET_CUOI = null;
   while (!G.over) { save(); await playTurn(); if (NET.on) await netSync(); if (TUT && G.turn >= 2) return tutEnd(); }
   if (TUT) return tutEnd();
   save(); endScreen();
@@ -7680,7 +7784,7 @@ async function battle(T) {
   if (TUT) TUT.st = st;
   const side = i => i === T.ai ? A : B; // mặt trận của bên i
   const opp = i => i === T.ai ? B : A;
-  T.bs = { [T.ai]: A, [T.di]: B };
+  T.bs = { [T.ai]: A, [T.di]: B }; if (!LV) ketNap(T, st);
   const notes = lai ? T.giua.notes : [];
   // Unlock (Clevia trên sân) rồi Gỡ (Clevia ngồi bàn)
   for (const i of lai ? [] : [T.ai, T.di]) {
@@ -8095,6 +8199,7 @@ async function phaseShow(T, st, A, B, rows, notes, ph) {
   for (const i of [T.ai, T.di]) T.bs[i]._cho = (r.flips || []).filter(x => x[0] === i).map(x => x[1]); // chưa diễn tới thì ô vẫn úp
   battleView(T, st, { ctl: 'none', rows, notes, hpShow: r.hp0, dao: r.dao, mid: '' });
   await animPhase(T, st, r, r.hp1); if (LV) LV.phu = null;
+  if (T._ket) { for (const i of [T.ai, T.di]) T.bs[i]._cho = []; return; } // hết ván rồi, khỏi chờ bảng kết quả pha
   for (const t of r.ev) { const m = EV_FX.find(([re]) => re.test(t)); if (m) { const [who, what] = t.split(': '); await playFx(m[1], [who, what, '#E8ECF2', false]); } }
   for (const i of [T.ai, T.di]) T.bs[i]._cho = [];
   return choose(done => {
@@ -8121,6 +8226,7 @@ async function result(T, r) {
   let res = r.win;
   let sp = false;
   const fearBefore = [ua.fear, ud.fear];
+  if (res && !T._ket) { const j = res === 1 ? 1 : 0; if (ketVan(T, { A, B }, j, null) && await ketDon(T, { A, B }, j)) T._ket = 1; } // hết pha, thua vì ít máu hơn mà đó là tim cuối của ván
   const stake = D.livesAtStake(A, B); // All-in (14/12): bên thua mất 2 tim
   for (let n = 0; n < stake; n++) {
     const dd = n === 0; // chết chỉ tính một lần (Fear, Trauma)
@@ -8150,6 +8256,7 @@ async function result(T, r) {
   G.log.push({ turn: G.turn, text: ghi(fearBefore[0], fearBefore[1]), kin: ghi(T.ai === ME ? fearBefore[0] : '?', T.di === ME ? fearBefore[1] : '?'), a: T.ai });
   if (AUTO) return formHoi();
   const iWon = (res === 1 && T.ai === ME) || (res === 2 && T.di === ME);
+  if (T._ket) { TRAN_CUOI = histHtml(T, r.rows, r.notes); return; }
   await choose(done => {
     const render = () => {
       board({
@@ -8177,9 +8284,10 @@ function endScreen() {
   const sub = w === -1 ? 'Cả hai đội cùng mất hết quái.' : w === ME ? esc(G.sides[1 - ME].name) + ': cả hai quái đã gục.' : 'Đội bạn: cả hai quái đã gục.';
   $app.innerHTML = `<div class="het"><i class="tn-tr"></i><div class="het-d"><h1>${txt}</h1><p>${sub}</p></div>
     <div class="het-n">${[G.sides[ME], G.sides[1 - ME]].map(p => `<div><p>${p.i === ME ? 'Đội bạn' : esc(p.name)}, Support ${D.CHARS[p.table].ten}</p><div class="zone ${p.i === ME ? 'me' : ''}"><div class="units">${p.units.map(u => `<div class="un ${u.alive ? '' : 'dead'}">${artCard(u.char, { unit: u, mine: true })}<div class="hearts">${heartsHtml(u.lives)}<small>Fear ${u.fear}</small></div></div>`).join('')}</div></div></div>`).join('')}</div>
-    <button class="btn main" data-n>${NET.on ? 'Đấu ván nữa với ' + esc(NET.oppName) : 'Ván mới'}</button>
+    ${KET_CUOI && KET.ghiDuoc() ? '<button class="btn" data-kl>Xem lại và lưu clip đòn kết</button>' : ''}<button class="btn main" data-n>${NET.on ? 'Đấu ván nữa với ' + esc(NET.oppName) : 'Ván mới'}</button>
     <h2>Nhật ký</h2><div class="log">${G.log.map(l => `<p>${esc(l.text)}</p>`).join('')}</div></div>`;
   window.scrollTo(0, 0); TRAN3D.gan($app.firstElementChild, w === ME ? 1 : 8, 10, ''); if (w === ME) TRAN3D.mat(0);
+  { const b = $app.querySelector('[data-kl]'); if (b) b.onclick = ketLuu; }
   $app.querySelector('[data-n]').onclick = () => { TRAN3D.nham(); if (NET.on) { NET.g++; netTeamStart(); return; } localStorage.removeItem(SAVE_KEY); pickTeam(); };
   window.__done = G.over;
 }
