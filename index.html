@@ -1061,6 +1061,7 @@ body:has(.sanh){padding:0}
 .un.dz .l3-r,.pick-grid .ac.sel2 .l3-r{box-shadow:0 0 0 2px #9CCBF2,0 0 26px rgba(156,203,242,.6)}.un.dz.hov .l3-r{box-shadow:0 0 0 3px #fff,0 0 44px #9CCBF2}
 .t8-3d{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:3;min-width:52px;min-height:44px;padding:0;border:0;background:none;color:#E4E9F2;font:600 14px/1.1 var(--so);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 0 6px #000}
 .t8-3d i{width:38px;height:21px;border-radius:11px;background:#3a2c35;position:relative;transition:background .2s}.t8-3d i::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:translate .2s}.t8-3d[aria-checked=true] i{background:#c22b43}.t8-3d[aria-checked=true] i::after{translate:17px 0}
+.t8-tk{right:auto;left:8px;top:calc(env(safe-area-inset-top,0px) + 50px);max-width:68px;padding:4px 0 0}@media (max-aspect-ratio:1/1) and (max-width:600px){.t8-tk{top:calc(env(safe-area-inset-top,0px) + 86px)}}.t8-tk i{width:10px;height:10px;background:#6b5a66}.t8-tk i::after{display:none}.t8-tk i.co{background:#7fd6a0}.sheet.tk{z-index:60}.tk-l{min-height:1.3em;color:#FFB3BE}.tk-q{background:none}.sheet .btn small{display:block;font-size:15px;font-weight:500;opacity:.85;margin-top:3px}
 .t8-menu{position:relative;z-index:2;width:min(100%,360px)}.sanh .t8-hex,.sanh .t8-main.t8-alt,.sanh .t8-main.t8-friend{background:rgba(48,20,32,.94)}.t8-row{display:flex;gap:8px}.t8-row .t8-hex{margin:0 0 8px}
 .t8-ver{margin:4px 0 0;font:600 13px/1.25 var(--so);color:#A89CA8;text-align:center}
 /* ---- đầu trang: chọn đội, xếp bài, đấu với bạn, bộ sưu tập ---- */
@@ -3612,7 +3613,7 @@ function leoDocMa(raw) {
 }
 function leoMaSheet() {
   const p = LV.p, ma = leoMa(p);
-  sheet(`<h2>Mã tiến trình</h2><p>Tiến trình tự lưu trong máy này. Muốn chơi tiếp ở máy khác: chép mã, sang máy kia dán vào đây.</p><code class="dv-ma leo-ma">${ma}</code>${p.run && p.run.buoc === 'tran' ? '<p class="muted">Đang giữa trận: mã đưa bạn về đầu trận này.</p>' : ''}
+  sheet(`<h2>Mã tiến trình</h2><p>${TK.vao ? 'Tiến trình đi theo tài khoản của bạn, đăng nhập ở máy khác là chơi tiếp, khỏi cần mã.' : `Tiến trình tự lưu trong máy này. Muốn chơi tiếp ở máy khác: ${TK.co ? 'đăng nhập ở sảnh, hoặc ' : ''}chép mã, sang máy kia dán vào đây.`}</p><code class="dv-ma leo-ma">${ma}</code>${p.run && p.run.buoc === 'tran' ? '<p class="muted">Đang giữa trận: mã đưa bạn về đầu trận này.</p>' : ''}
     <button class="btn main" data-cp>Chép mã</button><h3>Dán mã từ máy khác</h3><input class="net-in leo-in" data-in placeholder="LC…" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn" data-mo>Dùng mã này</button>`, (el, close) => {
     el.querySelector('[data-cp]').onclick = () => copyText(ma).then(ok => toast(ok ? 'Đã chép mã' : 'Máy không cho chép, giữ ngón tay lên mã để chép tay nhé.', 2200));
     el.querySelector('[data-mo]').onclick = () => { const r = leoDocMa(el.querySelector('[data-in]').value); if (r.err) return toast(r.err, 2600); close();
@@ -4772,7 +4773,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.71.1';
+const GAME_VERSION = '0.72';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -5831,7 +5832,7 @@ function startScreen() {
     <button class="t8-main t8-friend" data-f>Đấu với bạn<small>đấu nhau, hoặc cùng đánh trùm</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>Hướng dẫn</button><button class="t8-hex" data-g>Bộ sưu tập</button></div>
     <div class="t8-row"><button class="t8-hex" data-r>Luật chơi</button><button class="t8-hex" data-tl>Tier list</button></div>
-  </div><button class="t8-3d" data-the3d role="switch" aria-checked="${THE3D.bat}">Thẻ 3D<i></i></button><p class="t8-ver">Version ${GAME_VERSION} · © Clair · All rights reserved</p></div>`;
+  </div><button class="t8-3d" data-the3d role="switch" aria-checked="${THE3D.bat}">Thẻ 3D<i></i></button>${TK.nut()}<p class="t8-ver">Version ${GAME_VERSION} · © Clair · All rights reserved</p></div>`;
   TRAN3D.gan($app.firstElementChild, 2, 10, '');
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); }; // lần đầu: lý thuyết + ván tập rồi mới chọn đội
@@ -5841,6 +5842,7 @@ function startScreen() {
   $app.querySelector('[data-g]').onclick = () => gallery('nv');
   $app.querySelector('[data-hd]').onclick = () => tutorial(0);
   $app.querySelector('[data-tl]').onclick = tierList;
+  TK.sanh();
 }
 
 // ---------- hướng dẫn: 2 trang lý thuyết + ván tập có tay chỉ (0.34, Clair 13/12) ----------
@@ -6542,7 +6544,7 @@ function codeTeamProblem(r) {
   return '';
 }
 const savedDecks = () => { try { const a = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.ma) : []; } catch (e) { return []; } };
-const putSaved = a => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(a.slice(0, SAVED_MAX))); return true; } catch (e) { return false; } };
+const putSaved = a => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(a.slice(0, Math.max(SAVED_MAX, savedDecks().length)))); return true; } catch (e) { return false; } };
 function copyText(t) {
   const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; };
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => true, () => fb());
@@ -6563,8 +6565,8 @@ function deckVault(cur, open, keepTeam) { // keepTeam (Đấu xếp hạng): đ�
       <div class="dv-row"><input class="net-in" data-ten maxlength="24" placeholder="Đặt tên bộ (vd: Kiếm đạo nhanh)"><button class="btn sm main" data-sv>Lưu bộ này</button></div>`
       : `<p class="dv-hint">Bộ mới có ${cur.deck.length}/${D.DECK_SIZE} lá. Xếp đủ ${D.DECK_SIZE} lá mới lấy mã hay lưu được.</p>`}</div>` : ''}
     <div class="dv-cur"><small>Dán mã</small><div class="dv-row"><input class="net-in" data-in placeholder="DD…" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn sm main" data-open>Mở bộ</button></div></div>
-    <div class="dv-cur"><small>Bộ đã lưu trên máy này</small><div data-list>${listHtml()}</div>
-      <p class="dv-hint">Bộ lưu nằm trong trình duyệt này. Đổi máy, dùng tab ẩn danh hay xoá dữ liệu trình duyệt là mất, nên chép mã ra chỗ khác cho chắc.</p></div>`, (el, close) => {
+    <div class="dv-cur"><small>Bộ đã lưu</small><div data-list>${listHtml()}</div>
+      <p class="dv-hint">${TK.vao ? 'Bộ lưu đi theo tài khoản của bạn, đăng nhập ở máy khác là có.' : `Bộ lưu nằm trong trình duyệt này. Đổi máy hay xoá dữ liệu trình duyệt là mất${TK.co ? ', đăng nhập ở sảnh thì giữ được' : ', nên chép mã ra chỗ khác cho chắc'}.`}</p></div>`, (el, close) => {
     const go = r => { if (r.err) return toast(r.err, 2400); if (keepTeam) { close(); open(r); return; } const bad = codeTeamProblem(r); if (bad) return toast(bad, 2600); close(); open(r); };
     const bindList = () => {
       el.querySelector('[data-list]').innerHTML = listHtml();
@@ -8291,6 +8293,175 @@ function endScreen() {
   $app.querySelector('[data-n]').onclick = () => { TRAN3D.nham(); if (NET.on) { NET.g++; netTeamStart(); return; } localStorage.removeItem(SAVE_KEY); pickTeam(); };
   window.__done = G.over;
 }
+
+// Tài khoản (0.72, Clair 31/12: mở máy khác không mất đồ, khỏi nhập mã, phải miễn phí). Đăng nhập email + mật khẩu qua Firebase, gọi thẳng REST, không tải thêm thư viện.
+// Game vẫn đọc ghi localStorage như cũ; file này chỉ chép qua lại giữa máy và tài khoản. Chưa đăng nhập, mất mạng hay Firebase hết lượt thì chơi y như trước.
+// THÊM DỮ LIỆU MỚI: lưu vào một khoá localStorage rồi thêm một dòng vào KHO (và cách gộp ở GOP nếu cần). Đừng đổi tên mã đã có.
+const TK = (() => {
+  const FB = { key: 'AIzaSyCVVVM780EhlsyOAaIOMAKx449dx1foh1o', du: 'artos-deadly-card' }; // firebaseConfig: apiKey, projectId (công khai được, quyền nằm ở Rules). Để trống thì giấu nút tài khoản.
+  const KHO = { van: SAVE_KEY, leo: LEO_KEY, doi: DOI_KEY, doiLuat: DOI_KEY + '-luat', tier: TL_KEY, bo: DECK_KEY, boLuu: SAVED_KEY, ten: NAME_KEY, cheDo: MODE_KEY, gio: MODE_KEY + '-gio', hd: HD_KEY, matThe: 'artos-deadly-card-mat-the' };
+  const MA = Object.keys(KHO), K = 'artos-deadly-card-tk', K_KHACH = K + '-khach', K_DU = K + '-du'; // khach: đồ của máy lúc chưa đăng nhập; du: bên bị bỏ ở lần gộp gần nhất, để cứu khi cần
+  const IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token', FST = 'https://firestore.googleapis.com/v1/projects/' + FB.du + '/databases/(default)/documents';
+  const co = !!(FB.key && FB.du) && !AUTO;
+  const doc = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, ghi = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const js = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+  // M: { uid, email, rt, da (đã gộp lần đầu), base (bản hai bên giống nhau lần cuối), cho (vừa gửi, chưa nghe trả lời), ut (dấu thời gian của bản trên mạng) }. Luôn đọc lại vì có thể mở hai tab.
+  const M = () => js(doc(K)), luuM = m => ghi(K, m && JSON.stringify(m)), suaM = x => { const m = M(); if (m) luuM(Object.assign(m, x)); };
+  const may = () => { const o = {}; for (const id of MA) { const v = doc(KHO[id]); if (v != null) o[id] = v; } return o; };
+  const lech = m => MA.filter(id => doc(KHO[id]) !== ((m.base || {})[id] ?? null));
+
+  // ---------- gọi mạng ----------
+  async function goi(url, opt = {}, han = 12000) {
+    const c = new AbortController(), h = setTimeout(() => c.abort(), han); let r, o;
+    try { r = await fetch(url, Object.assign({ signal: c.signal }, opt)); o = await r.json().catch(() => ({})); } catch (e) { throw { ma: 'MANG' }; } finally { clearTimeout(h); }
+    if (!r.ok) { const e = o.error || {}; throw { http: r.status, ma: String(e.message || '').split(' ')[0], st: e.status || '' }; }
+    return o;
+  }
+  const taiKhoan = (viec, body) => goi(IDT + viec + '?key=' + FB.key, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Firebase-Locale': 'vi' }, body: JSON.stringify(body) });
+  let the = null; // { uid, t, het }: vé vào cửa một tiếng, chỉ giữ trong bộ nhớ
+  async function ve() {
+    const m = M(); if (!m || !m.rt) throw { ma: 'HET' };
+    if (the && the.uid === m.uid && the.het > Date.now() + 60000) return the.t;
+    try {
+      const o = await goi(STK + '?key=' + FB.key, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(m.rt) });
+      the = { uid: m.uid, t: o.id_token, het: Date.now() + o.expires_in * 1000 }; if (o.refresh_token) { const n = M(); if (n && n.uid === m.uid) luuM(Object.assign(n, { rt: o.refresh_token })); } return the.t;
+    } catch (e) { if (/^(TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH_TOKEN)/.test(e.ma)) { const n = M(); if (n && n.uid === m.uid) luuM(Object.assign(n, { rt: '' })); throw { ma: 'HET' }; } throw e; }
+  }
+  async function taiVe(m) { // đồ trên tài khoản: { kho, ut }
+    const t = await ve();
+    try { const o = await goi(FST + '/nguoi/' + m.uid, { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' }), f = ((((o.fields || {}).kho || {}).mapValue || {}).fields) || {}, kho = {}; for (const id of MA) if (f[id] && typeof f[id].stringValue === 'string') kho[id] = f[id].stringValue; return { kho, ut: o.updateTime }; }
+    catch (e) { if (e.http === 404) return { kho: {}, ut: null }; throw e; }
+  }
+
+  // ---------- gửi lên ----------
+  let dangDay = null, lanDay = 0, vuong = false; // vuong: máy khác vừa ghi, phải về sảnh gộp rồi mới gửi tiếp
+  function day(giu) { if (dangDay) return dangDay; dangDay = day1(giu).finally(() => { dangDay = null; veNut(); }); return dangDay; }
+  async function day1(giu) { // chỉ gửi mục đã đổi, và chỉ khi trên mạng vẫn là bản mình biết
+    const m = M(); if (!m || !m.da || !m.rt || vuong) return false;
+    const doi = lech(m); if (!doi.length) return true;
+    const L = may(), f = {}; doi.forEach(id => { if (L[id] != null) f[id] = { stringValue: L[id] }; });
+    const cho = {}; doi.forEach(id => { cho[id] = L[id] ?? null; }); lanDay = Date.now();
+    try {
+      const t = await ve(); suaM({ cho });
+      const o = await goi(FST + ':commit', { method: 'POST', keepalive: !!giu, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify({ writes: [{
+        update: { name: FST.split('/v1/')[1] + '/nguoi/' + m.uid, fields: { kho: { mapValue: { fields: f } }, ban: { stringValue: GAME_VERSION } } }, updateMask: { fieldPaths: doi.map(id => 'kho.' + id).concat('ban') }, currentDocument: m.ut ? { updateTime: m.ut } : { exists: false } }] }) });
+      const n = M(); if (!n || n.uid !== m.uid) return false;
+      const base = Object.assign({}, n.base); doi.forEach(id => { if (L[id] == null) delete base[id]; else base[id] = L[id]; });
+      luuM(Object.assign(n, { base, cho: null, ut: o.writeResults[0].updateTime || o.commitTime })); loi = ''; return true;
+    } catch (e) { if (e.st === 'FAILED_PRECONDITION' || e.st === 'ALREADY_EXISTS' || e.st === 'ABORTED') vuong = true; else loi = e.ma || 'LOI'; return false; }
+  }
+
+  // ---------- gộp hai bên ----------
+  const nguoi = k => D.CHARS[k] ? D.CHARS[k].ten : k, vanSong = v => { const o = js(v); return o && o.G && !o.G.over ? o : null; };
+  const ta = { // một dòng tả mỗi bên, để người chơi chọn
+    van: v => { const { G, ME } = vanSong(v), p = G.sides[ME || 0]; return `Lượt ${G.turn + 1}, đội ${p.units.map(u => nguoi(u.char)).join(' + ')}`; },
+    leo: v => { const r = js(v).run; return `${nguoi(r.nv)}, trận ${r.tran}/${D.LEO.TRAN}, còn ${Math.round(r.mau * 100)}% HP`; },
+    tier: v => { const o = js(v) || {}; return `Đã xếp ${(o.rows || []).reduce((n, r) => n + (r.ks || []).length, 0)} người`; } };
+  const HOI = { van: 'Ván đấu với máy đang dở', leo: 'Lượt Leo ảo cảnh đang dở', tier: 'Tier list' };
+  const lon = (a, b, ks) => { const o = Object.assign({}, a, b); ks.forEach(k => { o[k] = Math.max(+a[k] || 0, +b[k] || 0); }); return o; };
+  // L: máy này, R: tài khoản, B: bản chung lần cuối (null ở lần đăng nhập đầu). Trả chuỗi đã gộp; hoi(id, L, R) trả 'L' hoặc 'R'
+  const GOP = {
+    async van(L, R, B, hoi) { if (!vanSong(L)) return R; if (!vanSong(R)) return L; return await hoi('van', L, R) === 'L' ? L : R; },
+    async leo(L, R, B, hoi) {
+      const a = js(L), b = js(R); if (!a || a.v !== 1) return R; if (!b || b.v !== 1) return L;
+      const o = lon(a, b, ['muc', 'xa', 'luot', 'thang']); o.trum = ((+a.luot || 0) > (+b.luot || 0) ? a.trum : b.trum) || a.trum || b.trum || null;
+      let c = a.run && b.run ? (JSON.stringify(a.run) === JSON.stringify(b.run) || await hoi('leo', L, R) === 'L' ? a : b) : a.run ? a : b;
+      o.run = c.run || null; if (c.hat !== undefined) o.hat = c.hat; return JSON.stringify(o); },
+    async doi(L, R) { const a = js(L), b = js(R); return !a ? R : !b ? L : JSON.stringify(lon(a, b, ['mo', 'van', 'ha', 'an'])); },
+    async boLuu(L, R, B) { // góp cả hai; bộ đã xoá ở một bên thì thôi
+      const d = t => { const a = js(t); return Array.isArray(a) ? a.filter(x => x && x.ma) : []; }, k = x => x.ten + '|' + x.ma, l = d(L), r = d(R), b = new Set(d(B).map(k)), kl = new Set(l.map(k)), kr = new Set(r.map(k)), da = new Set();
+      return JSON.stringify(l.concat(r).filter(x => { const q = k(x); if (da.has(q) || b.has(q) && !(kl.has(q) && kr.has(q))) return false; da.add(q); return true; }).sort((x, y) => (y.t || 0) - (x.t || 0))); },
+    async tier(L, R, B, hoi) { return await hoi('tier', L, R) === 'L' ? L : R; } };
+  function hoiBen(id, L, R) { return new Promise(ok => {
+    $sheet.innerHTML = `<div class="sheet tk"><div><h2>Giữ bên nào?</h2><p>${HOI[id]}: máy này và tài khoản đang khác nhau, chỉ giữ được một.</p>
+      <button class="btn main" data-b="L">Máy này<small>${esc(ta[id](L))}</small></button><button class="btn main" data-b="R">Tài khoản<small>${esc(ta[id](R))}</small></button></div></div>`;
+    $sheet.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { $sheet.innerHTML = ''; ok(b.dataset.b); }); }); }
+  const oSanh = () => !!document.querySelector('#app .sanh');
+  const coDo = L => !!(vanSong(L.van) || (p => p && (p.luot || p.run))(js(L.leo)) || (p => p && p.van)(js(L.doi)) || (a => a && a.length)(js(L.boLuu)) || L.tier);
+
+  // ---------- kéo về: chỉ ở sảnh, vì trong ván game đang giữ dữ liệu trong bộ nhớ ----------
+  let dangKeo = null, lanKeo = 0, dangHoi = false, loi = '';
+  function keo() { if (dangKeo) return dangKeo; dangKeo = keo1().catch(e => { loi = e && e.ma || 'LOI'; if (!(e && e.ma)) console.error(e); return false; }).finally(() => { dangKeo = null; dangHoi = false; veNut(); }); veNut(); return dangKeo; }
+  async function keo1() {
+    if (dangDay) await dangDay;
+    const m = M(); if (!m || !m.rt) throw { ma: 'HET' };
+    const X = await taiVe(m); lanKeo = Date.now(); if (!oSanh()) return false;
+    let L = may(), B = m.base || {}; const R = X.kho, dau = !m.da, cho = m.cho || {}, moi = {}, du = {};
+    const hoi = (id, l, r) => { dangHoi = true; return hoiBen(id, l, r); };
+    if (dau && Object.keys(R).length && coDo(L) && MA.some(id => L[id] != null && L[id] !== R[id])) {
+      dangHoi = true; const gop = await hoiGop(); if (!gop) { ghi(K_KHACH, JSON.stringify(L)); MA.forEach(id => ghi(KHO[id], null)); L = {}; } }
+    for (const id of MA) {
+      const l = L[id] ?? null, r = R[id] ?? null, b = dau ? null : B[id] ?? null, rCu = r === b || id in cho && r === cho[id];
+      if (l === r) moi[id] = l; else if (!dau && l === b) moi[id] = r; else if (!dau && rCu) moi[id] = l; else if (l == null) moi[id] = r; else if (r == null) moi[id] = l;
+      else { moi[id] = GOP[id] ? await GOP[id](l, r, b, hoi) : ['ten', 'cheDo', 'gio', 'matThe'].includes(id) && dau ? r : l; if (moi[id] !== l) du[id] = l; else du[id] = r; } }
+    const n = M(); if (!n || n.uid !== m.uid || !oSanh()) return false;
+    if (Object.keys(du).length) ghi(K_DU, JSON.stringify(Object.assign({ luc: Date.now() }, du)));
+    let khac = false; for (const id of MA) if (doc(KHO[id]) !== moi[id]) { if (!ghi(KHO[id], moi[id])) throw { ma: 'DAY' }; khac = true; }
+    luuM(Object.assign(n, { base: R, cho: null, ut: X.ut, da: true })); vuong = false; loi = '';
+    if (moi.matThe && DO3D.KIEU[moi.matThe] && DO3D.mat !== moi.matThe) DO3D.mat = moi.matThe;
+    if (khac) { veSanh = true; startScreen(); veSanh = false; }
+    day(); return true;
+  }
+  const hoiGop = () => new Promise(ok => { $sheet.innerHTML = `<div class="sheet tk"><div><h2>Máy này đang có đồ</h2><p>Trước khi đăng nhập, máy này đã có tiến trình chơi. Bạn muốn làm gì với nó?</p>
+    <button class="btn main" data-g="1">Gộp vào tài khoản<small>đây là đồ của tôi</small></button><button class="btn" data-g="">Để riêng, dùng đồ của tài khoản<small>máy của người khác; đăng xuất là đồ của máy hiện lại</small></button></div></div>`;
+    $sheet.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { $sheet.innerHTML = ''; ok(!!b.dataset.g); }); });
+
+  // ---------- sảnh ----------
+  let veSanh = false;
+  const chu = () => { const m = M(); return !m ? 'Đăng nhập' : !m.rt ? 'Đăng nhập lại' : dangKeo ? 'Đang tải' : loi ? 'Chưa đồng bộ' : 'Tài khoản'; };
+  const nut = () => co ? `<button class="t8-3d t8-tk" data-tk>${chu()}<i class="${M() && M().rt && !loi ? 'co' : ''}"></i></button>` : '';
+  function veNut() { const b = document.querySelector('.sanh [data-tk]'); if (b) b.outerHTML = nut(); }
+  function sanh() { // startScreen gọi sau khi vẽ xong
+    if (!co) return; const el = $app.querySelector('.sanh');
+    // đang tải đồ về mà bấm vào chơi: chờ tối đa 2,5 giây kẻo vào bằng bản cũ
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.matches('[data-tk]')) { e.stopPropagation(); return man(); }
+      if (!dangKeo || dangHoi || !b.closest('.t8-menu')) return; e.stopPropagation(); if (el.dataset.cho) return; el.dataset.cho = 1; b.style.opacity = .55;
+      const s = '[data-' + Object.keys(b.dataset)[0] + ']'; let xong = 0; const di = () => { if (xong) return; xong = 1; if (dangHoi) { delete el.dataset.cho; b.style.opacity = ''; return; } const x = $app.querySelector('.sanh ' + s); if (x) x.onclick && x.onclick(); };
+      dangKeo.then(di); setTimeout(di, 2500); }, true);
+    if (!veSanh && M() && M().rt) keo();
+  }
+
+  // ---------- màn tài khoản ----------
+  const LOI = { MANG: 'Không nối được mạng, thử lại sau nhé.', EMAIL_EXISTS: 'Email này đã có tài khoản, bấm Đăng nhập nhé.', INVALID_LOGIN_CREDENTIALS: 'Sai email hoặc mật khẩu.', INVALID_PASSWORD: 'Sai email hoặc mật khẩu.', EMAIL_NOT_FOUND: 'Sai email hoặc mật khẩu.', INVALID_EMAIL: 'Email chưa đúng dạng.', MISSING_EMAIL: 'Bạn chưa gõ email.', WEAK_PASSWORD: 'Mật khẩu cần ít nhất 6 ký tự.', TOO_MANY_ATTEMPTS_TRY_LATER: 'Thử nhiều lần quá, chờ vài phút rồi thử lại nhé.', USER_DISABLED: 'Tài khoản này đã bị khoá.', DAY: 'Máy hết chỗ lưu.' };
+  const noi = e => LOI[e && e.ma] || (e && e.http === 429 ? 'Hôm nay máy chủ hết lượt, mai sẽ chạy lại. Đồ vẫn lưu trong máy này.' : 'Có trục trặc, thử lại sau nhé.');
+  function man() { const m = M(); if (m && m.rt) return manCo(m); manVao(m); }
+  function manVao(m) {
+    sheet(`<h2>Tài khoản</h2><p>${m ? 'Phiên đăng nhập đã hết, đăng nhập lại để đồng bộ tiếp.' : 'Đăng nhập thì ván đang dở, Leo ảo cảnh, bộ bài đã lưu và tier list đi theo bạn sang máy khác.'}</p>
+      <form novalidate><label class="net-lb">Email<input class="net-in" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(m ? m.email : '')}"></label>
+      <label class="net-lb">Mật khẩu<input class="net-in" name="password" type="password" autocomplete="current-password" minlength="6"></label><p class="tk-l" role="alert"></p>
+      <button class="btn main" data-v>Đăng nhập</button><button class="btn" type="button" data-t>Tạo tài khoản mới</button><button class="btn tk-q" type="button" data-q>Quên mật khẩu</button></form>
+      <p class="muted">Email chỉ dùng để đăng nhập và lấy lại mật khẩu. Không đăng nhập vẫn chơi được như thường.</p>`, el => {
+      const f = el.querySelector('form'), l = el.querySelector('.tk-l'), ns = [...f.querySelectorAll('button')]; let ban = false;
+      const lam = async viec => { if (ban) return; ban = true; ns.forEach(b => b.disabled = true); l.textContent = 'Chờ chút…'; try { await viec(); } catch (e) { l.textContent = noi(e); } ban = false; ns.forEach(b => b.disabled = false); };
+      const vao = tao => lam(async () => { const email = f.email.value.trim().toLowerCase(), password = f.password.value; if (!email) throw { ma: 'MISSING_EMAIL' }; if (password.length < 6) throw { ma: 'WEAK_PASSWORD' };
+        const o = await taiKhoan(tao ? 'signUp' : 'signInWithPassword', { email, password, returnSecureToken: true }), cu = M();
+        the = { uid: o.localId, t: o.idToken, het: Date.now() + o.expiresIn * 1000 }; vuong = false;
+        if (!luuM(cu && cu.uid === o.localId ? Object.assign(cu, { rt: o.refreshToken, email }) : { uid: o.localId, email, rt: o.refreshToken, da: false, base: {}, ut: null })) throw { ma: 'DAY' };
+        l.textContent = 'Đang tải đồ của bạn…'; if (dangKeo) await dangKeo; if (!oSanh()) return; if (await keo()) { if (el.contains(f)) el.innerHTML = ''; toast(tao ? 'Đã tạo tài khoản, đồ trên máy này đã được giữ' : 'Đã đăng nhập'); } else { el.innerHTML = ''; toast('Đã đăng nhập, nhưng chưa tải được đồ. Game sẽ tự thử lại.', 3200); } });
+      f.onsubmit = e => { e.preventDefault(); vao(false); }; el.querySelector('[data-t]').onclick = () => vao(true);
+      el.querySelector('[data-q]').onclick = () => lam(async () => { const email = f.email.value.trim().toLowerCase(); if (!email) throw { ma: 'MISSING_EMAIL' }; try { await taiKhoan('sendOobCode', { requestType: 'PASSWORD_RESET', email }); } catch (e) { if (e.ma !== 'EMAIL_NOT_FOUND') throw e; } l.textContent = 'Nếu email này có tài khoản thì thư đặt lại mật khẩu đang tới. Xem cả hộp thư rác nhé.'; });
+    });
+  }
+  function manCo(m) {
+    const cho = lech(m).length;
+    sheet(`<h2>Tài khoản</h2><p>${esc(m.email)}</p><p class="tk-l">${loi ? noi({ ma: loi }) : cho || !m.da ? 'Có thay đổi đang chờ gửi lên.' : 'Đồ trên máy này và tài khoản đang khớp nhau.'}</p><button class="btn main" data-d>Đồng bộ ngay</button><button class="btn" data-r>Đăng xuất</button>
+      <p class="muted">Game tự lưu lên tài khoản khi bạn chơi. Ở máy khác, bạn chỉ cần đăng nhập một lần.</p>`, (el, close) => {
+      const l = el.querySelector('.tk-l');
+      el.querySelector('[data-d]').onclick = async () => { l.textContent = 'Đang đồng bộ…'; const ok = await keo() && await day(); if (l.isConnected) l.textContent = ok ? 'Xong, hai bên đã khớp.' : noi({ ma: loi }); };
+      el.querySelector('[data-r]').onclick = async () => { l.textContent = 'Đang lưu nốt…'; const ok = await keo() && await day(); if (dangHoi) return;
+        if (!await confirmSheet('Đăng xuất?', ok ? 'Đồ của bạn đã nằm trong tài khoản. Máy này sẽ trống, đăng nhập lại là có đủ.' : 'Chưa lưu hết lên tài khoản được. Đăng xuất bây giờ thì đồ vẫn nằm lại trên máy này.', 'Đăng xuất', 'Ở lại')) return;
+        if (ok) { const k = js(doc(K_KHACH)) || {}; MA.forEach(id => ghi(KHO[id], k[id] ?? null)); ghi(K_KHACH, null); ghi(K_DU, null); } luuM(null); the = null; loi = ''; vuong = false; startScreen(); toast('Đã đăng xuất'); };
+    });
+  }
+
+  // ---------- tự chạy ----------
+  if (co) {
+    setInterval(() => { const m = M(); if (document.hidden || !m || !m.rt || dangKeo || dangDay) return; if (oSanh() && (vuong || loi || !m.da) && Date.now() - lanKeo > 30000 && !$sheet.firstChild) { lanKeo = Date.now(); return void keo(); } if (m.da && Date.now() - lanDay > 15000 && lech(m).length) day(); }, 4000);
+    const cat = () => { if (!dangKeo) (dangDay || Promise.resolve()).then(() => day(true)); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cat(); else if (oSanh() && M() && M().rt && !$sheet.firstChild && Date.now() - lanKeo > 10000) keo(); }); addEventListener('pagehide', cat);
+  }
+  return { co, nut, sanh, get vao() { const m = M(); return !!(co && m && m.rt); } };
+})();
 
 window.addEventListener('error', e => { window.__err = (window.__err || []).concat(String(e.message)); });
 window.addEventListener('unhandledrejection', e => { window.__err = (window.__err || []).concat(String(e.reason && e.reason.stack || e.reason)); });
