@@ -722,6 +722,12 @@ body{min-height:100dvh}
 @media (min-width:900px){#app:has(.tl){max-width:760px;--tw:84px}.tl-lb{width:110px}}
 /* 0.49 (Clair 24/12: lá trong Bộ sưu tập trên điện thoại mất tên và chỉ số): --cw:100% đúng cho bề ngang lá, nhưng vào font-size thì phần trăm ăn theo cỡ chữ của trang nên chữ còn 2px. Trong lá thì tính theo bề ngang thật của lá. */
 
+/* Giải đố: màn chọn phòng (giai-do.js) */
+.gd-ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;max-width:900px;margin:14px auto}
+.gd-p{display:flex;flex-direction:column;justify-content:flex-end;min-height:max(150px,min(200px,20vh));padding:14px 16px;border-radius:4px;color:#fff;text-decoration:none;background-size:cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -130px 80px -40px rgba(5,3,8,.94);transition:filter .2s,transform .15s}
+.gd-p:hover{filter:brightness(1.2)}.gd-p:active{transform:scale(.98)}.gd-p:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gd-p span{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#D9D2DA}.gd-p em{font-style:normal;color:#F0C987}.gd-p b{font:700 27px/1.15 var(--so)}.gd-p small{font-size:14px;color:#D9D2DA}
+
 /* 0.50 (Clair 24/12: đưa web giới thiệu 3D vào Bộ sưu tập): nút mở web-gioi-thieu/ */
 
 /* ===== 0.51 màn trận Trăng máu (Clair chốt 24/12): lá Card V2 hai bên trăng, trăng là đồng hồ pha, hai vành quanh trăng là máu ===== */
@@ -4196,6 +4202,39 @@ xich-la{position:absolute;z-index:3;inset:0;pointer-events:none}xich-la canvas{p
 
 </script>
 <script>
+// Giải đố: màn chọn phòng chơi một mình (31/12/2026). Mỗi phòng là một trang riêng ở giai-do/<id>/, mở bằng ?game, quay về bằng ?gd.
+// THÊM PHÒNG: thêm một dòng vào PHONG, rồi thêm file của phòng vào release.extra trong game.json. Phòng lưu ở khoá chung, phần phong[<id>], xong thì đặt xong: true.
+const GIAIDO = (() => {
+  const KHOA = 'artos-deadly-card-giaido-v1';
+  const PHONG = [
+    { id: 'khong-gio', noi: 'Sòng cá cược', ten: 'Phòng không có giờ', mo: 'Xoay đèn, ghép bóng thành ổ khoá thật', anh: '../bia/khong-gio.webp', vt: '50% 40%' },
+    { id: 'khach-san', noi: 'Khách sạn lục giác', ten: 'Chỉ một tờ nói thật', mo: 'Rọi đèn tìm giấy, suy ra chỗ giấu thẻ phòng', anh: 'canh/ngang-pin.webp', vt: '50% 40%', dang: s => s.dem > 0 && `đang ở đêm ${s.dem + 1}/3` },
+    { id: 'ham-mo', noi: 'Ngôi Làng', ten: 'Hầm mỏ dưới làng', mo: 'Mê cung tối, một ngọn đèn, quỷ đi theo', anh: '../bia/ham-mo.webp', vt: '50% 78%' },
+    { id: 'benh-vien', noi: 'Bệnh viện bỏ hoang', ten: 'Đừng làm ồn', mo: 'So răng chìa, canh kim, mở ba cánh cửa', anh: 'canh/hanh-1.webp', vt: '50% 52%', dang: s => s.cua > 0 && `đang ở cửa ${s.cua + 1}/3` },
+  ];
+  const doc = () => { try { return (JSON.parse(localStorage.getItem(KHOA)) || {}).phong || {}; } catch (e) { return {}; } };
+  /** dòng nhỏ dưới nút ở sảnh */
+  const tom = () => { const d = doc(), n = PHONG.filter(p => (d[p.id] || {}).xong).length; return n ? `đã thoát ${n}/${PHONG.length} phòng` : `một mình, ${PHONG.length} căn phòng`; };
+  function mo() {
+    const d = doc();
+    $app.innerHTML = `<i class="t8-trg"></i><div class="bar"><button class="btn sm" data-back>‹ Sảnh</button><span class="t">Giải đố</span><span></span></div>
+      <div class="gd-ds">${PHONG.map(p => { const s = d[p.id] || {}, tt = (p.dang && p.dang(s)) || (s.xong ? 'đã thoát' : ''); return `<a class="gd-p" href="giai-do/${p.id}/index.html?game" style="background-image:url(giai-do/${p.id}/${p.anh});background-position:${p.vt}"><span>${p.noi}${tt ? `<em>${tt}</em>` : ''}</span><b>${p.ten}</b><small>${p.mo}</small></a>`; }).join('')}</div>`;
+    $app.querySelector('[data-back]').onclick = startScreen; window.scrollTo(0, 0);
+  }
+  /** gộp hai máy: đã thoát thì giữ, kỷ lục "it…" lấy bên thấp, đang dở thì lấy bên đi xa hơn */
+  function gop(L, R) {
+    const js = t => { try { return JSON.parse(t) || {}; } catch (e) { return {}; } }, a = js(L), b = js(R), ra = {}, xa = s => +(s.dem || s.cua || 0);
+    for (const id of new Set(Object.keys(a.phong || {}).concat(Object.keys(b.phong || {})))) {
+      const x = (a.phong || {})[id] || {}, y = (b.phong || {})[id] || {}, o = Object.assign({}, ...(xa(x) >= xa(y) ? [y, x] : [x, y])); if (x.xong || y.xong) o.xong = true;
+      for (const k of Object.keys(o)) if (/^it[A-Z]/.test(k) && k in x && k in y) o[k] = Math.min(x[k], y[k]); ra[id] = o;
+    }
+    return JSON.stringify(Object.assign({}, b, a, { phong: ra }));
+  }
+  return { KHOA, PHONG, tom, mo, gop };
+})();
+
+</script>
+<script>
 // Chế độ hai người đánh trùm (0.61, Clair chốt 29/12). Luật ở doi-luat.js; file này là phòng chờ, màn trận, hoạt cảnh và cách hai máy nói chuyện.
 // Chủ phòng giữ ván và tính hết, gửi cả ván cho máy kia mỗi pha; máy kia chỉ gửi lựa chọn. DV khác null = đang ở trong chế độ này.
 'use strict';
@@ -5076,7 +5115,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.74';
+const GAME_VERSION = '0.75';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -6141,6 +6180,7 @@ function startScreen() {
     ${cont ? `<button class="t8-main" data-c>Chơi tiếp<small>ván đang dở, lượt ${saved.G.turn + 1}</small></button>` : ''}
     <button class="t8-main ${cont ? 't8-alt' : ''}" data-n>Ván mới<small>đấu với máy</small></button>
     <button class="t8-main t8-alt" data-leo>Leo ảo cảnh<small>${(p => p && p.run ? `đang ở trận ${p.run.tran}/${D.LEO.TRAN}` : 'một mình, bảy trận, đủ 20 trùm')(leoDoc())}</small></button>
+    <button class="t8-main t8-alt" data-gd>Giải đố<small>${GIAIDO.tom()}</small></button>
     <button class="t8-main t8-friend" data-f>Đấu với bạn<small>đấu nhau, hoặc cùng đánh trùm</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>Hướng dẫn</button><button class="t8-hex" data-g>Bộ sưu tập</button></div>
     <div class="t8-row"><button class="t8-hex" data-r>Luật chơi</button><button class="t8-hex" data-tl>Tier list</button></div>
@@ -6149,6 +6189,7 @@ function startScreen() {
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); }; // lần đầu: lý thuyết + ván tập rồi mới chọn đội
   $app.querySelector('[data-leo]').onclick = () => leoVao();
+  $app.querySelector('[data-gd]').onclick = GIAIDO.mo;
   $app.querySelector('[data-r]').onclick = rulesSheet;
   $app.querySelector('[data-f]').onclick = () => onlineLobby();
   $app.querySelector('[data-g]').onclick = () => gallery('nv');
@@ -8619,7 +8660,7 @@ function endScreen() {
 // THÊM DỮ LIỆU MỚI: lưu vào một khoá localStorage rồi thêm một dòng vào KHO (và cách gộp ở GOP nếu cần). Đừng đổi tên mã đã có.
 const TK = (() => {
   const FB = { key: 'AIzaSyCVVVM780EhlsyOAaIOMAKx449dx1foh1o', du: 'artos-deadly-card' }; // firebaseConfig: apiKey, projectId (công khai được, quyền nằm ở Rules). Để trống thì giấu nút tài khoản.
-  const KHO = { van: SAVE_KEY, leo: LEO_KEY, doi: DOI_KEY, doiLuat: DOI_KEY + '-luat', tier: TL_KEY, bo: DECK_KEY, boLuu: SAVED_KEY, ten: NAME_KEY, cheDo: MODE_KEY, gio: MODE_KEY + '-gio', hd: HD_KEY, matThe: 'artos-deadly-card-mat-the' };
+  const KHO = { van: SAVE_KEY, leo: LEO_KEY, doi: DOI_KEY, doiLuat: DOI_KEY + '-luat', tier: TL_KEY, bo: DECK_KEY, boLuu: SAVED_KEY, ten: NAME_KEY, cheDo: MODE_KEY, gio: MODE_KEY + '-gio', hd: HD_KEY, matThe: 'artos-deadly-card-mat-the', giaiDo: GIAIDO.KHOA };
   const MA = Object.keys(KHO), K = 'artos-deadly-card-tk', K_KHACH = K + '-khach', K_DU = K + '-du'; // khach: đồ của máy lúc chưa đăng nhập; du: bên bị bỏ ở lần gộp gần nhất, để cứu khi cần
   const IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token', FST = 'https://firestore.googleapis.com/v1/projects/' + FB.du + '/databases/(default)/documents';
   const co = !!(FB.key && FB.du) && !AUTO;
@@ -8691,6 +8732,7 @@ const TK = (() => {
     async boLuu(L, R, B) { // góp cả hai; bộ đã xoá ở một bên thì thôi
       const d = t => { const a = js(t); return Array.isArray(a) ? a.filter(x => x && x.ma) : []; }, k = x => x.ten + '|' + x.ma, l = d(L), r = d(R), b = new Set(d(B).map(k)), kl = new Set(l.map(k)), kr = new Set(r.map(k)), da = new Set();
       return JSON.stringify(l.concat(r).filter(x => { const q = k(x); if (da.has(q) || b.has(q) && !(kl.has(q) && kr.has(q))) return false; da.add(q); return true; }).sort((x, y) => (y.t || 0) - (x.t || 0))); },
+    async giaiDo(L, R) { return GIAIDO.gop(L, R); },
     async tier(L, R, B, hoi) { return await hoi('tier', L, R) === 'L' ? L : R; } };
   function hoiBen(id, L, R) { return new Promise(ok => {
     $sheet.innerHTML = `<div class="sheet tk"><div><h2>Giữ bên nào?</h2><p>${HOI[id]}: máy này và tài khoản đang khác nhau, chỉ giữ được một.</p>
@@ -8791,7 +8833,7 @@ if (AUTO && Q.get('net')) { // thử: ?auto=1&net=bc&code=ABCD&role=host|guest
   if (['rank', 'doi'].includes(Q.get('mode'))) NET.mode = Q.get('mode'); // thử Đấu xếp hạng: &mode=rank ở trang chủ phòng
   if (Q.get('role') === 'host') hostRoom(c => { window.__code = c; }).then(() => netHello('host'));
   else joinRoom(Q.get('code')).then(() => netHello('guest'));
-} else if (AUTO && Q.get('leo')) leoVao(Q.get('leo')); /* thử: ?auto=1&leo=noah */ else if (AUTO && Q.get('doi')) doiPhong(true); else if (AUTO) { pickTeam(); } else if (Q.get('phong')) onlineLobby(Q.get('phong').toUpperCase().slice(0, 4)); else if (Q.has('bst')) { history.replaceState(null, '', location.pathname); nhac('sanh'); gallery('nv'); } /* từ trang 3D quay về */ else startScreen();
+} else if (AUTO && Q.get('leo')) leoVao(Q.get('leo')); /* thử: ?auto=1&leo=noah */ else if (AUTO && Q.get('doi')) doiPhong(true); else if (AUTO) { pickTeam(); } else if (Q.get('phong')) onlineLobby(Q.get('phong').toUpperCase().slice(0, 4)); else if (Q.has('bst')) { history.replaceState(null, '', location.pathname); nhac('sanh'); gallery('nv'); } /* từ trang 3D quay về */ else if (Q.has('gd')) { history.replaceState(null, '', location.pathname); nhac('sanh'); GIAIDO.mo(); } /* từ phòng giải đố quay về */ else startScreen();
 </script>
 </body>
 </html>

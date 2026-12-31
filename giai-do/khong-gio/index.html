@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Phòng không có giờ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060B;--ink:#F1ECE4;--mo:#B9AEB4;--do:#E0304A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Literata,Georgia,serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100dvh;display:flex;flex-direction:column}
+#san{position:relative;flex:1;overflow:hidden}
+#san canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#san::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,transparent 52%,rgba(4,2,8,.72) 100%)}
+.neo{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;z-index:3;padding:0}
+.neo::before{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid #EAF1FF;box-shadow:0 0 12px #9CC4FF,inset 0 0 8px rgba(156,196,255,.5)}
+.neo.noi::before{background:rgba(220,235,255,.35)}
+.neo.khoa::before{border-color:#FF6C80;box-shadow:0 0 12px #E0304A,inset 0 0 8px rgba(224,48,74,.5)}
+.neo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.neo circle{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:138;stroke-dashoffset:138}
+.neo.gia::before{border-color:#8d8590;box-shadow:none;background:linear-gradient(45deg,transparent 46%,#d8d0d6 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#d8d0d6 46% 54%,transparent 54%),rgba(8,5,10,.6)}
+.neo.giu circle{stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.chi{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.chi svg{position:absolute;overflow:visible;left:0;top:0}
+.chi path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #9CC4FF)}
+.chi i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;box-shadow:0 0 14px #9CC4FF}
+.chi p{position:absolute;margin:0;transform:translateX(-50%);white-space:nowrap;padding:5px 14px;border-radius:16px;background:rgba(8,6,14,.88);font-size:15px;font-weight:600}
+#day{position:relative;z-index:4;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#0B090F;display:grid;gap:10px;justify-items:center}
+#loi{width:100%;max-width:640px;min-height:66px;display:flex;align-items:center;gap:12px}
+#loi p{margin:0;flex:1;font-size:16px;line-height:1.4}
+#loi b{font-weight:600}
+#hoi{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:#241A22;font-size:15px}
+#nguoi{width:100%;max-width:640px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#nguoi button{position:relative;height:84px;border-radius:12px;overflow:hidden;text-align:left;background:#15111A center 30%/cover;filter:saturate(.5) brightness(.6);transition:filter .2s,box-shadow .2s}
+#nguoi button[aria-pressed=true]{filter:none;box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}
+#nguoi span{position:absolute;inset:auto 0 0 0;padding:20px 10px 6px;background:linear-gradient(transparent,rgba(4,3,8,.92));line-height:1.15;font-size:13px}
+#nguoi span b{display:block;font:700 19px/1 "Cormorant SC",Georgia,serif}
+.man{position:fixed;inset:0;z-index:9;display:grid;place-items:center;overflow:auto;padding:24px 20px;background:rgba(5,3,9,.8);touch-action:pan-y;transition:opacity .5s}
+.man>div{width:100%;max-width:480px}
+.man h1{margin:0 0 12px;font:700 42px/1.02 "Cormorant SC",Georgia,serif}
+.man p{margin:0 0 14px}
+.man dl{margin:20px 0 24px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
+.man dt{width:56px;height:56px;border-radius:50%;background:center 20%/150%}
+.man dd{margin:0;line-height:1.38}.man dd b{font-weight:600}
+.chinh{min-height:52px;padding:0 28px;border-radius:26px;background:var(--do);color:#fff;font-weight:600;font-size:17px}
+.so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:22px 0 26px}
+.so b{display:block;font:700 34px/1 "Cormorant SC",Georgia,serif}.so span{color:var(--mo);font-size:15px}
+#ra{position:absolute;inset:0;background:#F6F0EA;opacity:0;pointer-events:none;z-index:5}
+@media(max-height:520px) and (orientation:landscape){#app{flex-direction:row}#day{width:290px;align-content:center;padding-right:calc(12px + env(safe-area-inset-right))}#loi{flex-wrap:wrap;min-height:130px}#loi p{flex-basis:100%;font-size:15px}#nguoi{gap:6px}#nguoi span{font-size:0}}
+.ve{color:inherit;text-decoration:none;touch-action:manipulation}.ve.tron{position:absolute;z-index:4;left:10px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(10,7,16,.72);font:400 28px/1 Literata,serif;padding-bottom:5px}.man .ve{display:inline-block;margin-left:8px;padding:14px 16px;color:var(--mo);text-decoration:underline;text-underline-offset:4px}.ve[hidden]{display:none!important}
+</style></head><body>
+<div id="app"><main id="san"><a class="ve tron" href="../../?gd" aria-label="Về danh sách phòng" hidden>‹</a><div id="ra"></div></main>
+<section id="day"><div id="loi" aria-live="polite"><p></p><button id="hoi">Hỏi Luke</button></div><div id="nguoi"></div></section></div>
+<div class="man" id="mo"><div><h1>Phòng không có giờ</h1>
+<p>Cửa sập lại sau lưng ba người. Luật của phòng: chỉ được chạm vào vòng quay và đúng một ổ khoá, ngoài ra không được đụng vào thứ gì.</p>
+<dl><dt data-a="luke"></dt><dd><b>Luke</b> kéo ngón tay trên màn hình để soi. Trong vòng soi, chỗ nào giả sẽ lộ ra.</dd>
+<dt data-a="leon"></dt><dd><b>Leon</b> nối xích từ vòng quay tới một món đồ. Xoay vòng quay thì món đó chuyển động theo.</dd>
+<dt data-a="clevia"></dt><dd><b>Clevia</b> giữ tay trên một ổ khoá để mở. Cả phòng chỉ mở được một ổ.</dd></dl>
+<button class="chinh" id="vao" disabled>Đang dựng phòng</button><a class="ve" href="../../?gd" hidden>Phòng khác</a></div></div>
+<div class="man" id="het" hidden><div><h1>Ra được rồi</h1><p>Ổ khoá thật không nằm trên cánh cửa nào. Nó nằm trong bóng.</p><div class="so"></div><button class="chinh" id="lai">Chơi lại</button><a class="ve" href="../../?gd" hidden>Phòng khác</a></div></div>
+<script src="../../web-gioi-thieu/vendor/three-r128.min.js"></script>
+<script src="phong.js"></script>
+</body></html>
