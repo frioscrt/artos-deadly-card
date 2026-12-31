@@ -24,7 +24,7 @@ DOAN.forEach(s => {
     <div class="dung">${o.v ? `<figure><img src="anh/vk-${o.v[0]}.webp" alt="" width="64" height="64" loading="lazy"><figcaption>${o.v[1]}</figcaption></figure>` : ''}<div><h3>Striker</h3><p>${o.tr}</p></div></div>
     <div class="dung"><div><h3>Support: ${o.sp[0]}</h3><p>${o.sp[1]}</p></div></div>`);
     s.el.style.setProperty('--c', o.c); s.el.dataset.k = o.k; }
-  if (s.l == 'la') s.el = them('luat la', '<h2>35 lá chức năng</h2><p>Chặn trọn một đòn, hẹn giờ nổ mìn, thả độc, tắt đèn cả đấu trường, rút lui ngay lúc sắp chết. Lá nào cũng úp: bên kia chỉ thấy bạn gắn mấy lá.</p>');
+  if (s.l == 'la') s.el = them('luat la', '<h2>36 lá chức năng</h2><p>Chặn trọn một đòn, hẹn giờ nổ mìn, thả độc, tắt đèn cả đấu trường, rút lui ngay lúc sắp chết. Lá nào cũng úp: bên kia chỉ thấy bạn gắn mấy lá.</p>');
   if (s.l == 'lk') s.el = them('luat lk', '<h2></h2><p></p><small></small>');
   if (s.l == 'canh') s.el = them('luat canh', '<h2></h2><p></p><small></small>');
   if (s.l == 'het') s.el = them('het', '<p>Chơi miễn phí ngay trên trình duyệt: đấu với máy, hoặc rủ bạn vào phòng bằng mã 4 chữ.</p><a class="hex to" href="https://frioscrt.github.io/artos-deadly-card/" target="_blank" rel="noopener">Ván mới</a><small>© Clair. All rights reserved.</small>');
