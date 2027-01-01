@@ -1667,7 +1667,7 @@ function sceneLines(sid, chars) {
 // ---------- trận ----------
 // u: { char, w, fns, fear, traumaVs, team: [3 người, tính cả ghế], twin: bool (Song sinh) }
 // ---------- leo ảo cảnh (chơi một mình): nâng cấp vũ khí, chỉ có trong chế độ này ----------
-const NCN = { songdao: 0.35, luonlau: 0.2, khatmau: 0.5, batdao: 0.4, daochan: 0.3, chanlui: 1.5, vong5: 5, vongkhien: 0.08, muaten: 0.2, phanxa: 0.5, siet: 20, sietMax: 100, haidau: 0.6, xichdoi: 0.25, cong: 2, nang: 0.1, oArtos: 0.5,
+const NCN = { hoiThem: 2, cangdanh: 0.35, rutcan: 0.06, kietMax: 5, nintho: 0.03, ninDon: 0.2, tamloc: 0.25, hoicuoi: 0.2, /* 0.78 Kaiden */ songdao: 0.35, luonlau: 0.2, khatmau: 0.5, batdao: 0.4, daochan: 0.3, chanlui: 1.5, vong5: 5, vongkhien: 0.08, muaten: 0.2, phanxa: 0.5, siet: 20, sietMax: 100, haidau: 0.6, xichdoi: 0.25, cong: 2, nang: 0.1, oArtos: 0.5,
   oMo: 0.2, oMoMax: 3, chiabay: 0.2, vannang: 0.6, vanNac: 3, nhinthem: 2, batthop: 0.3, phandon: 1, rutkiem: 0.5, diemyeu: 0.12, diemMax: 3, nhip: 3, nanvang: 0.18, chopo: 0.6, bungnan: 0.08, nanMax: 5, bongo: 0.25, ketlieu: 0.4, ketMau: 0.35,
   haidrone: 0.15, ngam: 0.35, khoi: 2, phongdien: 0.25, thabom: 0.4, locxoay: 0.15, locPha: 2, dongio: 0.5, luoigio: 0.5, cuoigio: 0.05, cuoiMax: 6, matbao: 0.4, matPha: 2, // 0.62: Clevia, Luke, Riina, Sylvie, Silas
   vongam: 0.25, caotrao: 0.15, caoMax: 3, choitai: 0.3, votay: 0.06, lastcall: 0.4, lastPha: 5, bongtheo: 0.25, ghim: 150, chiuthay: 0.6, saulung: 0.5, bongdai: 0.06, bongMax: 5,
@@ -1841,6 +1841,14 @@ const NC = {
     khaulai: ['Khâu Lại', 'Cuối mỗi pha hồi 2% HP.'],
     goibo: ['Gọi Bố', 'Lần đầu trúng đòn mà còn dưới nửa HP: Joel chạy tới đánh 70% ATK, rồi chặn trọn đòn kế tiếp.'],
   },
+  kaiden: {
+    hoithem: ['Hơi Thứ Ba', 'Second Wind dài thêm một nhịp: Attack trúng thì được đánh tới 3 pha liền.'],
+    cangdanh: ['Càng Đánh Càng Sung', 'Đòn Attack có được nhờ Second Wind +35%.'],
+    rutcan: ['Rút Cạn', 'Mỗi đòn Attack trúng hút bớt 6% ATK của đối thủ tới hết trận, tối đa 30%.'],
+    nintho: ['Nín Thở', 'Pha nào không Attack thì hồi 3% HP, lần Attack tới +20%.'],
+    tamloc: ['Tâm Lốc', 'Đối thủ Dodge thì bị gió hút ngược lại, ăn 25% ATK, không đỡ được.'],
+    hoicuoi: ['Hơi Cuối', 'Lần đầu trúng đòn mà còn dưới nửa HP: hồi 20% HP, pha sau vẫn Attack tiếp được.'],
+  },
 };
 const LEO = {
   TRAN: 7, MUC: 5, KHAC: 1.15, NC_TRAN: [1, 3, 5], TOI_DA_THE: 4, HOI: 0.3, NV: Object.keys(NC),
@@ -1848,7 +1856,7 @@ const LEO = {
   THE: ['smoke', 'protect', 'guard', 'remedy', 'lastbreath', 'adrenaline', 'quickstep', 'counter', 'switch', 'feint', 'bandage', 'whetstone', 'disarm', 'lucky', 'caltrops', 'beartrap', 'net', 'timebomb', 'venom', 'rot', 'taunt', 'tailwind', 'vantage', 'gacha', 'wild'],
   THE_DICH: ['smoke', 'protect', 'guard', 'remedy', 'adrenaline', 'quickstep', 'counter', 'bandage', 'whetstone', 'caltrops', 'beartrap', 'net', 'timebomb', 'venom', 'vantage'],
   CHI_SO: { atk: 0.08, def: 0.2, spd: 0.08, hp: 0.12 }, HOI_THEM: 0.4,
-  DICH: { nipharie: [0.44, 0.78], noah: [0.36, 0.6], leon: [0.5, 0.85], clevia: [0.39, 0.68], luke: [0.43, 0.71], riina: [0.5, 0.845], sylvie: [0.515, 0.875], silas: [0.41, 0.7], vesper: [0.43, 0.74], gerald: [0.37, 0.63], noel: [0.43, 0.76], sora: [0.4, 0.68], selina: [0.42, 0.74], sol: [0.445, 0.765], viktor: [0.41, 0.7], lysandra: [0.45, 0.77], edgar: [0.42, 0.72], joel: [0.38, 0.65], dante: [0.44, 0.76], mary: [0.42, 0.72] }, MUC_THEM: 0.02, TRUM: { nipharie: 0.74, noah: 0.6, leon: 0.8, clevia: 0.63, luke: 0.71, riina: 0.79, sylvie: 0.835, silas: 0.68, vesper: 0.72, gerald: 0.61, noel: 0.74, sora: 0.65, selina: 0.71, sol: 0.735, viktor: 0.67, lysandra: 0.72, edgar: 0.69, joel: 0.62, dante: 0.73, mary: 0.69 },
+  DICH: { nipharie: [0.44, 0.78], noah: [0.36, 0.6], leon: [0.5, 0.85], clevia: [0.39, 0.68], luke: [0.43, 0.71], riina: [0.5, 0.845], sylvie: [0.515, 0.875], silas: [0.41, 0.7], vesper: [0.43, 0.74], gerald: [0.37, 0.63], noel: [0.43, 0.76], sora: [0.4, 0.68], selina: [0.42, 0.74], sol: [0.445, 0.765], viktor: [0.41, 0.7], lysandra: [0.45, 0.77], edgar: [0.42, 0.72], joel: [0.38, 0.65], dante: [0.44, 0.76], mary: [0.42, 0.72], kaiden: [0.47, 0.79] }, MUC_THEM: 0.02, TRUM: { nipharie: 0.74, noah: 0.6, leon: 0.8, clevia: 0.63, luke: 0.71, riina: 0.79, sylvie: 0.835, silas: 0.68, vesper: 0.72, gerald: 0.61, noel: 0.74, sora: 0.65, selina: 0.71, sol: 0.735, viktor: 0.67, lysandra: 0.72, edgar: 0.69, joel: 0.62, dante: 0.73, mary: 0.69, kaiden: 0.765 },
   vk: k => defWeapon(k),
   thuPham(n, ds) { return shuffle(ds.slice()).slice(0, n); },
   // độ mạnh của đối thủ: tăng dần theo trận, theo mức, riêng từng nhân vật của bạn
@@ -1963,7 +1971,7 @@ function fitOf(s, st, stat) { let p = 0; for (const f of sceneFit(s.char, tagsAt
 function flying(s, st, o) { return !!(s.bay > 0 || s.drone && (st.scene.troi || co(s, 'lentroi')) && !(o && o.chain)); } // Clair 11/12: chỗ nào không có trần là bay được
 function co(s, k) { return !!(s.nc && s.nc[k]); } // có nâng cấp k (leo ảo cảnh); ngoài chế độ đó nc luôn trống
 function matNang(s) { return co(s, 'matxich') ? Math.min(3, Math.max(0, Math.floor((1 - s.hp / s.maxHp) / 0.25 + 1e-9))) : 0; } // Mắt Xích Nặng: mấy nấc 25% HP đã mất
-function atkRaw(s, st) { return Math.max(1, Math.round(s.atk0 * (1 + s.pct.atk + fitOf(s, st, 'atk') + matNang(s) * NCN.nang + (s.khanDai > 0 ? CHN.hatAtk : 0) + (s.bay > 0 ? CHN.bayAtk : 0) + (s.gio3 > 0 ? CHN.gio3Atk : 0) - (s.im > 0 ? CHN.imAtk : 0))) + (s.cA || 0)); }
+function atkRaw(s, st) { return Math.max(1, Math.round(s.atk0 * (1 + s.pct.atk + fitOf(s, st, 'atk') + matNang(s) * NCN.nang + (s.khanDai > 0 ? CHN.hatAtk : 0) + (s.bay > 0 ? CHN.bayAtk : 0) + (s.gio3 > 0 ? CHN.gio3Atk : 0) - (s.im > 0 ? CHN.imAtk : 0) - NCN.rutcan * (s.kiet || 0))) + (s.cA || 0)); }
 function defRaw(s, st) { return Math.max(0, Math.round(s.def0 * (1 + s.pct.def + fitOf(s, st, 'def') + (co(s, 'namtieng') ? NCN.namtieng * Math.min(NCN.tiengMax, s.nhip || 0) : 0)) * (1 - NCN.oMo * (s.oMo || 0)) * (s.quy ? 1 - NCN.quyDef : 1)) + (s.cD || 0)); }
 // Understudy (Selina, Clair 13/12): từ pha 3, chỉ số nào thấp hơn đối thủ thì chép bằng đối thủ +1. So với số của đối thủ chưa tính Understudy.
 function oppIn(s, st) { return st && st.A ? (st.A === s ? st.B : st.B === s ? st.A : null) : null; }
@@ -2051,6 +2059,7 @@ function strike(att, def, raw, st, ev, guard, graze) {
     if (co(def, 'nemkhoi')) { def.nuaDa = 1; def.smoke = Math.max(def.smoke, NCN.khoi + 1); def.fx.sap = 'THẢ KHÓI'; ev && ev.push([def, 'Thả Khói: 2 pha sau đòn dễ trượt']); }
     if (co(def, 'buongtay')) { def.nuaDa = 1; def.buong = 1; }
     if (def.bo0) { def.nuaDa = 1; def.bo0 = 0; def.goi = 1; def.bo = 1; }
+    if (co(def, 'hoicuoi')) { def.nuaDa = 1; def.hoiCuoi = 1; hoiNc(def, 'hoicuoi', NCN.hoicuoi, ev); }
     if (co(def, 'aokhoac') && !def.rot) { def.nuaDa = 1; const h = Math.round(def.maxHp * NCN.aokhoac); def.hp += h; def.fx.hoi = (def.fx.hoi || 0) + h; def.fx.sap = 'ÁO KHOÁC CỦA MẸ'; ev && ev.push([def, 'Áo Khoác Của Mẹ: hồi ' + h]); }
   }
   if (warded) { const n = direct(def, att, N.wardHit); ev && ev.push([def, 'Chắn cửa: đòn giảm nửa, chém trả ' + n]); } // Pharia ghế
@@ -2075,6 +2084,7 @@ function don(att, def, raw, st, ev, guard, graze) {
   if (hit > 0) {
     att._trung = 1;
     if (co(att, 'vongam')) def.voNext = 1;
+    if (co(att, 'rutcan') && !(def.kiet >= NCN.kietMax)) { def.kiet = (def.kiet || 0) + 1; att.fx.kiet = def.kiet; ev && ev.push([def, 'bị hút cạn hơi, −' + Math.round(NCN.rutcan * def.kiet * 100) + '% ATK']); }
     if (co(att, 'tugiu')) { def.kepNext = NCN.kepPha; ev && ev.push([def, 'bị bàn tay máy bám lại']); }
     if (co(att, 'phauthuat') && !att.rot) { const h = Math.min(att.maxHp - att.hp, Math.round(hit * NCN.phauthuat)); if (h > 0) { att.hp += h; att.fx.hoi = (att.fx.hoi || 0) + h; att.fx.sap = 'CA PHẪU THUẬT'; ev && ev.push([att, 'Ca Phẫu Thuật hồi ' + h]); } }
     if (co(att, 'choitai')) { def.choiNext = 1; ev && ev.push([def, 'ù tai, pha sau dễ đánh trượt']); }
@@ -2098,6 +2108,7 @@ function tangDon(X, O, st) {
   g(X.bc, 'bangchung', NCN.bangchung * (X.bc || 0)); g(st.phase <= NCN.apPha, 'apvao', NCN.apvao); g(X.batc, 'batchuoc', NCN.batchuoc); g(X.copy, 'nhapvai', NCN.nhapvai);
   g(X.domBoost, 'saugay', 1e-9); g(hpPct(X) > hpPct(O), 'ngaivang', NCN.ngaivang); g(X.che, 'chethem', NCN.chethem * (X.che || 0)); g(1, 'quatai', NCN.quatai); g(1, 'lechcan', Math.min(NCN.lechMax, hpPct(O) - hpPct(X))); g(O.steep + O.poison, 'ngamroi', NCN.ngamroi * (O.steep + O.poison));
   if (co(X, 'chiuluc')) g(1, 'chiuluc', NCN.chiuluc * Math.min(NCN.chiuMax, Math.floor(effDef(O, st) / 100))); g(X.ve, 'vethem', NCN.vethem * (X.ve || 0)); g(X.hp < X.maxHp * NCN.veMau, 'vecon', NCN.vecon); g(X.phi, 'phicong', NCN.phicong); if (co(X, 'buocnang')) g(1, 'buocnang', NCN.buocnang * Math.max(0, Math.min(NCN.buocMax, Math.floor((effSpd(O, X, st) - effSpd(X, O, st)) / 50))));
+  g(X.hoi, 'cangdanh', NCN.cangdanh); g(X.nin, 'nintho', NCN.ninDon); // 0.78
   return [k, ten];
 }
 // vũ khí tự ra đòn cuối pha (sau khi hai bên đã đánh): chìa, nan ô, drone, bom, lốc, lưỡi gió. Ghi vào X.fx.them để vẽ
@@ -2118,6 +2129,7 @@ function tuDanh(X, O, sx, so, st, ev) {
   // 0.65
   if (co(X, 'tugiu') && O.kep > 0) them('tugiu', thang(NCN.tugiu), 'Tay Không Buông bóp');
   if (co(X, 'cauthang') && so === 2) them('cauthang', thang(NCN.cauthang), 'Cầu Thang Sai: bước hụt');
+  if (co(X, 'tamloc') && so === 2) them('tamloc', thang(NCN.tamloc), 'Tâm Lốc hút ngược lại');
   if (co(X, 'nendat') && sx === 0) them('nendat', thang(NCN.nendat), 'Nện Đất');
   if (co(X, 'canly') && sx === 0 && X._trung && O.steep + O.poison >= N.venomMax) { const n = docTru(X, O) * NCN.canly; O.steep = 0; O.poison = 0; them('canly', () => direct(X, O, n), 'Cạn Ly: độc phát một lượt'); }
   if (co(X, 'bupcan') && so === 0 && X._dinh > 0) them('bupcan', thang(NCN.bupcan), 'Búp Bê Cắn trả');
@@ -2142,6 +2154,7 @@ function nhipCuoi(X, sx, ev, so, O, hut) {
   if (co(X, 'vethem')) X.ve = sx === 0 ? 0 : Math.min(NCN.veMax, (X.ve || 0) + 1); if (co(X, 'xaytuong') && sx === 1) X.tuong = 1; if (sx === 0) X.phi = 0; if (X.phiNext) X.phi = 1; X.phiNext = 0;
   if (co(X, 'chethem') && hut) X.che = Math.min(NCN.cheMax, (X.che || 0) + 1);
   if (co(X, 'quatai') && sx === 0) { X.hp = X.hp > 0 ? Math.max(1, X.hp - Math.round(X.maxHp * NCN.taiMat)) : X.hp; ev && ev.push([X, 'Quá Tải: tự mất 4% HP']); }
+  if (co(X, 'nintho')) { X.nin = sx === 0 ? 0 : 1; if (sx !== 0) hoiNc(X, 'nintho', NCN.nintho, ev); }
   if (co(X, 'nhapngum') && sx === 1 && so !== 0) hoiNc(X, 'nhapngum', NCN.nhapngum, ev); if (co(X, 'khaulai')) hoiNc(X, 'khaulai', NCN.khaulai, ev); if (co(X, 'canbang') && hpPct(X) < hpPct(O)) hoiNc(X, 'canbang', NCN.canbang, ev);
   if (co(X, 'quyxuong') && !O.quy && O.hp > 0 && O.hp < O.maxHp / 2) { O.quy = 1; ev && ev.push([O, 'phải quỳ xuống, −30% DEF, −60 SPD']); }
   if (X.gioNext) X.gio = 1; X.gioNext = 0; if (co(X, 'vannang')) X.van = Math.min(NCN.vanNac, (X.van || 0) + 1);
@@ -2333,7 +2346,7 @@ function phase(st, sA, sB, rA, rB, ev) {
   A.mult = nmA; A.multWhy = whyA; B.mult = nmB; B.multWhy = whyB;
   if (A.riina) A.riinaStack += A._hitNow; if (B.riina) B.riinaStack += B._hitNow;
   for (const X of [A, B]) X.trapped = false;
-  for (const [X, s] of [[A, sA], [B, sB]]) if (X.char === 'kaiden') { X.hoi = s === 0 && (X._an || X._trung) && !X.hoi ? 1 : 0; if (X.hoi && X.hp > 0 && (X === A ? B : A).hp > 0 && st.phase < maxPh(st)) { X.cf.push({ k: 'hoi' }); ev && ev.push([X, 'Second Wind: pha sau Attack được nữa']); } } // 0.77
+  for (const [X, s] of [[A, sA], [B, sB]]) if (X.char === 'kaiden') { const d = X.hoi ? X.hoiDem || 1 : 0; X.hoi = s === 0 && (X._an || X._trung) && d < (co(X, 'hoithem') ? NCN.hoiThem : 1) ? 1 : 0; X.hoiDem = X.hoi ? d + 1 : 0; if (X.hoiCuoi) { X.hoiCuoi = 0; X.hoi = X.hoiDem = 1; } if (X.hoi && X.hp > 0 && (X === A ? B : A).hp > 0 && st.phase < maxPh(st)) { X.cf.push({ k: 'hoi' }); ev && ev.push([X, 'Second Wind: pha sau Attack được nữa']); } } // 0.77
   for (const [X, s] of [[A, sA], [B, sB]]) X.armOut = X.limb && s === 0 && !co(X, 'haitay') && !X._an && !X._trung ? 1 : 0; // Phantom Limb: Attack không trúng thì pha sau không Guard được (0.76, Clair 31/12)
   for (const [X, s, so] of [[A, sA, sB], [B, sB, sA]]) if (X.archer && s !== 3) X.arrows = s !== 0 ? Math.min(X.arrowMax || 3, X.arrows + 1) : Math.max(so === 2 ? Math.max(0, X.arrows - 1) : 0, co(X, 'giumot') ? Math.min(1, X.arrows) : 0); // 0.28 (Clair 13/12): bị Dodge chỉ mất 1 vòng
   // hết pha: Bandage hồi, Smoke/Caltrops đếm lùi, mệt sau khi né (Clair 12/12)
@@ -2399,7 +2412,7 @@ function giaChieu(q, o, st) {
 }
 function ph3(st) { return st.phase % EV.tuiPha; }
 function tiem(q, o, st) { // giá trị những thứ q đang để dành, quy ra sát thương
-  if (!q.nc) return 0; return effAtk(q, st) * ((q.ngam ? NCN.ngam : 0) + (q.gio ? NCN.dongio : 0) + NCN.vannang * (q.van || 0) / NCN.vanNac + (q.chac ? R.crit - 1 : 0) + NCN.locxoay * (co(q, 'locxoay') ? o.loc || 0 : 0) + (co(q, 'diemyeu') ? NCN.diemyeu * (o.diem || 0) : 0) + (o.te ? 0.2 : 0) + (o.dungim ? 0.15 : 0) + NCN.caotrao * (q.cao || 0) + (q.ap ? NCN.apsat + 0.2 : 0) + (co(q, 'lenglang') ? NCN.lenglang * (q.dem || 0) / NCN.demDu * 0.7 : 0) + NCN.bangchung * (q.bc || 0) + (q.batc ? NCN.batchuoc : 0) + (co(q, 'vongam') && o.vo ? 2 * NCN.vongam : 0) + (o.choi ? NCN.choitai : 0) + (o.tay ? 0.5 : 0) + (o.ghim ? 0.15 : 0) + 0.08 * (o.xieng || 0) + (q.hat ? 0.25 : 0) + (co(q, 'khoatay') ? 0.2 * (q.khoaDem || 0) : 0) + NCN.vethem * 0.8 * (q.ve || 0) + (q.tuong ? 0.3 : 0) + (q.phi ? NCN.phicong * 0.8 : 0) + 3 * NCN.chethem * (q.che || 0) + (co(q, 'tugiu') ? NCN.tugiu * 1.6 * (o.kep || 0) : 0) + (q.tron ? 0.4 : 0) + (co(q, 'doicho') && o.dau ? 0.15 : 0) + (co(q, 'saugay') && q.domBoost ? NCN.saugay : 0) + (o.quy ? 0.3 : 0) + (q.bo ? 0.5 : 0) + (q.do1 ? 0.5 : 0) + (co(q, 'canly') ? 0.2 * (o.steep || 0) : 0)) + 0.4 * NCN.oMo * (o.oMo || 0) * o.def0;
+  if (!q.nc) return 0; return effAtk(q, st) * ((q.ngam ? NCN.ngam : 0) + (q.gio ? NCN.dongio : 0) + NCN.vannang * (q.van || 0) / NCN.vanNac + (q.chac ? R.crit - 1 : 0) + NCN.locxoay * (co(q, 'locxoay') ? o.loc || 0 : 0) + (co(q, 'diemyeu') ? NCN.diemyeu * (o.diem || 0) : 0) + (o.te ? 0.2 : 0) + (o.dungim ? 0.15 : 0) + NCN.caotrao * (q.cao || 0) + (q.ap ? NCN.apsat + 0.2 : 0) + (co(q, 'lenglang') ? NCN.lenglang * (q.dem || 0) / NCN.demDu * 0.7 : 0) + NCN.bangchung * (q.bc || 0) + (q.batc ? NCN.batchuoc : 0) + (co(q, 'vongam') && o.vo ? 2 * NCN.vongam : 0) + (o.choi ? NCN.choitai : 0) + (o.tay ? 0.5 : 0) + (o.ghim ? 0.15 : 0) + 0.08 * (o.xieng || 0) + (q.hat ? 0.25 : 0) + (co(q, 'khoatay') ? 0.2 * (q.khoaDem || 0) : 0) + NCN.vethem * 0.8 * (q.ve || 0) + (q.tuong ? 0.3 : 0) + (q.phi ? NCN.phicong * 0.8 : 0) + 3 * NCN.chethem * (q.che || 0) + (co(q, 'tugiu') ? NCN.tugiu * 1.6 * (o.kep || 0) : 0) + (q.tron ? 0.4 : 0) + (co(q, 'doicho') && o.dau ? 0.15 : 0) + (co(q, 'saugay') && q.domBoost ? NCN.saugay : 0) + (o.quy ? 0.3 : 0) + (q.bo ? 0.5 : 0) + (q.nin ? NCN.ninDon * 0.7 : 0) + (q.hoi && co(q, 'cangdanh') ? NCN.cangdanh * 0.7 : 0) + (q.hoi && q.hoiDem < 2 && co(q, 'hoithem') ? 0.2 : 0) + (co(q, 'rutcan') ? NCN.rutcan * 2 * (o.kiet || 0) : 0) + (q.do1 ? 0.5 : 0) + (co(q, 'canly') ? 0.2 * (o.steep || 0) : 0)) + 0.4 * NCN.oMo * (o.oMo || 0) * o.def0;
 }
 function solve(M) {
   const cr = [0, 0, 0], cc = [0, 0, 0]; let r = 0, c = 0; const NN = 300;
@@ -3632,6 +3645,8 @@ const NCV = (() => {
   const guom = (d, dur, kt = '0;.35;.6;1') => `<path d="${d}" class="ck" pathLength="1" stroke-dasharray="1 1" style="stroke-width:5"><animate attributeName="stroke-dashoffset" values="1;1;0;-1" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/></path>`, dan = (y, d0) => `<g><path d="M-9 0H9" class="mau"/><animateMotion path="M60 ${y}L164 ${y + 14}" dur=".5s" begin="${d0}s" repeatCount="indefinite"/></g>`;
   const nguoi = (k = 1, mau = '') => `<g transform="scale(${k})"><path d="M0 -30a9.500 10.500 0 1 1 -.01 0zM-20 27C-21 5 -13 -6 0 -6S21 5 20 27z" class="bg"${mau ? ` style="stroke:${mau}"` : ''}/></g>`, song = (n, dur, tre = 0) => Array.from({ length: n }, (_, i) => `<circle r="4" class="ck"><animate attributeName="r" values="4;4;44" keyTimes="0;${tre + i * .12};1" dur="${dur}s" repeatCount="indefinite"/>${nhay('0;0;1;0', `0;${(tre + i * .12).toFixed(2)};${(tre + i * .12 + .06).toFixed(2)};1`, dur)}</circle>`).join('');
   const ve = (d, s, cls = 'ck', them = '') => `<g transform="scale(${s})"><path d="${d}" class="${cls}"/></g>${them}`, dz = (v, kt, dur) => `<animateTransform attributeName="transform" type="translate" values="${v}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/>`, sut = (y, dur) => dz(`0 -100;0 ${y};0 ${y}`, '0;.35;1', dur), chu = (x, y, t, z = 20) => `<text x="${x}" y="${y}" text-anchor="middle" class="cf" style="font:700 ${z}px var(--so)">${t}</text>`, hoi = (x = 35, y = 20) => `<path d="M${x} ${y - 7}v14M${x - 7} ${y}h14" class="xanh">${nhay('0;1;0', '0;.5;1', 1.6)}</path>`, mauTut = (tu, den, dur) => `<path d="M140 26H190" class="hp"/><path d="M140 26H190" class="mau" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="${tu};${den};${den}" keyTimes="0;.7;1" dur="${dur}s" repeatCount="indefinite"/></path>`;
+  // Kaiden: ba sợi gió cuộn vào một điểm
+  const gioCuon = (x, y, k, dur) => tai(x, y, [0, 120, 240].map((g, i) => `<g transform="rotate(${g})"><path d="M0 -46C40 -40 44 8 14 16C0 18 -6 8 0 2" class="ck" pathLength="1" stroke-dasharray=".34 1.4"><animate attributeName="stroke-dashoffset" values=".34;-1.05" dur="${dur}s" begin="${-i * dur / 3}s" repeatCount="indefinite"/></path></g>`).join(''), k);
   const don = nhay('0;1;0;0', '0;.25;.45;1', 1.8), DN = 'M150 44L58 72';
   const R1 = 'M35 65C70 10 130 10 165 65', R2 = 'M165 65C130 120 70 120 35 65', NG = 'M35 65C70 120 130 120 165 65C130 10 70 10 35 65', VE = R1 + 'C130 120 70 120 35 65';
   return {
@@ -3748,6 +3763,12 @@ const NCV = (() => {
     nendat: `<g>${toi()}${dz('0 -22;0 -22;0 6;0 6;0 -22', '0;.3;.42;.85;1', 1.6)}</g><g>${dich()}${dz('0 0;0 0;-4 -5;4 0;0 0', '0;.42;.52;.64;1', 1.6)}</g>` + tai(104, 106, ve(NUT, 1.7, 'mau', nhay('0;0;1;1;0', '0;.42;.48;.85;1', 1.6))),
     buongtay: toi() + dich() + `<g>${tai(150, 40, ve(DA, 1.6) + ve(DAV, 1.6))}${dz('-110 -22;-110 -22;0 24;0 24', '0;.35;.62;1', 2)}</g><path d="M14 108H56" class="hp"/><path d="M14 108H33" class="mau"/>`,
     buocnang: `<g>${toi()}${dz('0 0;18 -8;34 0;52 -8;68 0;68 0;0 0', '0;.15;.3;.45;.6;.9;1', 2.4)}</g>` + dich() + [0, 1, 2].map(i => tai(30 + i * 34, 108, ve(NUT, .45, 'ck', nhay('0;0;1;1;0', `0;${(.12 + i * .22).toFixed(2)};${(.17 + i * .22).toFixed(2)};.95;1`, 2.4)))).join(''),
+    hoithem: toi() + dich() + [0, 1, 2].map(i => `<path d="M${140 + i * 14} 42L${152 + i * 14} 90" class="${i === 2 ? 'mau' : 'ck'}" style="stroke-width:5">${nhay('0;0;1;1;0', `0;${(.08 + i * .24).toFixed(2)};${(.13 + i * .24).toFixed(2)};.95;1`, 2.7)}</path>`).join('') + gioCuon(35, 65, 1, 1.35),
+    cangdanh: toi() + dich() + gioCuon(35, 65, 1, 1.5) + tai(72, 66, anh('kiemtre', 62)) + guom('M112 44L172 84', 1.9, '0;.1;.24;.5;1').replace('1;1;0;-1"', '1;1;0;-1;-1"') + guom('M178 20L140 112', 1.9, '0;.5;.68;1').replace('stroke-width:5', 'stroke-width:10'),
+    rutcan: toi() + dich() + [-22, 0, 22].map((y, i) => bay(`M162 ${65 + y}C120 ${30 + y} 90 ${100 - y} 42 65`, 1.5 + i * .2, '<path d="M-15 5Q-2 -9 15 2" class="ck" style="stroke-width:3.4"/>')).join('') + `<path d="M148 108H184" class="hp"/><path d="M148 108H184" class="mau" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="0;.3;.3;0" keyTimes="0;.8;.95;1" dur="3s" repeatCount="indefinite"/></path>`,
+    nintho: toi() + dich() + tai(35, 65, `<circle r="34" class="ck"><animate attributeName="r" values="46;30;30;46" keyTimes="0;.55;.8;1" dur="2.6s" repeatCount="indefinite"/></circle><circle r="18" class="mau"><animate attributeName="r" values="26;12;12;26" keyTimes="0;.55;.8;1" dur="2.6s" repeatCount="indefinite"/></circle>`) + hoi(35, 20) + chu(106, 74, '...', 30),
+    tamloc: toi() + `<g>${dich()}${dz('14 -18;14 -18;-44 0;-44 0;14 -18', '0;.3;.55;.85;1', 2)}</g>` + gioCuon(72, 65, 1.2, 1.1) + gioCuon(72, 65, .62, .7),
+    hoicuoi: '<path d="M0 0H200V130H0z" fill="#5a0a18" opacity=".35"/>' + toi() + dich() + tai(74, 66, anh('kiemtre', 56)) + hoi(35, 20) + `<path d="M16 108H54" class="hp"/><path d="M16 108H54" class="mau" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values=".82;.82;.45;.45" keyTimes="0;.3;.6;1" dur="2.4s" repeatCount="indefinite"/></path>` + gioCuon(35, 65, 1.15, 1.3) + guom('M118 30L188 98', 2.4, '0;.62;.78;1'),
     thechan: toi() + dich() + `<path d="M150 46L96 62" class="mau">${don}</path>` + tai(74, 66, `<g>${anh('bupbe', 78)}${dz('-26 0;0 0;0 0;-26 0', '0;.15;.8;1', 1.8)}</g>`),
     bupcan: toi() + dich() + `<g>${anh('bupbe', 58)}<animateMotion path="M44 70Q100 -10 150 60" dur="1.8s" repeatCount="indefinite" keyTimes="0;.3;.55;.85;1" keyPoints="0;0;1;1;0" calcMode="linear"/></g>` + tai(166, 66, ve(RANG, .9, 'mau', nhay('0;0;1;0', '0;.55;.66;1', 1.8))),
     matcuc: toi() + dich() + tai(72, 70, anh('bupbe', 72)) + ['M80 58L148 44L148 88z'].map(d => `<path d="${d}" class="cf" opacity=".25">${nhay('.08;.34;.08', '0;.5;1', 1.4)}</path>`).join('') + [0, 1].map(i => tai(155 + i * 20, 64, '<circle r="8" class="ck"/><path d="M-3 -3L3 3M3 -3L-3 3" class="ck" style="stroke-width:1.8"/>')).join(''),
@@ -3903,7 +3924,7 @@ function leoTran(r, c) {
 }
 function leoLuuPha(T, st, rows, notes) { if (!LV || !LV.p.run) return; LV.p.run.giua = JSON.parse(JSON.stringify({ st, rows, notes, vesperUsed: T.vesperUsed }, leoBo)); leoLuu(); }
 // ảnh chụp trạng thái trước khi pha chạy, để hoạt cảnh không lộ kết quả
-const leoChup = X => { const o = {}; for (const k of ['bladeOut', 'b2', 'lau', 'nong', 'arrows', 'siet', 'chain', 'dau', 'hp', 'maxHp', 'nc', 'archer', 'blade', 'artos', 'char', 'cong', 'w', 'disarmed', 'oMo', 'diem', 'loc', 'te', 'dungim', 'cua', 'chac', 'van', 'ngam', 'gio', 'smoke', 'parasol', 'parasolBlock', 'riinaStack', 'drone', 'nhip', 'pha', 'vo', 'choi', 'ghim', 'xieng', 'tay', 'cao', 'hat', 'dem', 'ap', 'bc', 'batc', 'khoaDem', 'chiu', 'giuDa', 'nuaDa', 'copy', 'muon', 'kep', 'quy', 'tron', 've', 'phi', 'che', 'tuong', 'bo', 'bo0', 'do1', 'steep', 'poison', 'dominion', 'domBoost', 'cw', 'cwStore', 'armOut', 'limb']) o[k] = X[k]; return o; };
+const leoChup = X => { const o = {}; for (const k of ['bladeOut', 'b2', 'lau', 'nong', 'arrows', 'siet', 'chain', 'dau', 'hp', 'maxHp', 'nc', 'archer', 'blade', 'artos', 'char', 'cong', 'w', 'disarmed', 'oMo', 'diem', 'loc', 'te', 'dungim', 'cua', 'chac', 'van', 'ngam', 'gio', 'smoke', 'parasol', 'parasolBlock', 'riinaStack', 'drone', 'nhip', 'pha', 'vo', 'choi', 'ghim', 'xieng', 'tay', 'cao', 'hat', 'dem', 'ap', 'bc', 'batc', 'khoaDem', 'chiu', 'giuDa', 'nuaDa', 'copy', 'muon', 'kep', 'quy', 'tron', 've', 'phi', 'che', 'tuong', 'bo', 'bo0', 'do1', 'steep', 'poison', 'dominion', 'domBoost', 'cw', 'cwStore', 'armOut', 'limb', 'hoi', 'hoiDem', 'nin', 'kiet']) o[k] = X[k]; return o; };
 const xichSvg = (ds, w, cls = '') => `<xich-la class="${cls}" d="${ds.join(';')}" w="${w}"></xich-la>`; // hình 3D, xem chieu3d.js
 // thứ sống trên lá của s: đao đối thủ lượn quanh, xích quấn, vòng tên của mình, đao đang nóng
 function leoPhu(s, o, st) {
@@ -3943,6 +3964,7 @@ function leoPhu3(S, O, st) {
   }
   if (O.char) {
     if (S.kep > 0) h += a('taymay', O.artos, 'kep');
+    if (S.kiet) h += `<span class="ph-kiet" style="--c:${mO}">${Array.from({ length: S.kiet }, (_, i) => `<svg viewBox="0 0 60 20" style="top:${i * 21}%;animation-delay:${-(i * .37 % 1.5).toFixed(2)}s"><path d="M2 12C16 2 34 20 46 9C52 3 44 -2 41 4"/></svg>`).join('')}</span>`;
     if (S.quy) h += `<span class="ph-quy" style="--c:${mO}">${ckSvg(`<path class="f" d="${VUONG}"/>`, '-28 -20 56 36')}<b>QUỲ</b></span>`;
     if (O.char === 'edgar' && O.w === 'gaychong' && S.steep) h += `<span class="ph-tra" style="--c:${mO}">${Array.from({ length: S.steep }, () => ckSvg(`<path d="${TACH}"/>`, '-25 -14 52 36')).join('')}</span>`;
     if (D.co(O, 'matcuc') && O.nhip) h += `<span class="ph-cuc" style="--c:${mO}">${Array.from({ length: Math.min(D.NCN.cucMax, O.nhip) }, () => '<i></i>').join('')}</span>`;
@@ -3952,6 +3974,7 @@ function leoPhu3(S, O, st) {
   if (S.tuong) h += `<span class="ph-tuong" style="--c:${mS}">${ckSvg(`<path d="${TUONG}"/>`, '-32 -42 64 84')}</span>`;
   if (S.char === 'joel' && S.ve) h += `<span class="ph-ve" style="--c:${mS}">${`<i class="kh3 n16 dung" style="background-image:url(anh/chieu3d/d-banve${S.artos ? '-artos' : ''}.webp);background-position:${[7, 9, 15][Math.min(3, S.ve) - 1] / 15 * 100}% 0"></i>`}</span>`;
   if (S.char === 'dante') { const n = D.co(S, 'namtieng') ? Math.min(D.NCN.tiengMax, S.nhip || 0) : 0; if (n || D.co(S, 'dada')) h += `<span class="ph-da" style="--c:${mS}">${[[0, 66, 20], [82, 70, -30], [2, 34, 70], [84, 40, 110], [40, 86, 0]].slice(0, Math.max(n, D.co(S, 'dada') ? 2 : 0)).map(([x, y, q]) => `<i style="left:${x - 12}%;top:${y}%;rotate:${q}deg">${ckSvg(`<path class="th" d="${DA}"/><path d="${DAV}"/>`, '-36 -26 72 50')}</i>`).join('')}</span>`; if (D.co(S, 'buongtay') && !S.nuaDa) h += `<span class="ph-tang" style="--c:${mS}">${ckSvg(`<path class="th" d="${DA}"/><path d="${DAV}"/>`, '-36 -26 72 50')}</span>`; }
+  if (S.char === 'kaiden' && S.nin) h += `<span class="ph-nin" style="--c:${mS}"><i></i><i></i></span>`;
   if (S.char === 'mary') { if (S.bo) h += bongLa('joel', S.artos, 'bo'); if (S.tron) h += '<span class="ph-tron">?</span>'; }
   if (S.char === 'gerald') h += bongLa('gerald', S.artos, `toi ${S.chiu ? 'mo' : ''}`, D.co(S, 'bongdai') ? Math.min(D.NCN.bongMax, S.nhip || 0) : 0); // cái bóng không phải vũ khí, Disarm không gỡ được
   if (S.char === 'noel' && D.co(S, 'chiadau')) h += bongLa('noah', S.artos, 'anh'); if (S.char === 'selina' && S.copy && O.char) h += bongLa(O.char, O.artos, 'sao'); if (S.char === 'noel' && D.co(S, 'giuday') && !S.giuDa) h += '<i class="ph-day"></i>';
@@ -3964,6 +3987,7 @@ function leoPhu3(S, O, st) {
   if ((S.char === 'joel' || S.char === 'dante') && S.w === 'daobep') h += a('daobep', S.artos, 'daobep' + (S.phi || S.ve >= 3 ? ' sang' : ''));
   if (S.char === 'sol' && S.w === 'kiemtre') h += a('kiemtre', S.artos, 'kiemtre ' + (S.domBoost ? 'sang' : ''));
   if (S.char === 'gerald' && S.w === 'daobep') h += a('daobep', S.artos, 'daobep');
+  if (S.char === 'kaiden' && S.w === 'kiemtre') h += a('kiemtre', S.artos, 'kiemtre ' + (S.nin || S.hoi && D.co(S, 'cangdanh') ? 'sang' : ''));
   if ((S.char === 'noel' || S.char === 'selina') && S.w === 'kiemtre') h += a('kiemtre', S.artos, 'kiemtre ' + (S.ap || S.batc || S.dem >= D.NCN.demDu ? 'sang' : ''));
   if (D.co(S, 'lenglang') && S.dem) h += `<span class="ph-dem" style="--c:${mS}">${Array.from({ length: S.dem }, () => '<i></i>').join('')}</span>`;
   if (S.char === 'sora' && S.w === 'cong') { h += a('cong', S.artos, 'cong'); if (D.co(S, 'khienchan')) h += `<span class="ph-khien" style="--c:${mS}"></span>`; if (S.bc) h += `<span class="ph-bc" style="--c:${mS}">${Array.from({ length: S.bc }, (_, i) => `<i>${i + 1}</i>`).join('')}</span>`; }
@@ -4003,6 +4027,7 @@ function leoTT(s, o, st, them) { // biểu tượng trạng thái riêng của c
   them(s.tuong, 'tuong', ICO.guard, 'Xây Tường', `Đòn trúng kế tiếp giảm ${pt(N.xaytuong)}.`, '', 1); them(s.bo, 'bo', ICO.guard, 'Bố đứng sau', 'Joel chặn trọn đòn kế tiếp.', '', 1); them(s.do1, 'do1', ICO.guard, 'Búp Bê Nhận Hết', 'Đòn đầu tiên trúng bạn, búp bê nhận trọn.', '', 1);
   them(cs(s, 'ngaivang') && pct(s) > pct(o), 'ngai', ICO.adrenaline, 'Ngai Vàng', `Attack +${pt(N.ngaivang)}.`, '', 1); them(cs(s, 'quatai'), 'tai', ICO.adrenaline, 'Quá Tải', `Attack +${pt(N.quatai)}, mỗi lần tự mất ${pt(N.taiMat)} HP.`, '', 1); const lc = cs(s, 'lechcan') ? Math.min(N.lechMax, Math.max(0, pct(o) - pct(s))) : 0; them(lc >= .01, 'lech', ICO.adrenaline, 'Lệch Cân', `Attack +${pt(lc)}.`, '', 1);
   them(cs(s, 'vecon') && s.hp < s.maxHp * N.veMau, 'vecon', ICO.adrenaline, 'Phải Về Với Con', `Attack +${pt(N.vecon)}.`, '', 1); const ti = cs(s, 'namtieng') ? Math.min(N.tiengMax, s.nhip || 0) : 0; them(ti, 'tieng', ICO.guard, 'Năm Tiếng', `DEF +${pt(N.namtieng * ti)}.`, ti, 1); them(cs(s, 'giapthep'), 'giap', ICO.guard, 'Vỏ Thép', `Pha nào không Attack, đòn nhận vào giảm ${pt(N.giapthep)}.`, '', 1);
+  them(s.kiet, 'kiet', WICO.quat, 'Bị hút cạn', `−${pt(N.rutcan * (s.kiet || 0))} ATK tới hết trận.`, s.kiet); them(s.nin, 'nin', WICO.quat, 'Nín Thở', `Lần Attack tới +${pt(N.ninDon)}.`, '', 1); them(s.hoi && cs(s, 'cangdanh'), 'sung', ICO.adrenaline, 'Càng Đánh Càng Sung', `Attack pha này +${pt(N.cangdanh)}.`, '', 1);
   const n = D.matNang(s); them(n, 'nang', ICO.adrenaline, 'Mắt Xích Nặng', `+${n * 10}% ATK vì đang mất máu.`, n, 1);
 }
 const leoSkNut = r => `<button class="tn-sk leo-sk" data-bskill style="--c:${MAU[r.nv]}"><span class="sk-o"><img src="anh/vk-${D.defWeapon(r.nv)}.webp" alt=""></span><span>${r.nc.length ? r.nc.length + ' nâng cấp' : 'Nâng cấp'}</span></button>`;
@@ -4064,7 +4089,7 @@ function bvBien(a, X, Y, ms = 900) { a.animate([{ translate: '0 0', opacity: 1 }
 const banVe = (b, c, w, ms = 760) => { const [x, y] = giuaO(b); bayChay(bayDiv('', dai3('banve', laDt(c), ms * .75), w * 1.35), [[x, y, 0, .8, 0], [x, y, 0, 1, 1, .12], [x, y, 0, 1, 1, .8], [x, y, 0, 1.1, 0]], ms); };
 // vũ khí của s bay từ lá a sang lá b. nhan = nâng cấp vừa góp vào đòn. Trả số ms tới lúc chạm, null = người này dùng cách vẽ cũ
 function leoBan(s, a, b, nhan) {
-  if (!['clevia', 'luke', 'riina', 'sylvie', 'silas', 'vesper', 'gerald', 'noel', 'sora', 'selina', 'sol', 'viktor', 'lysandra', 'edgar', 'joel', 'dante', 'mary'].includes(s.char) || s.disarmed && !['gerald', 'dante'].includes(s.char)) return null; if (!a || !b || EM) return 60;
+  if (!['clevia', 'luke', 'riina', 'sylvie', 'silas', 'vesper', 'gerald', 'noel', 'sora', 'selina', 'sol', 'viktor', 'lysandra', 'edgar', 'joel', 'dante', 'mary', 'kaiden'].includes(s.char) || s.disarmed && !['gerald', 'dante', 'kaiden'].includes(s.char)) return null; if (!a || !b || EM) return 60;
   const dt = !!s.artos, c = dt ? '#FF4058' : MAU2(s.char), [x0, y0] = giuaO(a), [x1, y1, w1] = giuaO(b), w = Math.min(giuaO(a)[2], w1), q = huong(x0, y0, x1, y1), an = (cls, ms) => { const e = a.querySelector(cls); if (e) { e.style.visibility = 'hidden'; setTimeout(() => { e.style.visibility = ''; }, ms); } };
   if (s.char === 'clevia') { an('.ph-chia', 1100); const L = nhan === 'vannang' ? 1.7 : 1; bvChia(a, b, c, w * .8 * L); setTimeout(() => bvKhoa(b, c, w * .95 * L), 330); return 560; }
   if (s.char === 'luke') { an('.vk2.kiem', 900); const e = bayDiv('', bvImg('kiem', dt), w * 1.15), g = q + 45, rut = nhan === 'rutkiem';
@@ -4085,6 +4110,9 @@ function leoBan(s, a, b, nhan) {
   if (s.char === 'edgar') { an('.vk2.gaychong', 900); const g = q - 135, n = nhan ? 2 : 1; bayChay(bayDiv('', bvImg('gaychong', dt), w * 1.35), [[x0, y0, g - 30, .7, 0], [x0 - (x1 - x0) * .06, y0 - (y1 - y0) * .06, g - 8, 1, 1, .4, LAO], [x0 + (x1 - x0) * .72, y0 + (y1 - y0) * .72, g, 1.15, 1, .62], [x0 + (x1 - x0) * .5, y0 + (y1 - y0) * .5, g, 1, 0]], 620); setTimeout(() => { for (let k = 0; k < n; k++) bvSong(b, c, w * (.7 + k * .5), 1 + k); bvChem(b, c, q, nhan ? 1.6 : .9); }, 370); return 390; }
   if (s.char === 'joel') { an('.vk2.daobep', 950); banVe(b, c === '#FF4058' ? c : '#8FB4F0', w * 1.25, 820); const g = q + 45; bayChay(bayDiv('', bvImg('daobep', dt), w * .85), [[x0, y0, g, .7, 0], [x0, y0, g, 1, 1, .5, LAO], [x0 + (x1 - x0) * .9, y0 + (y1 - y0) * .9, g, 1.15, 1, .7], [x1, y1, g, 1, 0]], 760); setTimeout(() => { bvChem(b, c, -90, nhan ? 1.7 : 1); if (nhan) bvChem(b, '#fff', 0, 1.2, 60); }, 520); return 550; }
   if (s.char === 'dante') { an('.vk2.daobep', 900); const X = (x1 - x0) * .6, Y = (y1 - y0) * .6; a.animate([{ translate: '0 0', scale: 1 }, { translate: `${-X * .14}px ${-Y * .14}px`, scale: 1.04, offset: .36, easing: 'cubic-bezier(.7,0,1,.6)' }, { translate: `${X}px ${Y}px`, scale: 1.12, offset: .54 }, { translate: `${X}px ${Y}px`, scale: 1.12, offset: .66 }, { translate: '0 0', scale: 1 }], { duration: 860, easing: 'ease-out' }); setTimeout(() => { bvRung(b, nhan ? 2.2 : 1.5); bvNut(b, c, w * (nhan ? 2.2 : 1.6)); for (let k = 0; k < (nhan ? 7 : 4); k++) { const h = (k * 360 / 7 + 20) * Math.PI / 180; bayChay(bayDiv('', dai3('da', dt), w * .36), [[x1, y1, 0, .6, 1], [x1 + Math.cos(h) * w, y1 + Math.sin(h) * w, 200, 1, 0]], 480); } }, 450); return 470; }
+  if (s.char === 'kaiden') { // hít gió về mình, kéo đối thủ lại gần rồi mới đánh
+    const L = nhan ? 1.3 : 1, kiem = !s.disarmed, g = q + 45; if (kiem) an('.vk2.kiemtre', 1000); ctGio(a, c, w * 1.1 * L, nhan ? 6 : 4); b.animate([{ translate: '0 0' }, { translate: `${(x0 - x1) * .2}px ${(y0 - y1) * .2}px`, offset: .42, easing: 'cubic-bezier(.6,0,1,.5)' }, { translate: `${(x1 - x0) * .07}px ${(y1 - y0) * .07}px`, offset: .62 }, { translate: '0 0' }], { duration: 900 });
+    if (kiem) bayChay(bayDiv('', bvImg('kiemtre', dt), w * 1.15 * L), [[x0, y0, g - 70, .7, 0], [x0, y0, g - 120, 1, 1, .45, LAO], [x0 + (x1 - x0) * .86, y0 + (y1 - y0) * .86, g + 40, 1.25, 1, .72], [x1, y1, g + 90, 1.1, 0]], 760); setTimeout(() => { bvChem(b, c, -36, nhan ? 1.9 : 1.1); bvSong(b, c, w * .9 * L, nhan ? 3 : 1); if (nhan) bvChem(b, '#fff', 34, 1.2, 70); }, 480); return 520; }
   if (s.char === 'mary') { an('.vk2.bupbe', 1000); bvBup(a, b, dt, w * .85); setTimeout(() => bvCan(b, c === '#FF4058' ? c : '#F2A0C8', w * (nhan ? 1.4 : 1.05)), 300); return 500; }
   an('.vk2.quat', 900); const e = bayDiv('', bvImg('quat', dt), w * .85); bayChay(e, [[x0, y0, q - 60, .7, 0], [x0 + (x1 - x0) * .14, y0 + (y1 - y0) * .14, q + 20, 1.15, 1, .35, 'ease-out'], [x0 + (x1 - x0) * .14, y0 + (y1 - y0) * .14, q + 150, 1.2, 1, .7], [x0, y0, q + 180, .7, 0]], 640); const n = nhan ? 5 : 3; for (let k = 0; k < n; k++) bvLuoi(a, b, c, w * (nhan ? .85 : .7), (k - (n - 1) / 2) * .11, 130 + k * 60); return 480;
 }
@@ -4098,6 +4126,7 @@ function leoTuDanh(k, s, a, b) {
   if (k === 'anhban') { bayChay(bayDiv('ng anh', `<img src="${nguoiAnh('noah', dt)}" alt="">`, w * 1.4), [[x0, y0 - w * .2, 0, .9, 0], [x0 + (x1 - x0) * .08, y0 + (y1 - y0) * .08 - w * .2, 0, 1, 1, .25], [x0 + (x1 - x0) * .08, y0 + (y1 - y0) * .08 - w * .2, 0, 1, 1, .7], [x0, y0 - w * .2, 0, 1, 0]], 900); setTimeout(() => leoTen(a, b, [1], '#E9C95C'), 200); return 680; }
   if (k === 'tugiu') { bvRung(b, 1.2); bvSong(b, c, w * .9, 2); return 240; }
   if (k === 'cauthang') { const e = bayDiv('', dai3('bac', dt), w * 1.35); bayChay(e, [[x1, y1 + w * .5, 0, .9, 0], [x1, y1 + w * .5, 0, 1, 1, .3], [x1, y1 + w * .5, 0, 1, 1, .75], [x1, y1 + w * .5, 0, 1, 0]], 720); b.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${w * .06}px ${w * .1}px`, rotate: '5deg', offset: .35 }, { translate: `${w * .1}px ${w * .26}px`, rotate: '11deg', offset: .6 }, { translate: '0 0', rotate: '0deg' }], { duration: 720 }); return 420; }
+  if (k === 'tamloc') { ctGio(a, c, w * 1.25, 6); leoKeo(a, b); setTimeout(() => { bvSong(b, c, w * 1.1, 2); bvChem(b, c, q, 1.4); }, 560); return 600; }
   if (k === 'nendat') { bvNut(b, c, w * 2); bvRung(b, 1.6); return 240; }
   if (k === 'canly') { bayChay(bayDiv('', dai3('tach', dt), w * .9), [[x1, y1 - w * .85, 0, .5, 0], [x1, y1 - w * .85, 0, 1, 1, .3], [x1, y1 - w * .8, 110, 1, 1, .6], [x1, y1 - w * .8, 110, 1, 0]], 720); setTimeout(() => { bvSong(b, c, w * 1.6, 5); bvRung(b, 1.8); }, 380); return 440; }
   if (k === 'bupcan') { bvBup(a, b, dt, w * .8); setTimeout(() => bvCan(b, dt ? c : '#F2A0C8', w * 1.2), 300); return 500; }
@@ -4199,6 +4228,7 @@ xich-la{position:absolute;z-index:3;inset:0;pointer-events:none}xich-la canvas{p
 .ph-day{z-index:4;left:50%;bottom:97%;width:3px;height:calc(var(--cw) * 1.1);background:linear-gradient(transparent,#F6E7B4 40%);box-shadow:0 0 8px #E9C95C}
 .bv.ng img{object-fit:contain;-webkit-mask:linear-gradient(#000 66%,transparent 97%);mask:linear-gradient(#000 66%,transparent 97%)}.bv.ng.bong img{filter:brightness(0) drop-shadow(0 0 3px #C9B8F5) drop-shadow(0 0 14px #7A5FC0)}.bv.ng.bong.dt img{filter:brightness(0) drop-shadow(0 0 3px #FF3B52) drop-shadow(0 0 14px #C21F38)}.bv.ng.sao img{filter:grayscale(.75) brightness(1.05) sepia(.45) hue-rotate(38deg) drop-shadow(0 0 10px #DDEBC0)}.bv.ng.anh img{filter:brightness(.6) sepia(.7) hue-rotate(178deg) saturate(2.4) drop-shadow(0 0 12px #4F9DFF)}
 /* 0.65: Sol, Viktor, Lysandra, Edgar, Joel, Dante, Mary */
+.ph-kiet,.ph-nin{position:absolute;pointer-events:none;z-index:5}.ph-kiet{right:-9%;top:16%;width:34%;height:62%;color:color-mix(in srgb,var(--c) 72%,#fff)}.ph-kiet svg{position:absolute;left:0;width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 1px 1px #000);animation:phKiet 1.5s linear infinite}@keyframes phKiet{0%{translate:-55% 0;opacity:0}25%{opacity:1}100%{translate:60% -30%;opacity:0}}.ph-nin{left:50%;top:54%;width:0;height:0}.ph-nin i{position:absolute;width:calc(var(--cw) * .8);height:calc(var(--cw) * .8);left:calc(var(--cw) * -.4);top:calc(var(--cw) * -.4);border-radius:50%;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--c) 70%,#fff);box-shadow:0 0 12px var(--c),inset 0 0 12px var(--c);animation:phNin 2.2s cubic-bezier(.3,0,.3,1) infinite}.ph-nin i+i{animation-delay:-1.1s}@keyframes phNin{0%{scale:1.35;opacity:0}35%{opacity:.85}100%{scale:.25;opacity:0}}
 .ph-quy,.ph-tra,.ph-cuc,.ph-vuong,.ph-dom,.ph-che,.ph-tuong,.ph-ve,.ph-da,.ph-tang,.ph-can,.ph-tron{position:absolute;pointer-events:none}.tn-c :is(.ph-quy,.ph-tra,.ph-vuong,.ph-che,.ph-tuong,.ph-ve,.ph-da,.ph-tang,.ph-can) svg{display:block;width:100%;overflow:visible;fill:none;stroke:color-mix(in srgb,var(--c) 66%,#fff);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 2px #000)}.tn-c .th{fill:color-mix(in srgb,var(--c) 40%,#17100c)}
 .vk2.taymay{width:88%;right:-34%;top:2%;animation:vkBay 3s ease-in-out infinite}.tn-c>img.vk2.taymay.chay{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 16px #C8E04A);animation-duration:.7s}.tn-c>img.vk2.taymay.che{filter:drop-shadow(0 0 10px #C8E04A)}.vk2.taymay.hai{width:60%;right:-20%;top:46%;animation-delay:-1.4s}.vk2.kep{width:96%;left:2%;top:18%;animation:phKep 1s ease-in-out infinite}@keyframes phKep{50%{scale:.9}}
 .vk2.can{width:62%;right:-26%;top:1%;animation:vkCan 3.6s ease-in-out infinite;transform-origin:50% 90%}.vk2.can.day{animation-duration:1.2s}@keyframes vkCan{0%,100%{rotate:-4deg}50%{rotate:5deg}}.vk2.gaychong{width:92%;right:-38%;top:6%;animation:vkBay 4.2s ease-in-out infinite}.vk2.bupbe{width:56%;right:-26%;bottom:4%;animation:vkQuat 2.6s ease-in-out infinite;transform-origin:50% 95%}.tn-c>img.vk2.bupbe.che{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px #F2A0C8)}.tn-c>img.vk2.daobep.sang{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px var(--c,#fff))}
@@ -4313,7 +4343,9 @@ const HOP = { 'leon+nipharie': 'Xích Quăng Đao', 'nipharie+noah': 'Đao Chở
   'mary+nipharie': 'Búp Bê Lướt Ván', 'sol+viktor': 'Vua Chỉ Tay, Tay Đi', 'lysandra+sol': 'Cân Của Nhà Vua', 'edgar+sol': 'Từ Đầu, Thưa Ngài', 'joel+sol': 'Ngai Đặt Sai Phòng', 'dante+sol': 'Đá Kê Ngai Vàng',
   'mary+sol': 'Trốn Tìm Với Vua', 'lysandra+viktor': 'Tay Đặt Quả Cân', 'edgar+viktor': 'Rót Trà Bằng Tay Sắt', 'joel+viktor': 'Thợ Máy Và Thợ Xây', 'dante+viktor': 'Tay Sắt, Tay Đá', 'mary+viktor': 'Bắt Tay Búp Bê',
   'edgar+lysandra': 'Trà Cân Từng Lạng', 'joel+lysandra': 'Nhà Nghiêng Một Bên', 'dante+lysandra': 'Quả Cân To Bằng Núi', 'lysandra+mary': 'Búp Bê Ngồi Đĩa Cân', 'edgar+joel': 'Phòng Trà Không Lối Ra', 'dante+edgar': 'Trà Đá',
-  'edgar+mary': 'Tiệc Trà Búp Bê', 'dante+joel': 'Kẻ Xây, Kẻ Phá', 'joel+mary': 'Bố Con Cùng Đánh', 'dante+mary': 'Búp Bê Cưỡi Đá' };
+  'edgar+mary': 'Tiệc Trà Búp Bê', 'dante+joel': 'Kẻ Xây, Kẻ Phá', 'joel+mary': 'Bố Con Cùng Đánh', 'dante+mary': 'Búp Bê Cưỡi Đá',
+  'clevia+kaiden': 'Cửa Mở, Gió Lùa', 'kaiden+luke': 'Một Hơi, Một Nhát', 'kaiden+leon': 'Xích Kéo, Gió Hút', 'kaiden+riina': 'Ô Hứng Gió', 'kaiden+silas': 'Người Thổi, Người Hút', 'kaiden+sylvie': 'Hút Cả Trực Thăng', 'kaiden+vesper': 'Lấy Hơi Rồi Hát', 'gerald+kaiden': 'Hút Luôn Cái Bóng', 'kaiden+noah': 'Tên Theo Gió Hút', 'kaiden+noel': 'Nín Thở Mà Đếm',
+  'kaiden+sora': 'Chạy Không Nổi', 'kaiden+selina': 'Hai Nhịp Thở', 'kaiden+sol': 'Vua Gọi, Gió Về', 'kaiden+viktor': 'Gió Kéo, Tay Bóp', 'kaiden+lysandra': 'Cân Cả Hơi Thở', 'edgar+kaiden': 'Hút Cạn Tách Trà', 'joel+kaiden': 'Nhà Hút Gió', 'dante+kaiden': 'Hút Cả Núi', 'kaiden+mary': 'Búp Bê Trong Lốc', 'kaiden+nipharie': 'Đao Về Nhanh Hơn' };
 const hopTen = V => HOP[V.P.map(p => p.nv).sort().join('+')] || 'Hợp Kích';
 const dvTen = i => i === DV.me ? 'Bạn' : DV.ten, dvTenHoa = i => esc(dvTen(i));
 
@@ -4355,7 +4387,7 @@ function dvDong(R) { const T = ['Attack', 'Guard', 'Dodge'], ai = i => i === 2 ?
 
 // ---------- phòng chờ: chọn người, nâng cấp, thẻ ----------
 const DV_LUAT = `<h2>Hai người một trùm</h2><p>Mỗi pha hai bạn cùng úp thế, trùm cũng úp một thế. Thế của bạn kia hiện dưới lá của họ <b>trước khi khoá</b>, nên bàn nhau được, mà lừa nhau cũng được.</p>
-  <p><b>Cùng Attack</b> là hợp kích, đòn đau nhất. Đánh lẻ thì yếu.</p><p><b>Con mắt nhìn ai</b>, trùm Attack là người đó ăn đòn. Người kia Guard thì đỡ thay. Trùm còn nửa máu thì đánh cả hai.</p><p><b>Có ${L2.PHA} pha</b> để hạ trùm, quá là thua. Sau pha ${L2.GIAN}, đòn trùm mạnh thêm mỗi pha.</p><p><b>Trùm không cầm thẻ</b> nên Còng Tay của Leon chỉ có ích lúc hai bạn đấu nhau. <b>Luke</b> nhìn trước được thế của trùm, lúc hai bạn đấu nhau thì không. Time Bomb tính theo máu gốc của trùm nên trừ ít hơn. Disarm, Caltrops và những nâng cấp làm trùm yếu đi hay chậm lại (Mở Toang, Phóng Điện, Chói Tai, Ghim Bóng, Xiềng Chân, Quỳ Xuống, Tay Không Buông) chỉ có tác dụng cho chính người đó.</p>
+  <p><b>Cùng Attack</b> là hợp kích, đòn đau nhất. Đánh lẻ thì yếu.</p><p><b>Con mắt nhìn ai</b>, trùm Attack là người đó ăn đòn. Người kia Guard thì đỡ thay. Trùm còn nửa máu thì đánh cả hai.</p><p><b>Có ${L2.PHA} pha</b> để hạ trùm, quá là thua. Sau pha ${L2.GIAN}, đòn trùm mạnh thêm mỗi pha.</p><p><b>Trùm không cầm thẻ</b> nên Còng Tay của Leon chỉ có ích lúc hai bạn đấu nhau. <b>Luke</b> nhìn trước được thế của trùm, lúc hai bạn đấu nhau thì không. Time Bomb tính theo máu gốc của trùm nên trừ ít hơn. Disarm, Caltrops và những nâng cấp làm trùm yếu đi hay chậm lại (Mở Toang, Phóng Điện, Chói Tai, Ghim Bóng, Xiềng Chân, Quỳ Xuống, Tay Không Buông, Rút Cạn) chỉ có tác dụng cho chính người đó.</p>
   <p><b>Gục rồi</b> vẫn dậy được một lần: người còn lại Guard một pha.</p><p><b>Lá chơi khăm</b>: hai pha được một lá, bạn kia không thấy.</p><p><b>Hạ xong trùm</b> thì hai bạn quay sang đấu nhau ba pha bằng số máu còn lại, dưới ${Math.round(L2.SAN * 100)}% thì được kéo lên ${Math.round(L2.SAN * 100)}%. Ai nhiều công hơn được hồi máu trước khi đấu.</p>`;
 const dvThe = (nv, n, tru = []) => D.shuffle(L2.hop(D.LEO.THE, nv).filter(f => !tru.includes(f))).slice(0, n);
 function doiChuanBi() {
@@ -4568,13 +4600,14 @@ async function dvDien(V, R, V2) {
 }
 
 // ---------- hợp kích ghép (0.62): người đứng trước trong danh sách khống chế trùm, người đứng sau ra đòn kết ----------
-const HOP_TRUOC = ['leon', 'viktor', 'sora', 'joel', 'edgar', 'clevia', 'dante', 'lysandra', 'silas', 'gerald', 'sylvie', 'riina', 'mary', 'selina', 'vesper', 'noah', 'nipharie', 'sol', 'noel', 'luke'];
+const HOP_TRUOC = ['leon', 'kaiden', 'viktor', 'sora', 'joel', 'edgar', 'clevia', 'dante', 'lysandra', 'silas', 'gerald', 'sylvie', 'riina', 'mary', 'selina', 'vesper', 'noah', 'nipharie', 'sol', 'noel', 'luke'];
 async function hopGhep(V, S, tr) {
   const [m, k] = [0, 1].sort((a, b) => HOP_TRUOC.indexOf(V.P[a].nv) - HOP_TRUOC.indexOf(V.P[b].nv)), M = V.P[m].nv, K = V.P[k].nv, a = dvEl(m), b = dvEl(k), cM = MAU2(M), cK = MAU2(K);
   const [bx, by, bw] = giuaO(tr), [ax, ay] = giuaO(a), [kx, ky] = giuaO(b), q = huong(kx, ky, bx, by), giu = [], bo = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; d.style.setProperty('--c', cM); tr.append(d); giu.push(d); return d; };
   const nghieng = (o, ms) => { const x = tr.animate(o, { duration: ms, fill: 'forwards', easing: 'cubic-bezier(.3,1.4,.5,1)' }); giu.push({ remove: () => x.cancel() }); }, lon = bw * 1.5;
   // 1. khống chế
   if (M === 'leon') { leoQuat(a, tr, .9); sfx('swish'); await dvNghi(280); leoQuat(a, tr, -.9); sfx('swish'); await dvNghi(300); bo('hk-troi', xichSvg(['M-14 30Q50 48 114 26', 'M-14 58Q50 44 114 62', 'M-14 92Q50 108 114 84', 'M-14 118Q50 104 114 122'], 11)); sfx('clash'); nghieng([{ translate: '0 0' }, { translate: `${(ax - bx) * .14}px ${(ay - by) * .14}px` }], 260); await dvNghi(360); }
+  else if (M === 'kaiden') { ctGio(a, cM, bw * 1.6, 8); sfx('swish'); nghieng([{ translate: '0 0', scale: 1 }, { translate: `${(ax - bx) * .2}px ${(ay - by) * .2}px`, scale: .95 }], 620); await dvNghi(380); ctGio(a, cM, bw * 1.3, 6); sfx('swish'); await dvNghi(420); } // hút trùm về phía mình
   else if (M === 'clevia') { bvChia(a, tr, cM, bw * .8); sfx('swish'); await dvNghi(420); bo('hk-khoa', ckSvg(KHOA_SVG.replace('class="f"', 'class="th"'), '-27 -27 54 54') + '<i></i><i></i>'); sfx('clash'); nghieng([{ rotate: '0deg' }, { rotate: '-4deg' }], 260); await dvNghi(520); }
   else if (M === 'silas') { for (let n = 0; n < 3; n++) bvLuoi(a, tr, cM, bw * .7, (n - 1) * .3, n * 90); sfx('swish'); await dvNghi(420); bo('hk-loc', dai3('loc', false)); sfx('swish'); nghieng([{ translate: '0 0', rotate: '0deg' }, { translate: `0 ${-bw * .16}px`, rotate: '-7deg' }, { translate: `0 ${-bw * .22}px`, rotate: '7deg' }], 620); await dvNghi(640); }
   else if (M === 'sylvie') { const d = bayDiv('', bvImg('drone', false), bw * .9); d.animate([{ transform: `translate(${ax - bw * .45}px,${ay - bw * .45}px) scale(.6)` }, { transform: `translate(${bx - bw * .45}px,${by - bw * 1.35}px) scale(1)` }], { duration: 420, fill: 'forwards', easing: 'ease-out' }); giu.push(d); sfx('swish'); await dvNghi(440); bo('hk-den', '<i></i>'); sfx('aim'); nghieng([{ scale: 1 }, { scale: .95 }], 200); await dvNghi(420); }
@@ -4595,6 +4628,7 @@ async function hopGhep(V, S, tr) {
   else { leoLuon(tr); sfx('swish'); await dvNghi(300); sfx('swish'); await dvNghi(300); } // đao Pharia lượn quanh
   // 2. kết
   if (K === 'clevia') { bvChia(b, tr, cK, bw * 1.7); sfx('swish'); await dvNghi(400); bvKhoa(tr, cK, bw * 1.6); await dvNghi(400); }
+  else if (K === 'kaiden') { ctGio(b, cK, bw * 1.7, 10); sfx('swish'); await dvNghi(640); for (let n = 0; n < 3; n++) { const g = q + 45; bayChay(bayDiv('', bvImg('kiemtre', false), lon), [[kx, ky, g - 90 + n * 30, .6, 0], [kx, ky, g - 100 + n * 30, 1, 1, .3, LAO], [bx, by, g + 40, 1.2, 1, .68], [bx, by, g + 90, 1, 0]], 420); sfx('swish'); setTimeout(() => { bvChem(tr, n === 2 ? '#fff' : cK, [-38, 38, 0][n], 1.6 + n * .4); bvSong(tr, cK, bw * (1 + n * .6), 1 + n); }, 290); await dvNghi(230); } bvRung(tr, 2.6); await dvNghi(260); } // hít một hơi, ba đòn liền
   else if (K === 'silas') { const e = bayDiv('', bvImg('quat', false), bw * 1.2); bayChay(e, [[kx, ky, q - 60, .5, 0], [kx, ky, q + 10, 1.2, 1, .4, 'ease-in'], [kx, ky, q + 160, 1.3, 0]], 620); for (let n = 0; n < 7; n++) bvLuoi(b, tr, cK, bw * .85, (n - 3) * .15, 200 + n * 45); sfx('swish'); await dvNghi(640); }
   else if (K === 'sylvie') { const y = by - bw * 1.25; bayChay(bayDiv('', bvImg('drone', false), bw * .9), [[kx, ky, 0, .5, 0], [bx - bw, y, 6, 1, 1, .3], [bx + bw, y, 6, 1, 1, .8], [innerWidth + bw, y - bw * .4, 12, 1, 0]], 1300); for (let n = 0; n < 4; n++) { const x = bx + (n - 1.5) * bw * .32; bayChay(bayDiv('', dai3('bom', false), bw * .45), [[x, y + 20, 0, 1, 0], [x, y + 20, 0, 1, 1, .1, 'cubic-bezier(.6,0,1,.7)'], [x, by, 0, 1.4, 1]], 420, 420 + n * 130, () => { sfx('hit'); bayChay(bayDiv('no', '', bw), [[x, by, 0, .2, 1], [x, by, 0, 1.6, 0]], 420); }); } sfx('swish'); await dvNghi(1180); }
   else if (K === 'riina') { const n = 9; bayChay(bayDiv('', bvImg('o', false), bw * 1.2), [[kx, ky, 0, .5, 0], [kx, ky, 300, 1.2, 1, .5], [kx, ky, 420, 1, 0]], 900); for (let z = 0; z < n; z++) { const g = z / n * Math.PI * 2, x = bx + Math.cos(g) * bw * 1.3, y = by + Math.sin(g) * bw * 1.3, h = huong(x, y, bx, by); bayChay(bayDiv('nan', dai3('nan', false), bw * 1.2), [[kx, ky, h, .3, 0], [x, y, h, 1, 1, .5], [x, y, h, 1, 1, .66, LAO], [bx, by, h, 1.1, 1]], 820, z * 22); } sfx('swish'); await dvNghi(980); }
@@ -4966,7 +5000,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 // Đòn kết liễu: đòn làm bên kia mất tim cuối cùng của ván thì vào cảnh phim. Ghi chú đầy đủ ở README.
 'use strict';
 const KET = (() => {
-  const CO = new Set('clevia dante edgar gerald joel leon luke lysandra mary nipharie noah noel riina selina silas sol sora sylvie vesper viktor'.split(' ')), EMK = matchMedia('(prefers-reduced-motion:reduce)').matches, kho = {}, huong = () => innerWidth > innerHeight ? 'ngang' : 'doc', coGL = (() => { let v; return () => v ??= (() => { try { return !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } })(); })();
+  const CO = new Set('clevia dante edgar gerald joel kaiden leon luke lysandra mary nipharie noah noel riina selina silas sol sora sylvie vesper viktor'.split(' ')), EMK = matchMedia('(prefers-reduced-motion:reduce)').matches, kho = {}, huong = () => innerWidth > innerHeight ? 'ngang' : 'doc', coGL = (() => { let v; return () => v ??= (() => { try { return !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } })(); })();
   const lay = async (f, k) => { const r = await fetch('anh/ket/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return r[k](); };
   /** tải trước một cảnh; gọi lại không tải lần hai */
   function nap(id, h = huong()) {
@@ -5144,7 +5178,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.77';
+const GAME_VERSION = '0.78';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -6212,7 +6246,7 @@ function startScreen() {
   <div class="t8-menu">
     ${cont ? `<button class="t8-main" data-c>Chơi tiếp<small>ván đang dở, lượt ${saved.G.turn + 1}</small></button>` : ''}
     <button class="t8-main ${cont ? 't8-alt' : ''}" data-n>Ván mới<small>đấu với máy</small></button>
-    <button class="t8-main t8-alt" data-leo>Leo ảo cảnh<small>${(p => p && p.run ? `đang ở trận ${p.run.tran}/${D.LEO.TRAN}` : 'một mình, bảy trận, đủ 20 trùm')(leoDoc())}</small></button>
+    <button class="t8-main t8-alt" data-leo>Leo ảo cảnh<small>${(p => p && p.run ? `đang ở trận ${p.run.tran}/${D.LEO.TRAN}` : 'một mình, bảy trận, đủ 21 trùm')(leoDoc())}</small></button>
     <button class="t8-main t8-alt" data-gd>Giải đố<small>${GIAIDO.tom()}</small></button>
     <button class="t8-main t8-friend" data-f>Đấu với bạn<small>đấu nhau, hoặc cùng đánh trùm</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>Hướng dẫn</button><button class="t8-hex" data-g>Bộ sưu tập</button></div>
@@ -8412,7 +8446,7 @@ function trangThai(s, o, st, opp) {
   them(s.bladeOut, 'dao', ICO_TT.ten, 'Đao ở ngoài', s.cochu ? 'Đao sắp quay về. Cô chủ giữ nguyên DEF.' : 'Đao sắp quay về, trong lúc đó DEF giảm nửa.', '', s.cochu);
   them(s.multWhy === 'read', 'bat', ICO.weakpoint, 'Bắt bài', 'Guard trúng lúc bên kia Dodge: đòn pha này ×1,5.', '', 1);
   them(s.riinaStack, 'riina', ICO.adrenaline, 'Càng đau càng mạnh', `Đòn +${Math.round(s.riinaStack * (D.co(s, 'nanvang') ? D.NCN.nanvang : .1) * 100)}% vì đã trúng ${s.riinaStack} đòn.`, s.riinaStack, 1);
-  them(s.hoi, 'hoi', ICO.tailwind || ICO.adrenaline, 'Second Wind', 'Vừa Attack trúng nên pha này được Attack thêm lần nữa.', '', 1);
+  them(s.hoi, 'hoi', ICO.tailwind || ICO.adrenaline, 'Second Wind', 'Pha này Attack được, dù pha trước vừa Attack.', '', 1);
   them(s.archer && s.arrows, 'ten', ICO_TT.ten, 'Tích tên', `${s.arrows} vòng tên: đòn tới +${s.arrows * 15}%.`, s.arrows, 1);
   them(s.absorb && (!opp || s.drone), 'chan', ICO.guard, 'Chặn đòn', `Đỡ trọn ${opp ? 1 : s.absorb} đòn kế tiếp.`, opp ? 1 : s.absorb, 1);
   them(s.parasolBlock, 'o', WICO.o, 'Ô sẵn sàng', 'Đòn kế tiếp bị ô chặn trọn.', '', 1);
