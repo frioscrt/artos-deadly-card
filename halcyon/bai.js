@@ -1,0 +1,87 @@
+
+
+window.BAI = (() => {
+const D = DC, $ = s => document.querySelector(s);
+const LOI_THE = {
+  allin: ['+20% ATK cho quái này tới hết trận. Đổi lại trận này có cược: bên nào thua (kể cả bên bật lá) mất 2 tim thay vì 1. Hoà thì cả hai cùng mất 2 tim.', 'Bật khi đang dẫn máu rõ; tố liều thì cũng vui.'],
+  tagout: ['Gắn cho quái ra trận. Lúc lật bài, game hỏi bạn có đổi không: Support ra sân thay, với máu của chính mình, cầm hết đồ đang gắn (vũ khí riêng không cầm được thì bỏ). Thắng thua vẫn tính tim vào quái bị thay. Support ra sân thì trận đó không dùng Skill Support. Mỗi bộ tối đa 2 lá.', 'Đối thủ nhắm đúng quái yếu thế: cho Support ra đỡ.'],
+  peek: ['Chọn 1 lá úp của đối thủ để xem mặt. Bên kia được báo lá nào vừa bị nhìn.', 'Bật sớm để biết đối thủ đang giữ Guard, Counter hay bẫy.'],
+  encore: ['Dùng lại tác dụng lá chức năng bạn bật cuối cùng ở trận trước (lá tung xúc xắc thì tung lại). Trận trước không bật lá nào thì không dùng được.', 'Trận trước vừa bật Remedy, Venom hay Disarm thì Encore rất đáng.'],
+  gacha: ['Tung xúc xắc 6 mặt, hai bên cùng thấy. Trong 3 pha (tính cả pha bật), đòn Attack của quái này: ra 6 chí mạng 50%; ra 4–5 chí mạng 25%; ra 2–3 trượt 25%; ra 1 trượt 50%.', 'Lá may rủi: trúng thì thăng thiên, trật thì ráng chịu.'],
+  wild: ['Bốc ngẫu nhiên 1 trong 8 hiệu ứng rồi tung đồng xu (hai bên cùng thấy): ngửa thì quái của bạn nhận, sấp thì đối thủ nhận, tới hết trận. Có lợi: +15% ATK, +10% SPD, +15% DEF, hồi 400 HP. Có hại: −15% ATK, −10% SPD, trúng độc 1 tầng, mất 300 HP.', 'Không ai biết trước, kể cả người bật.'],
+  beartrap: ['Đặt bẫy úp. Lần đầu đối thủ chọn Dodge (từ pha bật), bẫy sập: đối thủ mất 200 HP và không né được, ăn đủ đòn nếu bạn Attack.', 'Bật khi đối thủ nhanh hơn, hay né.'],
+  breaker: ['Cài úp. Lần đầu đối thủ Guard đòn Attack của bạn (từ pha bật), Guard vỡ: đối thủ mất thêm 200 HP và ăn đủ đòn như không đỡ. Pha đó không tính là phá thế.', 'Bật khi đối thủ hay thủ, nhất là lúc nó vừa Dodge hay vừa Attack xong.'],
+  net: ['Giăng lưới úp. Lần đầu đối thủ đánh trúng bạn (bạn ra thế gì cũng được), đối thủ bị trói: pha sau không được Dodge.', 'Bật sớm, pha sau trói được thì Guard chờ nó Attack.'],
+  timebomb: ['Chỉ bật được trong pha 1–4. Hết pha 4 mìn nổ: đối thủ mất 15% HP tối đa. Trận xong trước pha 4 thì mìn không nổ.', 'Bật sớm, nhất là khi gặp quái nhiều máu.'],
+  venom: ['Đối thủ trúng độc ngay khi bật: cuối mỗi pha mất 80 HP. Mỗi lá Venom bật thêm cộng 1 tầng (tối đa 3 tầng, 240 HP mỗi pha). Remedy giải hết độc Venom (không giải độc trà của Edgar). Độc Venom và độc của Edgar chung trần 3 tầng.', 'Bật càng sớm độc càng ngấm.'],
+  rot: ['Đối thủ không hồi máu được tới hết trận (Remedy, Bandage không hồi HP) và cuối mỗi pha mất 40 HP. Remedy vẫn giải được độc Venom.', 'Bật sớm; càng hay khi nghi đối thủ cầm Remedy hay Bandage.'],
+  taunt: ['Khiêu khích: pha này và pha sau đối thủ không được Guard (chỉ Attack hoặc Dodge).', 'Đối thủ vừa Dodge thì pha này nó chỉ còn Attack: bạn Dodge là ăn.'],
+  retaliate: ['Bật rồi mà quái của bạn chết trong trận này thì đối thủ cũng mất 1 tim (không tính là chết, không thêm Fear).', 'Bật khi quái sắp gục.'],
+  smoke: ['Khói che 3 pha (tính cả pha bật): mỗi đòn nhắm vào quái này có 40% trượt hẳn.', 'Bật sớm để khói che được nhiều đòn.'],
+  feint: ['Pha này chọn thế nào cũng được, kể cả thế đang bị cấm: thế vừa dùng, Taunt, Net, tay máy vừa bay của Viktor.', 'Vừa Attack xong đối thủ chắc mẩm bạn không Attack được: bật rồi Attack phá Guard của nó.'],
+  bandage: ['Từ pha bật, cuối mỗi pha quái hồi 120 HP (không quá máu tối đa).', 'Bật càng sớm hồi càng nhiều.'],
+  whetstone: ['ATK của vũ khí đang cầm nhân đôi tới hết trận. Không cầm vũ khí thì vô dụng.', 'Hợp với vũ khí ATK cao như Kiếm, Dao bếp.'],
+  disarm: ['Vũ khí của đối thủ mất tác dụng tới hết trận: mất ATK, DEF, SPD của vũ khí và cả chiêu đi kèm (Xích, Ô, Drone, Micro, Vòng tên, Súng bạc, Vuốt sắt…).', 'Gặp quái mạnh nhờ vũ khí thì bật ngay pha 1.'],
+  lucky: ['Tung xúc xắc: quái +15% một chỉ số ngẫu nhiên (ATK, DEF, SPD hoặc HP) tới hết trận.', 'Bật pha 1 để hưởng cả trận.'],
+  caltrops: ['Tung xúc xắc 2–4: đối thủ −200 SPD trong ngần ấy pha (tính cả pha bật). Hai bên cùng thấy xúc xắc.', 'Bật trước pha bạn định Dodge mà đang chậm hơn.'],
+  protect: ['Từ pha bật tới hết trận, mỗi đòn trúng quái này bớt 160 sát thương.', 'Bật càng sớm càng đỡ được nhiều đòn.'],
+  guard: ['Dựng một tấm chắn đỡ trọn đòn trúng kế tiếp, đỡ xong thì vỡ.', 'Hợp khi đối thủ có ATK cao.'],
+  teleport: ['Không cần bấm. Khi quái sắp chết trong trận, thẻ tự bật và quái rút khỏi trận: bạn thua lượt đó (vẫn mất 1 tim) nhưng quái không chết và không thêm Fear.', 'Gắn cho quái hay bị nhắm để giữ mạng.'],
+  remedy: ['Hồi 600 HP ngay khi bật, giải hết độc Venom (độc trà của Edgar thì không giải được).', 'Để dành tới pha 2 hoặc 3, lúc đã mất máu.'],
+  lastbreath: ['Không cần bấm. Lần đầu quái nhận đòn đủ để chết, quái còn lại 1 HP thay vì chết. Dùng xong thẻ bị loại khỏi ván.', 'Thẻ mạnh nhất để cứu một trận sắp thua.'],
+  adrenaline: ['+25% ATK, đổi lại mất 200 HP ngay lúc bật.', 'Bật pha 1 để hưởng cả trận.'],
+  quickstep: ['+200 SPD. SPD không thấp hơn đối thủ thì Dodge né trọn và chém trả.', 'Bật trước pha bạn định Dodge.'],
+  counter: ['Lần đầu quái này trúng đòn sau khi bật, đối thủ nhận lại 400 sát thương.', 'Hợp khi bạn định Guard chịu đòn.'],
+  steady: ['Trong trận này quái bỏ qua Fear (không tăng tỉ lệ Miss) và Trauma (gặp lại kẻ vừa giết mình không bị −10% ATK).', 'Dành cho quái đã có vết nứt Fear hoặc đang gặp lại kẻ vừa giết mình.'],
+  switch: ['Lúc bật chọn một trong hai: bật đèn (cảnh có dấu Đèn sáng, mất Tối đen) hoặc tắt đèn (cảnh có dấu Tối đen, mất Đèn sáng).', 'Gerald, Sora thuận Đèn sáng; Clevia, Luke thuận Tối đen. Gặp Gerald thì tắt đèn ngay pha 1.'],
+  tailwind: ['Gió lùa: trận này cảnh có thêm dấu Gió. Ai thuận Gió mạnh lên (Silas cầm Quạt xếp bật đủ Gale), ai nghịch Gió yếu đi.', 'Silas, Sylvie, Noah, Sol thuận Gió; Leon, Noid, Lysandra, Dante, Kaiden nghịch Gió.'],
+  reinforce: ['Chỉ quái có HP gốc từ 1800 trở xuống gắn và bật được (Sylvie, Gerald). Quái +500 HP tối đa tới hết trận, máu đang có cũng +500.', 'Bật pha 1 cho chắc.'],
+  vantage: ['Chỗ nấp: 3 pha (tính cả pha bật), pha nào quái này Guard hay Dodge thì đòn trúng nó giảm 30%. Pha Attack thì không.', 'Hợp với Noah, Noid đang tích tên.'],
+  weakpoint: ['Chỉ quái có ATK gốc từ 620 trở xuống gắn và bật được (Luke, Sylvie, Selina, Edgar, Mary). 3 pha (tính cả pha bật): đòn của quái này bỏ qua DEF đối thủ.', 'Bật khi gặp quái DEF dày như Clevia, Lysandra.'],
+  decoy: ['Chỉ bật được khi bạn là bên thủ. Đòn đầu tiên của đối thủ đánh vào hình nhân thay vì quái của bạn.', 'Bật ở pha 1 khi bị đánh.'],
+};
+const MAU = {clevia: '#D4697E',luke: '#8EAEE3',leon: '#B4C2D0',riina: '#F0DCA8',silas: '#9CC79A',gerald: '#A49ACC',sylvie: '#F2946A',vesper: '#E27BC4',noah: '#7E9A6A',noel: '#8FD6C2',sora: '#5CC6C2',sol: '#D89A4A',selina: '#B7C49E',viktor: '#C8E04A',lysandra: '#E3C15A',edgar: '#C47F5E',joel: '#5474AE',dante: '#9C7A62',mary: '#D6B6E8',nipharie: '#4F9DFF',kaiden: '#DB7A63'};
+const el = (cha, t, lop, chu) => { const e = document.createElement(t); if (t === 'button') e.type = 'button'; if (lop) e.className = lop; if (chu !== undefined) e.textContent = chu; cha?.append(e); return e; };
+const ten = k => D.CHARS[k].ten, mau = k => MAU[k] || '#d98a95';
+const anhThe = c => `the/${c[0]}-${c.slice(2).replace(/^switch.*/, 'switch')}.webp`, anhNguoi = (k, dang) => `the/n-${k}${dang ? '-' + dang : ''}.webp`, anhCanh = id => `the/c-${id}.webp`;
+const ma = k => (D.WEAPONS[k] ? 'w:' : 'f:') + k; // tên trong túi sang mã thẻ
+const hinh = (cha, src, lop, alt = '') => { const i = el(cha, 'img', lop); i.src = src; i.alt = alt; i.draggable = false; i.decoding = 'async'; return i; };
+const the = (cha, c, lop = '', t = 'button') => { const b = el(cha, t, 'bai ' + lop); hinh(b, c ? anhThe(c) : 'the/lung.webp', '', c ? D.cardName(c) : 'Lá úp'); if (c) b.dataset.c = c; return b; };
+const tim = (cha, n, dich) => { const t = el(cha, 'span', 'tims' + (dich ? ' do' : '')); t.setAttribute('role', 'img'); t.setAttribute('aria-label', `Còn ${Math.max(0, n)} tim`); for (let i = 0; i < 3; i++) el(t, 'i', i < n ? '' : 'mat'); return t; };
+const LOAI = c => c[0] === 'w' ? 'Vũ khí, mỗi người một cái' : c === 'f:tagout' ? 'Thẻ lật bài, hỏi lúc hai bên lật bài' : D.PASSIVE[c.slice(2)] ? 'Thẻ tự bật, không cần bấm' : 'Thẻ chức năng, mỗi pha bật một lá';
+function loi(c) { const k = c.slice(2).replace(/^switch.*/, 'switch'); if (c[0] === 'w') { const W = D.WEAPONS[k], u = W.users, san = u && u.length === 1 ? D.CHARS[u[0]].san : null; return { mo: W.mo, ai: u ? u.map(ten).join(', ') : 'ai cũng dùng được', chieu: san }; } const h = LOI_THE[k] || [D.FN[k][1], '']; return { mo: h[0], meo: h[1] }; }
+
+
+const tam = el($('#san'), 'div'); tam.id = 'doc'; tam.hidden = true; tam.setAttribute('role', 'dialog'); tam.setAttribute('aria-modal', 'true'); let truoc = null;
+const dong = () => { if (tam.hidden) return; tam.hidden = true; tam.textContent = ''; truoc?.isConnected && truoc.focus({ preventScroll: true }); };
+function mo(tieuDe, ve, mauVien) { truoc = document.activeElement; tam.textContent = ''; tam.hidden = false; tam.setAttribute('aria-label', tieuDe); const h = el(tam, 'div', 'toDoc'); h.style.setProperty('--c', mauVien || '#FF5A6E'); ve(h); const b = el(h, 'button', 'dongDoc', 'Đóng'); b.onclick = dong; b.focus({ preventScroll: true }); h.scrollTop = 0; }
+tam.addEventListener('click', e => { if (e.target === tam) dong(); });
+addEventListener('keydown', e => { if (tam.hidden) return; if (['Escape', 'KeyB', 'KeyM', 'KeyJ'].includes(e.code)) { e.stopImmediatePropagation(); dong(); } }, true);
+
+const dam = (cha, chu) => { for (const d of chu.split(/(?<=\.) (?=[A-ZĐÂÊÔƯÁÀẢÚÍÓÝ])/)) { const p = el(cha, 'p'); let i = 0; for (const m of d.matchAll(/[+−×]\d[\d.,]*%?( (ATK|DEF|SPD|HP))?|\d+% ?(ATK|DEF|SPD|HP)?|\d+ (HP|ATK|DEF|SPD)/g)) { p.append(d.slice(i, m.index)); el(p, 'b', '', m[0]); i = m.index + m[0].length; } p.append(d.slice(i)); } };
+function docThe(c, nut) { mo(D.cardName(c), h => { const l = loi(c), t = el(h, 'div', 'dauDoc'); the(t, c, 'to', 'span'); const r = el(t, 'div'); el(r, 'h2', '', D.cardName(c)); el(r, 'small', '', LOAI(c)); dam(r, l.mo); if (l.ai) el(r, 'p', 'nho', 'Ai cầm được: ' + l.ai + '.'); if (l.meo) el(r, 'p', 'nho', 'Mẹo: ' + l.meo); if (l.chieu) { const k = el(h, 'div', 'chieuDoc'); el(k, 'small', '', 'Chiêu đi kèm'); el(k, 'h3', '', l.chieu[0]); dam(k, l.chieu[1]); } if (nut) { const b = el(h, 'button', 'chinh', nut.chu); b.onclick = () => { dong(); nut.f(); }; } }, c[0] === 'w' ? '#7DB8FF' : '#FF5A6E'); }
+
+const TOI_DA = {}; for (const x of ['hp', 'atk', 'def', 'spd']) TOI_DA[x] = Math.max(...Object.values(D.CHARS).map(c => c[x]));
+const hop = (k, tags, s) => D.sceneFit(k, tags, s).map(f => ({ tot: f.kind === 'thuan', chu: `${D.TAGS[f.tag]}: ${f.stat ? D.pctTxt(f.pct) + ' ' + D.STAT_TEN[f.stat] : f.skill}` }));
+
+function docNguoi(k, o = {}) { const c = D.CHARS[k], u = o.u, dang = u && (u.form ? 'artos' : u.tinh ? 'tinh' : ''); mo(o.trum || (o.core ? 'Core' : c.ten), h => {
+  const t = el(h, 'div', 'dauDoc nguoi'); hinh(t, o.core && !o.trum ? 'the/lung.webp' : anhNguoi(k, dang), 'chanDoc' + (o.trum ? ' bongTrum' : '')); const r = el(t, 'div'); el(r, 'h2', '', o.trum || (o.core ? 'Core' : c.ten)); el(r, 'small', '', o.core ? `Chỉ số và chiêu giống ${c.ten}` : `${c.he}, ${D.phesOf(k).map(p => D.PHE[p].ten).join(' và ')}, Cost ${c.cost}`); if (u && !o.trum) tim(r, u.lives, o.dich);
+  for (const x of ['hp', 'atk', 'def', 'spd']) { const v = o.so?.[x] ?? c[x], e = el(r, 'div', 'thanhSo'), g = v - c[x]; el(e, 'small', '', x.toUpperCase()); const i = el(e, 'i'); i.style.setProperty('--p', Math.min(1, v / TOI_DA[x])); el(e, 'b', g > 0 ? 'len' : g < 0 ? 'xuong' : '', v); if (g && !o.core) el(e, 'em', g > 0 ? 'len' : 'xuong', (g > 0 ? '+' : '−') + Math.abs(g)); }
+  const f = el(r, 'p', 'nho'); for (const [q, chu] of [['thuan', 'Hợp cảnh '], ['nghich', 'Kị cảnh ']]) { const a = c[q]; if (a) el(f, 'span', q === 'thuan' ? 'len' : 'xuong', `${chu}${D.TAGS[a.tag]} (${a.stat ? D.pctTxt(q === 'thuan' ? D.THUAN : D.NGHICH) + ' ' + D.STAT_TEN[a.stat] : a.skill})`); }
+  const ds = el(h, 'div', 'cacChieu'), ch = (nhan, x, lop = '') => { if (!x) return; const e = el(ds, 'div', 'chieuDoc ' + lop); el(e, 'small', '', nhan); el(e, 'h3', '', x[0]); dam(e, x[1]); }; ch('Khi ra sân', c.san); if (o.trum) ch(u?.tinh ? 'Thức Tỉnh, đang mở' : 'Thức Tỉnh, khi còn một phần ba máu', D.CHIEU[k]?.tinh, u?.tinh ? 'bat' : ''); if (!o.core) { const q = D.CHIEU[k]; ch(u?.form ? 'Form Artos, đang mở' : 'Form Artos', q?.artos, u?.form ? 'bat' : ''); ch(u?.tinh ? 'Thức Tỉnh, đang mở' : 'Thức Tỉnh', q?.tinh, u?.tinh ? 'bat' : ''); ch('Khi ngồi ghế hỗ trợ', c.ban); }
+  if (o.doi) { const fx = D.teamFx(o.doi), l = []; for (const p of D.phesOf(k)) if (fx.phe[p] && (c.both || D.buffPhe(k, o.doi) === p)) l.push([`Phe ${fx.phe[p].ten}`, `Đội có ${fx.phe[p].n} người: ${D.pctTxt(fx.phe[p].pct)} ${D.STAT_TEN[fx.phe[p].stat]}.`]); for (const L of D.LINKS) if (L.members.includes(k) && fx.links.includes(L.id)) l.push([L.ten, L.mo]); for (const x of l) ch('Đội đang có', x, 'doiCo'); }
+}, mau(k)); }
+function docCanh(id, chars) { const s = D.SCENES.find(x => x.id === id); mo(s.ten, h => { const t = el(h, 'div', 'dauDoc'); hinh(t, anhCanh(id), 'chanDoc canhDoc'); const r = el(t, 'div'); el(r, 'h2', '', s.ten); el(r, 'small', '', s.tags.map(x => D.TAGS[x]).join(', ') || 'Không có dấu gì'); dam(r, s.mo); for (const k of chars) for (const f of hop(k, s.tags.concat(s.lateToi ? ['toi'] : []))) { const p = el(r, 'p', 'nho'); el(p, 'b', '', ten(k) + ' '); el(p, 'span', f.tot ? 'len' : 'xuong', f.chu); } }); }
+
+
+function soQuai(G, i, k, eq, canh) { const u = G.sides[i].units[k], c = D.CHARS[u.char], goc = { hp: c.hp, atk: c.atk, def: c.def, spd: c.spd }; try { const q = D.mkSide(D.unitFor(G, i, k, eq), { char: null }, canh || { id: '', tags: [] }); const r = { hp: q.maxHp, atk: q.atk0, def: q.def0, spd: q.spd0 }; if (u.form) for (const x of ['atk', 'def', 'spd']) r[x] *= 1 + D.FORM[x]; if (canh) for (const f of D.sceneFit(u.char, canh.tags, q)) if (f.stat) r[f.stat] *= 1 + f.pct; for (const x in r) r[x] = Math.round(r[x]); return r; } catch (e) { return goc; } }
+const dongSo = (cha, so, goc, lop = '') => { const d = el(cha, 'span', 'dongSo ' + lop); for (const x of ['atk', 'def', 'spd']) { const s = el(d, 'span'); el(s, 'small', '', x.toUpperCase()); el(s, 'b', so[x] > goc[x] ? 'len' : so[x] < goc[x] ? 'xuong' : '', so[x]); } return d; };
+
+
+function trangThai(s, o, st, dich) { const N = D.N, r = [], pc = x => Math.round(x * 100) + '%', t = (co, ten, mo, tot) => { if (co) r.push({ ten, mo, tot: !!tot }); };
+  t(s.dung, 'Bị giữ chặt', 'Pha này đứng im.'); t(s.poison, `Độc ${s.poison}`, `Cuối mỗi pha mất ${N.venom * s.poison} HP. Remedy giải được.`); t(s.steep, `Độc trà ${s.steep}`, `Cuối mỗi pha mất ${N.venom * s.steep} HP. Remedy không giải được.`); t(s.rot, 'Không hồi máu', `Cả trận không hồi HP, cuối mỗi pha mất ${N.rot} HP.`); t(s.multWhy === 'stun', 'Choáng', 'Vừa bị phá Guard: đòn pha này còn 70%.'); t(s.netted, 'Bị lưới', 'Pha này không Né được.'); t(s.taunted, 'Bị khiêu khích', `Không Đỡ được, còn ${s.taunted} pha.`); t(s.slow, 'Bị chậm', `−${N.caltrops} SPD, còn ${s.slow} pha.`); t(s.lenh, 'Lệnh bắt', `−${N.lenh} SPD, còn ${s.lenh} pha.`); t(o.chain, 'Bị xích', `−${D.R.chain} SPD.`); t(s.tired, 'Mệt', `Vừa né trọn: pha này −${pc(N.dodgeTired)} SPD.`); t(s.disarmed, 'Mất vũ khí', 'Vũ khí hết tác dụng trong trận này.'); t(s.trauma, 'Trauma', 'Gặp lại kẻ vừa hạ mình: −10% ATK.'); t(!dich && s.fear, `Sợ ${s.fear}`, `Thêm ${s.fear * 5}% đánh trượt.`);
+  t(s.multWhy === 'read', 'Bắt bài', 'Đỡ trúng lúc bên kia Né: đòn pha này ×1,5.', 1); t(s.archer && s.arrows, `${s.arrows} vòng tên`, `Đòn tới +${s.arrows * 15}%.`, 1); t(s.parasolBlock, 'Ô sẵn sàng', 'Đòn kế tiếp bị ô chặn trọn.', 1); t(s.absorb && (!dich || s.drone), 'Chặn đòn', 'Đỡ trọn đòn kế tiếp.', 1); t(s._fly, 'Đang bay', 'Đòn tầm gần trúng chỉ còn nửa.', 1); t(s.tinhManh, 'Thức Tỉnh', 'Tới hết trận: +30% ATK, +20% DEF, +10% SPD.', 1); if (!dich) { t(s.protect, 'Protect', `Mỗi đòn trúng bớt ${s.protect}.`, 1); t(s.counter && !s.counterUsed, 'Counter', `Trúng đòn thì trả lại ${N.counterFn}.`, 1); t(s.smoke, `Khói ${s.smoke}`, `Đòn nhắm vào mình có ${pc(N.smokeMiss)} trượt, còn ${s.smoke} pha.`, 1); t(s.bandage, 'Bandage', `Cuối mỗi pha hồi ${N.bandage * s.bandage} HP.`, 1); t(s.vantage, 'Vantage', `Không Đánh thì đòn trúng −30%, còn ${s.vantage} pha.`, 1); t(s.weak, 'Weak Point', `Đòn bỏ qua DEF, còn ${s.weak} pha.`, 1); }
+  for (const f of D.sceneFit(s.char, D.tagsAt(st), s)) if (f.stat) t(1, `${D.TAGS[f.tag]} ${D.pctTxt(f.pct)} ${D.STAT_TEN[f.stat]}`, `Cảnh này có dấu ${D.TAGS[f.tag]}.`, f.kind === 'thuan'); for (const b of s.buffs || []) if (!(s.tinhManh && b === D.TINH_CHU)) t(1, b, 'Từ đội hình.', !/−/.test(b)); return r; }
+const docTT = (ten, ds) => mo(ten, h => { el(h, 'h2', '', ten); for (const x of ds) { const e = el(h, 'div', 'chieuDoc'); el(e, 'h3', x.tot ? 'len' : 'xuong', x.ten); dam(e, x.mo); } if (!ds.length) el(h, 'p', '', 'Chưa có gì.'); });
+return { el, ten, mau, ma, anhThe, anhNguoi, anhCanh, hinh, the, tim, loi, LOAI, mo, dong, docThe, docNguoi, docCanh, docTT, hop, soQuai, dongSo, trangThai, dam, get dangDoc() { return !tam.hidden; } };
+})();

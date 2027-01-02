@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Artos Halcyon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="truyen.css"><link rel="stylesheet" href="bai.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+SC:wght@600;700&family=Oxanium:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--giay:#fff6ea;--muc:#3a2733;--man:#6b2f45;--vang:#ffd98f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#c9a9b4;color:var(--muc);font:500 17px/1.4 "Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#san{position:fixed;inset:0;overflow:hidden}
+#san>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#san>:not(canvas,#mo,#man,#chon,#kyUc,#tham){opacity:0;transition:opacity .4s}#san.choi>:not(canvas,#mo,#man,#chon,#kyUc,#tham){opacity:1}
+#tren{position:absolute;inset:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) auto calc(12px + env(safe-area-inset-left));display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#tren>*{pointer-events:auto}#ba{display:flex;gap:6px;margin-right:auto}
+#ba button,#gio,#tieng,#tui,#ban,#so,#huong{width:48px;height:48px;border-radius:50%;background:var(--giay) center 42%/118% no-repeat;box-shadow:0 0 0 2px #fff8,0 3px 8px #3a273355;padding:0;transition:transform .18s,box-shadow .18s}
+#ba button[aria-pressed=true]{box-shadow:0 0 0 4px var(--c),0 4px 10px #3a273377;transform:scale(1.1)}
+#ba button+button{margin-left:3px}
+#gio,#tieng,#tui,#ban,#so{display:grid;place-items:center;flex:none}#tui,#so{position:relative}#tui b,#so b{position:absolute;right:-4px;top:-4px;min-width:21px;height:21px;padding:1px 5px 0;border-radius:11px;background:var(--man);color:var(--giay);font-size:13px;line-height:20px;text-align:center}#gio svg,#tieng svg,#tui svg,#ban svg,#so svg{width:24px;height:24px}
+#huong{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(70px + env(safe-area-inset-top));display:grid;place-items:center}#huong[hidden]{display:none}#huong svg{width:30px;height:30px}#gio[aria-pressed=true]{background:#2c2a55;color:#ffe6a6}#tieng[aria-pressed=true] .to{display:none}#tieng[aria-pressed=false] .tat{display:none}
+#viec{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(70px + env(safe-area-inset-top));padding:3px 14px;border-radius:16px;background:var(--giay);font-size:15px;font-weight:600;box-shadow:0 3px 8px #3a273340}
+#ten{position:absolute;left:50%;top:calc(134px + env(safe-area-inset-top));translate:-50% 0;padding:5px 26px 4px;border-radius:8px;background:var(--man);color:var(--giay);font-size:22px;font-weight:700;white-space:nowrap;pointer-events:none;visibility:hidden}
+#ten.hien{animation:ten 2.6s ease both}@keyframes ten{0%{visibility:visible;transform:translateY(-14px);opacity:0}14%,78%{transform:none;opacity:1}100%{visibility:hidden;opacity:0}}
+#san:not(.choi) #ten{display:none}
+#can{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#can::before{content:"";position:absolute;inset:-62px;width:124px;height:124px;border-radius:50%;border:3px solid #fff9;background:#3a273322}
+#can i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:#fff6eadd;box-shadow:0 3px 8px #3a273355}#can.chay i{background:var(--vang)}
+#a{position:absolute;right:calc(20px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));min-width:104px;min-height:58px;padding:2px 22px 0;border-radius:29px;background:var(--man);color:var(--giay);font-size:19px;font-weight:700;box-shadow:0 5px 0 #43192a,0 10px 18px #3a273355;touch-action:none}#a:active{transform:translateY(4px);box-shadow:0 1px 0 #43192a}
+#dau{position:absolute;left:0;top:0;pointer-events:none}#dau::before{content:"";position:absolute;left:-15px;top:-34px;width:30px;height:26px;border-radius:14px;background:radial-gradient(circle,var(--man) 2.2px,transparent 2.8px) 50%/8px 100% repeat-x,var(--giay);background-clip:content-box,border-box;padding:0 3px;animation:nhun .9s ease-in-out infinite alternate}#dau::after{content:"";position:absolute;left:-5px;top:-10px;border:5px solid transparent;border-top:7px solid var(--giay);animation:nhun .9s ease-in-out infinite alternate}@keyframes nhun{to{transform:translateY(-4px)}}
+#thoai{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;width:min(680px,100% - 24px);min-height:112px;padding:18px 44px 14px 128px;border-radius:22px;background:var(--giay);box-shadow:0 0 0 3px var(--c),0 10px 26px #3a273366;cursor:pointer}
+#thoai i{position:absolute;left:8px;bottom:0;width:112px;height:126px;background:center bottom/112px no-repeat;border-radius:0 0 0 18px}#thoai i[hidden]+b,#thoai:has(i[hidden]){padding-left:24px}
+#thoai b{position:absolute;top:-17px;left:124px;padding:2px 16px 0;border-radius:15px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+#thoai p{margin:0;font-size:18px;line-height:1.38}
+#thoai::after{content:"";position:absolute;right:18px;bottom:16px;border:8px solid transparent;border-top:10px solid var(--c);opacity:0}#thoai.het::after{opacity:1;animation:nhun .5s ease-in-out infinite alternate}
+#chi{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));translate:-50% 0;padding:5px 18px 3px;border-radius:18px;background:#3a2733cc;color:var(--giay);font-size:16px;width:max-content;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+#mo{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:24px 20px calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--giay);background:linear-gradient(transparent 46%,#14060ee0 90%)}
+#mo h1{margin:0;font:800 clamp(38px,10.4vw,68px)/1 "Oxanium","Baloo 2",sans-serif;text-shadow:0 0 34px #ff4a4a99,0 6px 20px #000a}
+#mo p{margin:0 0 14px;font-size:19px}
+#vao{min-height:58px;padding:4px 40px 0;border-radius:29px;background:var(--vang);color:#53213a;font-size:21px;font-weight:700;box-shadow:0 5px 0 #b98337}#vao:active{transform:translateY(4px);box-shadow:0 1px 0 #b98337}
+#dao{min-height:46px;margin-top:10px;padding:2px 22px 0;border-radius:23px;background:#1b0d16b3;color:var(--giay);font-size:16px;font-weight:600}
+#man{position:absolute;inset:0;z-index:4;background:#2a2030;opacity:0;pointer-events:none;transition:opacity .34s}#man.kin{opacity:1}
+@media(min-width:700px){#ten{top:calc(14px + env(safe-area-inset-top))}}
+@media(max-width:520px){#thoai{padding:20px 30px 14px 102px}#thoai i{width:96px;height:108px;background-size:96px;left:4px}#thoai b{left:98px}#thoai p{font-size:17px}}
+@media(max-height:460px){#ten{top:calc(64px + env(safe-area-inset-top))}#mo h1{font-size:54px}#mo p{margin-bottom:6px}#mo{padding-bottom:18px}#thoai{min-height:96px}}
+@media(prefers-reduced-motion:reduce){#dau::before,#dau::after,#thoai::after{animation:none!important}}
+</style></head><body>
+<main id="san">
+<div id="tham"></div><div id="tren"><div id="ba"></div>
+<button id="ban" type="button" aria-label="Mở bản đồ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.500l6-2.500 6 2.500 6-2.500v13.500l-6 2.500-6-2.500-6 2.500zM9 4v13.500M15 6.500V20"/></svg></button>
+<button id="tui" type="button" aria-label="Mở túi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9.500a6 6 0 0 1 12 0V20H6z"/><path d="M9.500 4V2.500h5V4M9 20v-5.500h6V20M6 12H3.500v6H6M18 12h2.500v6H18"/></svg><b hidden></b></button>
+<button id="so" type="button" aria-label="Mở sổ ghi chú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.500h12.500v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM8.500 3.500v17M12 8h3.500M12 11.500h3.500"/></svg><b hidden></b></button>
+<button id="gio" type="button" aria-label="Về Halcyon ban ngày" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+<button id="tieng" type="button" aria-label="Tắt tiếng" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path class="to" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="tat" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+<div id="viec" hidden><b hidden></b><span></span></div><div id="ten"></div><button id="huong" type="button" aria-label="Trả góc nhìn về hướng bắc" hidden><svg viewBox="0 0 24 24"><path d="M12 2.500l4.500 9.500h-9z" fill="#e0524f"/><path d="M12 21.500L7.500 12h9z" fill="#b9a9a4"/></svg></button><div id="can" hidden><i></i></div><div id="dau" hidden></div>
+<button id="a" type="button" hidden></button><div id="chi" hidden>Phím mũi tên hoặc WASD để chạy, giữ Shift để đi bộ, Space để nói chuyện, Q và R (hoặc kéo chuột) để xoay, N đổi ngày đêm, B mở túi, M bản đồ, J sổ ghi chú</div>
+<div id="thoai" hidden aria-live="polite"><i></i><b></b><p></p></div>
+<div id="hopTui" class="hopToi" hidden role="dialog" aria-modal="true" aria-label="Túi đồ"><div><header><h2>Túi đồ</h2><span id="soTui"></span><nav id="mucTui"><button type="button" data-muc="the">Thẻ bài</button><button type="button" data-muc="nguoi">Nhân vật</button><button type="button" data-muc="suu">Sưu tập</button></nav><button id="dongTui" class="dongHop" type="button">Đóng</button></header><div id="dsTui"></div></div></div>
+<div id="hopBan" class="hopToi" hidden role="dialog" aria-modal="true" aria-label="Bản đồ"><div><header><h2>Bản đồ</h2><button id="veMo" type="button">Ra màn đầu</button><button id="dongBan" class="dongHop" type="button">Đóng</button></header><div id="giuaBan"><div id="khungBan"></div><div id="phongBan"><button id="phongTo" type="button" aria-label="Phóng to">+</button><button id="thuNho" type="button" aria-label="Thu nhỏ">−</button></div></div><div id="choBan"></div></div></div>
+<div id="hopSo" class="hopToi" hidden role="dialog" aria-modal="true" aria-label="Sổ ghi chú"><div><header><h2>Sổ ghi chú</h2><nav id="mucSo"><button type="button" data-muc="dieu">Manh mối</button><button type="button" data-muc="meo">Mẹo đấu</button><button type="button" data-muc="nghe">Vừa nghe</button></nav><button id="dongSo" class="dongHop" type="button">Đóng</button></header><div id="ruotSo"></div></div></div>
+<div id="man"></div>
+<div id="tran" hidden></div><div id="tiem" hidden role="dialog" aria-modal="true" aria-label="Hàng của S"></div><div id="kyUc" hidden></div><div id="chon" hidden></div>
+<div id="mo"><h1>Artos Halcyon</h1><p>Trăng đỏ lên rồi. Thành phố không còn ai.</p><button id="bat" type="button">Bắt đầu</button><div id="doKho" role="group" aria-label="Độ khó"></div><div id="phuMo"><button id="lai" type="button" hidden>Chơi lại từ đầu</button><button id="vao" type="button">Dạo phố đêm</button><button id="dao" type="button">Dạo phố ngày</button><button id="veSanh" type="button" hidden>Về Deadly Card</button></div></div>
+</main>
+<script src="vendor/three-r128.min.js"></script>
+<script src="nguoi.js"></script>
+<script src="nan.js"></script>
+<script src="skin.js"></script>
+<script src="khu.js"></script>
+<script src="canh.js"></script>
+<script src="halcyon.js"></script>
+<script src="ve.js"></script>
+<script src="phong.js"></script>
+<script src="dong.js"></script>
+<script src="luat.js"></script>
+<script src="bai.js"></script>
+<script src="bando.js"></script>
+<script src="choi.js"></script>
+<script src="dau.js"></script>
+<script src="san.js"></script>
+<script src="bang.js"></script>
+<script src="van.js"></script>
+<script src="dem.js"></script>
+<script src="goi.js"></script>
+<script src="tat.js"></script>
+<script src="hamluat.js"></script>
+<script src="vet.js"></script>
+<script src="doi.js"></script>
+<script src="tu.js"></script>
+<script src="loan.js"></script>
+<script src="cao.js"></script>
+<script src="ks.js"></script>
+<script src="bv.js"></script>
+<script src="kg.js"></script>
+<script src="sb.js"></script>
+<script src="thap.js"></script>
+<script src="thap2.js"></script>
+<script src="dao.js"></script>
+<script src="suu.js"></script>
+<script src="truyen.js"></script>
+<script src="tui.js"></script>
+</body></html>

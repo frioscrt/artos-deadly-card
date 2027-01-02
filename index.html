@@ -4291,6 +4291,20 @@ const GIAIDO = (() => {
 
 </script>
 <script>
+// Artos Halcyon: chế độ thế giới mở (02/01/2027, Clair: gộp bốn phòng Giải đố rời vào một chế độ này). Là một trang riêng, mã nguồn ở games/ashgrove/; lúc phát hành phat-hanh.js chép sang halcyon/ (release.chep trong game.json).
+// Ván lưu nằm ở mấy khoá ashgrove-*, đi theo tài khoản (KHO trong tai-khoan.js). Hai máy cùng chơi khác nhau thì hỏi một lần, các khoá còn lại theo bên đã chọn.
+const HALCYON = (() => {
+  const KHOA = { halcyon: 'ashgrove-truyen-v1', halKho: 'ashgrove-kho-v1', halTui: 'ashgrove-tui-v1', halSo: 'ashgrove-so-v1', halThuc: 'ashgrove-truth', halDo: 'ashgrove-do-v1' };
+  const js = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+  const ta = t => { const s = js(t); if (!s || !s.nv || !D.CHARS[s.nv]) return ''; return `${D.CHARS[s.nv].ten}, ${s.sang ? 'ban ngày' : s.vong > 0 ? `đêm thứ ${s.vong + 1}` : s.buoc === 'ngay' || s.buoc === 'may' || s.buoc === 'mo' ? `ngày ${Math.max(1, Math.min(7, s.ngay || 1))} ở Halcyon` : 'đêm đầu tiên'}`; };
+  /** dòng nhỏ dưới nút ở sảnh */
+  const tom = () => { let t = null; try { t = localStorage.getItem(KHOA.halcyon); } catch (e) {} const x = ta(t); return x ? 'đang chơi ' + x : 'khám phá thành phố, săn thẻ, lên tháp'; };
+  const vao = () => { location.href = (/\/games\/deadly-card\//.test(location.pathname) ? '../ashgrove/' : 'halcyon/') + 'index.html?game'; };
+  return { KHOA, ta, tom, vao };
+})();
+
+</script>
+<script>
 // Chế độ hai người đánh trùm (0.61, Clair chốt 29/12). Luật ở doi-luat.js; file này là phòng chờ, màn trận, hoạt cảnh và cách hai máy nói chuyện.
 // Chủ phòng giữ ván và tính hết, gửi cả ván cho máy kia mỗi pha; máy kia chỉ gửi lựa chọn. DV khác null = đang ở trong chế độ này.
 'use strict';
@@ -5178,7 +5192,7 @@ const D = window.DC;
 const Q = new URLSearchParams(location.search);
 const AUTO = Q.has('auto'); // máy tự chơi cả hai bên (để thử)
 if (Q.has('seed')) D.seed(+Q.get('seed'));
-const GAME_VERSION = '0.78';
+const GAME_VERSION = '0.79';
 const SAVE_KEY = 'artos-deadly-card-v1';
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -6247,7 +6261,7 @@ function startScreen() {
     ${cont ? `<button class="t8-main" data-c>Chơi tiếp<small>ván đang dở, lượt ${saved.G.turn + 1}</small></button>` : ''}
     <button class="t8-main ${cont ? 't8-alt' : ''}" data-n>Ván mới<small>đấu với máy</small></button>
     <button class="t8-main t8-alt" data-leo>Leo ảo cảnh<small>${(p => p && p.run ? `đang ở trận ${p.run.tran}/${D.LEO.TRAN}` : 'một mình, bảy trận, đủ 21 trùm')(leoDoc())}</small></button>
-    <button class="t8-main t8-alt" data-gd>Giải đố<small>${GIAIDO.tom()}</small></button>
+    <button class="t8-main t8-alt" data-hal>Artos Halcyon<small>${HALCYON.tom()}</small></button>
     <button class="t8-main t8-friend" data-f>Đấu với bạn<small>đấu nhau, hoặc cùng đánh trùm</small></button>
     <div class="t8-row"><button class="t8-hex" data-hd>Hướng dẫn</button><button class="t8-hex" data-g>Bộ sưu tập</button></div>
     <div class="t8-row"><button class="t8-hex" data-r>Luật chơi</button><button class="t8-hex" data-tl>Tier list</button></div>
@@ -6256,7 +6270,7 @@ function startScreen() {
   const c = $app.querySelector('[data-c]'); if (c) c.onclick = () => { G = saved.G; ME = saved.ME; loop(); };
   $app.querySelector('[data-n]').onclick = () => { let seen = false; try { seen = !!localStorage.getItem(HD_KEY); } catch (e) {} if (seen) pickTeam(); else tutorial(0, pickTeam); }; // lần đầu: lý thuyết + ván tập rồi mới chọn đội
   $app.querySelector('[data-leo]').onclick = () => leoVao();
-  $app.querySelector('[data-gd]').onclick = GIAIDO.mo;
+  $app.querySelector('[data-hal]').onclick = HALCYON.vao;
   $app.querySelector('[data-r]').onclick = rulesSheet;
   $app.querySelector('[data-f]').onclick = () => onlineLobby();
   $app.querySelector('[data-g]').onclick = () => gallery('nv');
@@ -8731,7 +8745,7 @@ function endScreen() {
 // THÊM DỮ LIỆU MỚI: lưu vào một khoá localStorage rồi thêm một dòng vào KHO (và cách gộp ở GOP nếu cần). Đừng đổi tên mã đã có.
 const TK = (() => {
   const FB = { key: 'AIzaSyCVVVM780EhlsyOAaIOMAKx449dx1foh1o', du: 'artos-deadly-card' }; // firebaseConfig: apiKey, projectId (công khai được, quyền nằm ở Rules). Để trống thì giấu nút tài khoản.
-  const KHO = { van: SAVE_KEY, leo: LEO_KEY, doi: DOI_KEY, doiLuat: DOI_KEY + '-luat', tier: TL_KEY, bo: DECK_KEY, boLuu: SAVED_KEY, ten: NAME_KEY, cheDo: MODE_KEY, gio: MODE_KEY + '-gio', hd: HD_KEY, matThe: 'artos-deadly-card-mat-the', giaiDo: GIAIDO.KHOA };
+  const KHO = { van: SAVE_KEY, leo: LEO_KEY, doi: DOI_KEY, doiLuat: DOI_KEY + '-luat', tier: TL_KEY, bo: DECK_KEY, boLuu: SAVED_KEY, ten: NAME_KEY, cheDo: MODE_KEY, gio: MODE_KEY + '-gio', hd: HD_KEY, matThe: 'artos-deadly-card-mat-the', giaiDo: GIAIDO.KHOA, ...HALCYON.KHOA };
   const MA = Object.keys(KHO), K = 'artos-deadly-card-tk', K_KHACH = K + '-khach', K_DU = K + '-du'; // khach: đồ của máy lúc chưa đăng nhập; du: bên bị bỏ ở lần gộp gần nhất, để cứu khi cần
   const IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token', FST = 'https://firestore.googleapis.com/v1/projects/' + FB.du + '/databases/(default)/documents';
   const co = !!(FB.key && FB.du) && !AUTO;
@@ -8785,11 +8799,12 @@ const TK = (() => {
 
   // ---------- gộp hai bên ----------
   const nguoi = k => D.CHARS[k] ? D.CHARS[k].ten : k, vanSong = v => { const o = js(v); return o && o.G && !o.G.over ? o : null; };
-  const ta = { // một dòng tả mỗi bên, để người chơi chọn
+  const ta = { halcyon: HALCYON.ta, // một dòng tả mỗi bên, để người chơi chọn
     van: v => { const { G, ME } = vanSong(v), p = G.sides[ME || 0]; return `Lượt ${G.turn + 1}, đội ${p.units.map(u => nguoi(u.char)).join(' + ')}`; },
     leo: v => { const r = js(v).run; return `${nguoi(r.nv)}, trận ${r.tran}/${D.LEO.TRAN}, còn ${Math.round(r.mau * 100)}% HP`; },
     tier: v => { const o = js(v) || {}; return `Đã xếp ${(o.rows || []).reduce((n, r) => n + (r.ks || []).length, 0)} người`; } };
-  const HOI = { van: 'Ván đấu với máy đang dở', leo: 'Lượt Leo ảo cảnh đang dở', tier: 'Tier list' };
+  let benHal = ''; // lần gộp này Artos Halcyon lấy bên nào: thẻ, túi, sổ đi theo cùng một bên với cốt truyện
+  const HOI = { halcyon: 'Artos Halcyon', van: 'Ván đấu với máy đang dở', leo: 'Lượt Leo ảo cảnh đang dở', tier: 'Tier list' };
   const lon = (a, b, ks) => { const o = Object.assign({}, a, b); ks.forEach(k => { o[k] = Math.max(+a[k] || 0, +b[k] || 0); }); return o; };
   // L: máy này, R: tài khoản, B: bản chung lần cuối (null ở lần đăng nhập đầu). Trả chuỗi đã gộp; hoi(id, L, R) trả 'L' hoặc 'R'
   const GOP = {
@@ -8803,6 +8818,7 @@ const TK = (() => {
     async boLuu(L, R, B) { // góp cả hai; bộ đã xoá ở một bên thì thôi
       const d = t => { const a = js(t); return Array.isArray(a) ? a.filter(x => x && x.ma) : []; }, k = x => x.ten + '|' + x.ma, l = d(L), r = d(R), b = new Set(d(B).map(k)), kl = new Set(l.map(k)), kr = new Set(r.map(k)), da = new Set();
       return JSON.stringify(l.concat(r).filter(x => { const q = k(x); if (da.has(q) || b.has(q) && !(kl.has(q) && kr.has(q))) return false; da.add(q); return true; }).sort((x, y) => (y.t || 0) - (x.t || 0))); },
+    async halcyon(L, R, B, hoi) { return (benHal = HALCYON.ta(L) ? HALCYON.ta(R) ? await hoi('halcyon', L, R) : 'L' : 'R') === 'L' ? L : R; },
     async giaiDo(L, R) { return GIAIDO.gop(L, R); },
     async tier(L, R, B, hoi) { return await hoi('tier', L, R) === 'L' ? L : R; } };
   function hoiBen(id, L, R) { return new Promise(ok => {
@@ -8810,7 +8826,7 @@ const TK = (() => {
       <button class="btn main" data-b="L">Máy này<small>${esc(ta[id](L))}</small></button><button class="btn main" data-b="R">Tài khoản<small>${esc(ta[id](R))}</small></button></div></div>`;
     $sheet.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { $sheet.innerHTML = ''; ok(b.dataset.b); }); }); }
   const oSanh = () => !!document.querySelector('#app .sanh');
-  const coDo = L => !!(vanSong(L.van) || (p => p && (p.luot || p.run))(js(L.leo)) || (p => p && p.van)(js(L.doi)) || (a => a && a.length)(js(L.boLuu)) || L.tier);
+  const coDo = L => !!(vanSong(L.van) || (p => p && (p.luot || p.run))(js(L.leo)) || (p => p && p.van)(js(L.doi)) || (a => a && a.length)(js(L.boLuu)) || L.tier || L.halcyon);
 
   // ---------- kéo về: chỉ ở sảnh, vì trong ván game đang giữ dữ liệu trong bộ nhớ ----------
   let dangKeo = null, lanKeo = 0, dangHoi = false, loi = '';
@@ -8819,11 +8835,12 @@ const TK = (() => {
     if (dangDay) await dangDay;
     const m = M(); if (!m || !m.rt) throw { ma: 'HET' };
     const X = await taiVe(m); lanKeo = Date.now(); if (!oSanh()) return false;
-    let L = may(), B = m.base || {}; const R = X.kho, dau = !m.da, cho = m.cho || {}, moi = {}, du = {};
+    let L = may(), B = m.base || {}; const R = X.kho, dau = !m.da, cho = m.cho || {}, moi = {}, du = {}; benHal = '';
     const hoi = (id, l, r) => { dangHoi = true; return hoiBen(id, l, r); };
     if (dau && Object.keys(R).length && coDo(L) && MA.some(id => L[id] != null && L[id] !== R[id])) {
       dangHoi = true; const gop = await hoiGop(); if (!gop) { ghi(K_KHACH, JSON.stringify(L)); MA.forEach(id => ghi(KHO[id], null)); L = {}; } }
     for (const id of MA) {
+      if (id !== 'halcyon' && HALCYON.KHOA[id] && benHal) { moi[id] = (benHal === 'L' ? L : R)[id] ?? null; if (L[id] != null && moi[id] !== L[id]) du[id] = L[id]; continue; }
       const l = L[id] ?? null, r = R[id] ?? null, b = dau ? null : B[id] ?? null, rCu = r === b || id in cho && r === cho[id];
       if (l === r) moi[id] = l; else if (!dau && l === b) moi[id] = r; else if (!dau && rCu) moi[id] = l; else if (l == null) moi[id] = r; else if (r == null) moi[id] = l;
       else { moi[id] = GOP[id] ? await GOP[id](l, r, b, hoi) : ['ten', 'cheDo', 'gio', 'matThe'].includes(id) && dau ? r : l; if (moi[id] !== l) du[id] = l; else du[id] = r; } }
